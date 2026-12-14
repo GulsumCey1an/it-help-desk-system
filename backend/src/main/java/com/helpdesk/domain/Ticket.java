@@ -18,11 +18,11 @@ public class Ticket {
     private final String id;
     private final String title;
     private final String description;
-    private final String category;
-    private final Priority priority;
+    private String category;
+    private Priority priority;
     private final User creator;
     private final LocalDateTime createdAt;
-    private final LocalDateTime slaDeadline;
+    private LocalDateTime slaDeadline;
 
     private TicketStatus status;
     private User assignedTechnician;
@@ -173,9 +173,29 @@ public class Ticket {
         }
     }
 
-    /** SR-13 (RED scaffold): supervisor reclassification not implemented yet. */
+    /**
+     * SR-13: a supervisor changes category and/or priority of a ticket that is not CLOSED.
+     * A priority change recomputes the response deadline from the original creation time (SR-10).
+     */
     public synchronized void reclassify(String newCategory, Priority newPriority, User actor, LocalDateTime timestamp) {
-        throw new UnsupportedOperationException("Reclassification not implemented");
+        if (actor == null || actor.getRole() != Role.SUPERVISOR) {
+            throw new PermissionDeniedException("Only a supervisor can change category or priority");
+        }
+        if (newCategory == null || !ALLOWED_CATEGORIES.contains(newCategory.toUpperCase())) {
+            throw new IllegalArgumentException("Invalid ticket category");
+        }
+        if (newPriority == null || timestamp == null) {
+            throw new IllegalArgumentException("Priority and timestamp are required");
+        }
+        if (this.status == TicketStatus.CLOSED) {
+            throw new IllegalStateException("Closed tickets cannot be reclassified");
+        }
+        String before = this.category + "/" + this.priority;
+        this.category = newCategory.toUpperCase();
+        this.priority = newPriority;
+        this.slaDeadline = this.createdAt.plusHours(newPriority.getSlaHours());
+        this.auditLogs.add(new AuditLog(this.status, this.status, actor, timestamp,
+                "Reclassified: " + before + " -> " + this.category + "/" + this.priority));
     }
 
     /**
