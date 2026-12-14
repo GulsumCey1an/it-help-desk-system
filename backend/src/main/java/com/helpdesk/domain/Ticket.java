@@ -8,6 +8,7 @@ import java.util.Set;
 
 public class Ticket {
     private static final Set<String> ALLOWED_CATEGORIES = Set.of("HARDWARE", "NETWORK", "SOFTWARE", "ACCOUNT");
+    private static final int MIN_RESOLUTION_NOTE_LENGTH = 15;
 
     private final String title;
     private final String description;
@@ -48,6 +49,45 @@ public class Ticket {
         this.status = TicketStatus.ASSIGNED;
         this.auditLogs.add(new AuditLog(previous, TicketStatus.ASSIGNED, assignedBy, timestamp,
                 "Assigned to technician: " + technician.getFullName()));
+    }
+
+    public void startWork(User technician, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.ASSIGNED && this.status != TicketStatus.REOPENED) {
+            throw new IllegalStateException("Ticket must be assigned or reopened before starting work");
+        }
+        if (technician == null || !technician.equals(this.assignedTechnician)) {
+            throw new IllegalStateException("Only the assigned technician can start work on this ticket");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
+
+        TicketStatus previous = this.status;
+        this.status = TicketStatus.IN_PROGRESS;
+        this.auditLogs.add(new AuditLog(previous, TicketStatus.IN_PROGRESS, technician, timestamp,
+                "Work started by technician"));
+    }
+
+    public void resolve(String note, User technician, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.IN_PROGRESS) {
+            throw new IllegalStateException("Ticket must be in progress before it can be resolved");
+        }
+        if (technician == null || !technician.equals(this.assignedTechnician)) {
+            throw new IllegalStateException("Only the assigned technician can resolve this ticket");
+        }
+        if (note == null || note.trim().length() < MIN_RESOLUTION_NOTE_LENGTH) {
+            throw new IllegalArgumentException("Resolution note must be at least 15 characters");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
+
+        TicketStatus previous = this.status;
+        this.resolutionNote = note.trim();
+        this.resolvedAt = timestamp;
+        this.status = TicketStatus.RESOLVED;
+        this.auditLogs.add(new AuditLog(previous, TicketStatus.RESOLVED, technician, timestamp,
+                "Resolved: " + this.resolutionNote));
     }
 
     private void validateAssignment(User technician, User assignedBy, LocalDateTime timestamp) {
