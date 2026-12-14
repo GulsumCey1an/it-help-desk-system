@@ -115,6 +115,11 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "image=ghcr.io/gulsumcey1an/it-help-desk-system" >> "$GITHUB_OUTPUT"
           echo "Building version $VERSION at ${GITHUB_SHA::7}"
+      - name: Get tested jar from the test job
+        uses: actions/download-artifact@v4
+        with:
+          name: it-helpdesk-${{ github.sha }}
+          path: backend/target
       - name: Build image
         run: |
           docker build --build-arg VERSION=${{ steps.meta.outputs.version }} --build-arg REVISION=${{ github.sha }} \

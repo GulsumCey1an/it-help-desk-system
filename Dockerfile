@@ -1,13 +1,6 @@
 # syntax=docker/dockerfile:1
-# Multi-stage build (KAN-36): build and test in a JDK image, run in a slim JRE image as non-root.
-FROM maven:3.9-eclipse-temurin-21 AS build
-WORKDIR /src
-COPY backend/pom.xml .
-RUN mvn -B -q dependency:go-offline
-COPY backend/src ./src
-# Tests already ran in the CI job; -DskipTests keeps the image build reproducible and fast.
-RUN mvn -B -q -DskipTests package && cp target/it-helpdesk-backend-*.jar /app.jar
-
+# Runtime image (KAN-36). The image packages the jar that CI has already built and tested
+# ("build once, deploy the tested artifact"; see D-09). Local use: run `mvn -B package` in backend/ first.
 FROM eclipse-temurin:21-jre
 ARG VERSION=dev
 ARG REVISION=unknown
@@ -18,7 +11,7 @@ LABEL org.opencontainers.image.title="it-helpdesk" \
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 helpdesk
-COPY --from=build /app.jar /opt/helpdesk/app.jar
+COPY backend/target/it-helpdesk-backend-*.jar /opt/helpdesk/app.jar
 USER helpdesk
 EXPOSE 8080
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=75"
