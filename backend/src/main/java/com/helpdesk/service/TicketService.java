@@ -72,4 +72,11 @@ public class TicketService {
         ticket.reclassify(category, priority, actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
+
+    /** KAN-13: supervisor hands a ticket to another technician. */
+    public Ticket reassign(User actor, String ticketId, User newTechnician, User expectedCurrentTechnician) {
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        ticket.reassign(newTechnician, expectedCurrentTechnician, actor, LocalDateTime.now(clock));
+        return repository.save(ticket);
+    }
 }

@@ -140,13 +140,18 @@ async function openTicket(id) {
     $('classifyError').hidden = true;
     if (canClassify) { $('cCategory').value = t.category; $('cPriority').value = t.priority; }
 
-    const canAssign = state.me.role === 'SUPERVISOR' && (t.status === 'OPEN' || t.status === 'REOPENED');
-    $('assignBox').hidden = !canAssign;
+    const isSupervisor = state.me.role === 'SUPERVISOR';
+    const canAssign = isSupervisor && (t.status === 'OPEN' || t.status === 'REOPENED');
+    const canReassign = isSupervisor && (t.status === 'ASSIGNED' || t.status === 'IN_PROGRESS');
+    state.selectedTechnicianId = t.assignedTechnician ? t.assignedTechnician.id : null;
+    $('assignBox').hidden = !(canAssign || canReassign);
     $('assignError').hidden = true;
-    if (canAssign) {
+    $('assignTitle').textContent = canReassign ? 'Reassign to another technician' : 'Assign to technician';
+    $('assignBtn').textContent = canReassign ? 'Reassign' : 'Assign';
+    if (canAssign || canReassign) {
         const select = $('techSelect');
         select.innerHTML = '';
-        state.users.filter((u) => u.role === 'TECHNICIAN').forEach((u) => {
+        state.users.filter((u) => u.role === 'TECHNICIAN' && u.id !== state.selectedTechnicianId).forEach((u) => {
             const option = document.createElement('option');
             option.value = u.id;
             option.textContent = u.fullName;
@@ -206,9 +211,14 @@ async function assignSelected() {
     const errorBox = $('assignError');
     errorBox.hidden = true;
     try {
-        const updated = await api(`/api/tickets/${encodeURIComponent(state.selectedId)}/assignment`, {
-            method: 'POST', body: JSON.stringify({ technicianId: Number($('techSelect').value) }),
-        });
+        const technicianId = Number($('techSelect').value);
+        const updated = state.selectedTechnicianId
+            ? await api(`/api/tickets/${encodeURIComponent(state.selectedId)}/reassignment`, {
+                method: 'POST', body: JSON.stringify({ technicianId, expectedTechnicianId: state.selectedTechnicianId }),
+            })
+            : await api(`/api/tickets/${encodeURIComponent(state.selectedId)}/assignment`, {
+                method: 'POST', body: JSON.stringify({ technicianId }),
+            });
         await loadTickets();
         await openTicket(updated.id);
         toast(`${updated.id} assigned to ${updated.assignedTechnician.fullName}`);

@@ -21,6 +21,9 @@ public final class ApiDtos {
     public record AssignTicketRequest(Long technicianId) {
     }
 
+    public record ReassignTicketRequest(Long technicianId, Long expectedTechnicianId) {
+    }
+
     public record ClassifyTicketRequest(String category, Priority priority) {
     }
 
