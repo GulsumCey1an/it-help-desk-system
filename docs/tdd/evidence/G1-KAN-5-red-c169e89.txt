@@ -1,0 +1,28 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49257508669 conclusion=failure sha=c169e890b4809cb2135050fb46686349cac7d133 branch=feature/KAN-5-unique-ticket-id at=2026-12-14T09:45:06Z
+2026-12-14T09:45:29.7430166Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T09:45:29.7442411Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:45:29.7651613Z [ERROR] Tests run: 2, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 0.036 s <<< FAILURE! -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T09:45:29.7653665Z [ERROR] com.helpdesk.domain.TicketIdGeneratorTest.concurrentAllocationNeverReturnsTheSameIdentifierTwice_SR05_NFR04 -- Time elapsed: 0.025 s <<< FAILURE!
+2026-12-14T09:45:29.7655242Z org.opentest4j.AssertionFailedError: every allocated ID must be distinct ==> expected: <1000> but was: <0>
+2026-12-14T09:45:29.7672265Z 	at com.helpdesk.domain.TicketIdGeneratorTest.concurrentAllocationNeverReturnsTheSameIdentifierTwice_SR05_NFR04(TicketIdGeneratorTest.java:48)
+2026-12-14T09:45:29.7676426Z [ERROR] com.helpdesk.domain.TicketIdGeneratorTest.firstIdentifiersFollowTheHdSixDigitFormatInIncreasingOrder_SR05 -- Time elapsed: 0.002 s <<< ERROR!
+2026-12-14T09:45:29.7677747Z java.lang.UnsupportedOperationException: Ticket ID generation not implemented
+2026-12-14T09:45:29.7678568Z 	at com.helpdesk.domain.TicketIdGenerator.next(TicketIdGenerator.java:10)
+2026-12-14T09:45:29.7680010Z 	at com.helpdesk.domain.TicketIdGeneratorTest.firstIdentifiersFollowTheHdSixDigitFormatInIncreasingOrder_SR05(TicketIdGeneratorTest.java:21)
+2026-12-14T09:45:30.0274621Z [ERROR] Failures: 
+2026-12-14T09:45:30.0275640Z [ERROR]   TicketIdGeneratorTest.concurrentAllocationNeverReturnsTheSameIdentifierTwice_SR05_NFR04:48 every allocated ID must be distinct ==> expected: <1000> but was: <0>
+2026-12-14T09:45:30.0276581Z [ERROR] Errors: 
+2026-12-14T09:45:30.0277553Z [ERROR]   TicketIdGeneratorTest.firstIdentifiersFollowTheHdSixDigitFormatInIncreasingOrder_SR05:21 » UnsupportedOperation Ticket ID generation not implemented
+2026-12-14T09:45:30.0278377Z [ERROR] Tests run: 6, Failures: 1, Errors: 1, Skipped: 0
+2026-12-14T09:45:30.0303132Z [INFO] BUILD FAILURE
+2026-12-14T09:45:30.0320681Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T09:45:30.0321419Z [ERROR] 
+2026-12-14T09:45:30.0322082Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T09:45:30.0322936Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T09:45:30.0323787Z [ERROR] -> [Help 1]
+2026-12-14T09:45:30.0324096Z [ERROR] 
+2026-12-14T09:45:30.0324500Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T09:45:30.0325052Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T09:45:30.0325473Z [ERROR] 
+2026-12-14T09:45:30.0325967Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T09:45:30.0326583Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

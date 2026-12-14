@@ -1,0 +1,1 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49261664700 conclusion=success sha=dfd22734a022667c6ebba3519586c1eab8880e1d branch=feature/KAN-5-tdd-green-evidence at=2026-12-14T10:08:10Z

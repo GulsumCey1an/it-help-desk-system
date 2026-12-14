@@ -1,0 +1,4 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49247575148 conclusion=success sha=a2b64fc05c210f3b5b19b1607c1c97c1c4ae1b37 branch=feature/KAN-5-ticket-creation event=pull_request at=2026-12-14T08:47:47Z
+2026-12-14T08:48:03.4022420Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T08:48:03.4648706Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+2026-12-14T08:48:03.6186320Z [INFO] BUILD SUCCESS

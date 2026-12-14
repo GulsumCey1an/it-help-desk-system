@@ -1,0 +1,5 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49249491538 conclusion=success sha=f23817a8196cf9bec88106e561199190ac74816e branch=feature/KAN-12-ticket-assignment event=pull_request at=2026-12-14T08:59:30Z
+2026-12-14T08:59:44.2568145Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T08:59:44.2627970Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T08:59:44.3242789Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+2026-12-14T08:59:44.4907395Z [INFO] BUILD SUCCESS

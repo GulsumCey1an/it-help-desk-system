@@ -1,0 +1,23 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49256262464 conclusion=failure sha=757ecb5367b3a8c9ef003f145bf0ee0ed40c2cb1 branch=feature/KAN-12-tdd-red-evidence at=2026-12-14T09:38:09Z
+2026-12-14T09:38:19.2035402Z [ERROR] COMPILATION ERROR : 
+2026-12-14T09:38:19.2038244Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketAssignmentTest.java:[17,15] cannot find symbol
+2026-12-14T09:38:19.2042943Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketAssignmentTest.java:[35,19] cannot find symbol
+2026-12-14T09:38:19.2075533Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketAssignmentTest.java:[40,19] cannot find symbol
+2026-12-14T09:38:19.2097208Z [INFO] BUILD FAILURE
+2026-12-14T09:38:19.2114478Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project it-helpdesk-backend: Compilation failure: Compilation failure: 
+2026-12-14T09:38:19.2117148Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketAssignmentTest.java:[17,15] cannot find symbol
+2026-12-14T09:38:19.2120944Z [ERROR]   symbol:   method assignTo(com.helpdesk.domain.User,com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T09:38:19.2122307Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T09:38:19.2124072Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketAssignmentTest.java:[35,19] cannot find symbol
+2026-12-14T09:38:19.2126058Z [ERROR]   symbol:   method assignTo(com.helpdesk.domain.User,com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T09:38:19.2127304Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T09:38:19.2137716Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketAssignmentTest.java:[40,19] cannot find symbol
+2026-12-14T09:38:19.2141199Z [ERROR]   symbol:   method assignTo(com.helpdesk.domain.User,com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T09:38:19.2147529Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T09:38:19.2148445Z [ERROR] -> [Help 1]
+2026-12-14T09:38:19.2154860Z [ERROR] 
+2026-12-14T09:38:19.2156335Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T09:38:19.2161356Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T09:38:19.2165041Z [ERROR] 
+2026-12-14T09:38:19.2166113Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T09:38:19.2169758Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
