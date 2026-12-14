@@ -11,7 +11,7 @@ public class Ticket {
     private static final Set<String> ALLOWED_CATEGORIES = Set.of("HARDWARE", "NETWORK", "SOFTWARE", "ACCOUNT");
     private static final int MIN_RESOLUTION_NOTE_LENGTH = 15;
     private static final int MAX_REOPEN_COUNT = 2;
-    private static final long REOPEN_WINDOW_HOURS = 72;
+    private static final Duration REOPEN_WINDOW = Duration.ofHours(72);
 
     private final String title;
     private final String description;
@@ -89,7 +89,7 @@ public class Ticket {
         }
         validateCreatorAction(requester, timestamp);
 
-        if (Duration.between(this.resolvedAt, timestamp).toHours() > REOPEN_WINDOW_HOURS) {
+        if (Duration.between(this.resolvedAt, timestamp).compareTo(REOPEN_WINDOW) > 0) {
             throw new IllegalStateException("Ticket cannot be reopened after 72 hours");
         }
         if (this.reopenCount >= MAX_REOPEN_COUNT) {
