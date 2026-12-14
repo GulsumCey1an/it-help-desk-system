@@ -113,4 +113,21 @@ class TicketApiIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message", containsString("technician")));
     }
+
+    @Test
+    void IT07_secondAssignmentOfAnAssignedTicketReturns409AndKeepsFirstTechnician_D02() throws Exception {
+        String id = submitAs(10, VALID);
+        mvc.perform(post("/api/tickets/" + id + "/assignment").header("X-User-Id", 20)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"technicianId\":30}"))
+                .andExpect(status().isOk());
+
+        mvc.perform(post("/api/tickets/" + id + "/assignment").header("X-User-Id", 20)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"technicianId\":31}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.message", containsString("ASSIGNED")));
+
+        mvc.perform(get("/api/tickets/" + id).header("X-User-Id", 20))
+                .andExpect(jsonPath("$.assignedTechnician.fullName", is("Mert Yildiz")))
+                .andExpect(jsonPath("$.auditTrail", hasSize(2)));
+    }
 }

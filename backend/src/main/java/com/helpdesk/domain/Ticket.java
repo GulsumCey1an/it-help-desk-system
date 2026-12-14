@@ -56,7 +56,7 @@ public class Ticket {
         this.auditLogs.add(new AuditLog(null, TicketStatus.OPEN, creator, createdAt, "Ticket submitted"));
     }
 
-    public void assignTo(User technician, User assignedBy, LocalDateTime timestamp) {
+    public synchronized void assignTo(User technician, User assignedBy, LocalDateTime timestamp) {
         validateAssignment(technician, assignedBy, timestamp);
 
         TicketStatus previous = this.status;
@@ -153,8 +153,9 @@ public class Ticket {
         if (technician == null || technician.getRole() != Role.TECHNICIAN) {
             throw new IllegalArgumentException("Ticket must be assigned to a valid technician");
         }
-        if (this.status == TicketStatus.CLOSED) {
-            throw new IllegalStateException("Closed tickets cannot be assigned");
+        if (this.status != TicketStatus.OPEN && this.status != TicketStatus.REOPENED) {
+            throw new IllegalStateException("Ticket in status " + this.status
+                    + " cannot be assigned; only OPEN or REOPENED tickets can");
         }
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp is required");
