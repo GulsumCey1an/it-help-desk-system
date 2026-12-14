@@ -64,7 +64,7 @@ public class Ticket {
 
     private void validateAssignment(User technician, User assignedBy, LocalDateTime timestamp) {
         if (assignedBy == null || assignedBy.getRole() != Role.SUPERVISOR) {
-            throw new IllegalStateException("Only a supervisor can assign tickets");
+            throw new PermissionDeniedException("Only a supervisor can assign tickets");
         }
         if (technician == null || technician.getRole() != Role.TECHNICIAN) {
             throw new IllegalArgumentException("Ticket must be assigned to a valid technician");
