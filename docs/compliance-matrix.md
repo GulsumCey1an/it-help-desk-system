@@ -38,7 +38,7 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 3.5 | ≥6 UR, ≥12 SR, ≥4 measurable NFR | 2 | Verified | 8 UR, 16 SR, 7 NFR |
 | 3.6 | Per requirement: ID, statement, classification, source, rationale, priority, dependencies, status, version, verification | 2 | Verified | SRS tables |
 | 3.7 | ≥2 form-based specifications, ≥1 decision table | 2 | Verified | FS-1…FS-3; DT-1, DT-2 |
-| 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Partial | NFR-03/04/05/07 measured; NFR-01/02/06 planned (KAN-39, KAN-42, KAN-36) |
+| 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Verified (NFR-02 partial) | NFR-01, 03, 04, 05, 06, 07 measured; NFR-02 usability done without timing |
 | 3.9 | ≥3 detailed scenarios | 2 | Verified | SC-1…SC-4 |
 | 3.10 | Acceptance criteria for every implemented item | 2 | Verified | SRS §5.7 + Jira |
 | 3.11 | Validation with client/role-player; issues and decisions recorded | 2 | Verified | V-1 internal, V-2 role-player (validation-log.md) |
