@@ -1,0 +1,30 @@
+sequenceDiagram
+    autonumber
+    actor SV as Supervisor
+    actor U as Requester (END_USER)
+    participant C as TicketController
+    participant S as TicketService
+    participant Repo as TicketRepository
+    participant T as Ticket
+    SV->>C: POST /api/tickets/HD-000005/assignment {technicianId: 30}
+    C->>S: assign(supervisor, "HD-000005", technician)
+    S->>Repo: findById("HD-000005")
+    alt ticket not found
+        Repo-->>S: empty
+        S-->>C: TicketNotFoundException
+        C-->>SV: 404 Not Found
+    else ticket found
+        Repo-->>S: ticket
+        S->>T: assignTo(technician, supervisor, now)
+        T->>T: check actor is SUPERVISOR, assignee is TECHNICIAN, status allows assignment
+        T->>T: status = ASSIGNED, audit "Assigned to technician"
+        S->>Repo: save(ticket)
+        C-->>SV: 200 OK {status ASSIGNED}
+    end
+    Note over U,T: Failure path (SR-04, NFR-03)
+    U->>C: POST /api/tickets/HD-000005/assignment {technicianId: 30}
+    C->>S: assign(requester, ...)
+    S->>T: assignTo(technician, requester, now)
+    T-->>S: PermissionDeniedException
+    C-->>U: 403 Forbidden (ticket unchanged)
+    Note over SV,T: Concurrent second assignment of the same ticket must be rejected with 409 once the ticket is no longer OPEN (D-02, KAN-33)

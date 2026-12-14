@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph Browser
+      UI[Static UI<br/>index.html / app.js]
+    end
+    subgraph App[Spring Boot application - Java 21]
+      direction LR
+      WEB[web<br/>TicketController, UserController<br/>ApiExceptionHandler, CurrentUserResolver]
+      SVC[service<br/>TicketService<br/>ports: TicketRepository, UserDirectory]
+      DOM[domain - framework-free<br/>Ticket, User, AuditLog, enums<br/>TicketIdGenerator]
+      PER[persistence<br/>InMemoryTicketRepository<br/>InMemoryUserDirectory]
+      CFG[config<br/>Clock, wiring, demo data]
+    end
+    UI -- "JSON over HTTP + X-User-Id" --> WEB
+    WEB --> SVC --> DOM
+    SVC -. port .-> PER
+    CFG --> SVC
+    subgraph Toolchain
+      GH[GitHub repo + PRs] --> CI[GitHub Actions<br/>build, tests, JaCoCo, jar, UI journey]
+      JIRA[Jira KAN board] -. keys in branches/commits .- GH
+    end

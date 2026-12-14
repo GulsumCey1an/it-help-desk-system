@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> OPEN : submit [valid input] / allocate HD id, set SLA deadline
+    OPEN --> ASSIGNED : assign(technician) [actor = SUPERVISOR]
+    ASSIGNED --> IN_PROGRESS : start [actor = assigned technician]
+    IN_PROGRESS --> RESOLVED : resolve(note) [actor = assigned technician, note >= 10 chars]
+    RESOLVED --> CLOSED : close [actor = requester or SUPERVISOR]
+    RESOLVED --> REOPENED : reopen [actor = requester, <= 168 h since resolution, reopenCount < 2] / reopenCount++
+    REOPENED --> ASSIGNED : assign(technician) [actor = SUPERVISOR]
+    REOPENED --> IN_PROGRESS : start [actor = assigned technician]
+    CLOSED --> [*]
+    note right of OPEN
+        Overdue when still OPEN after slaDeadline (SR-15)
+    end note

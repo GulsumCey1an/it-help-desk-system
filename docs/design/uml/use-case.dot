@@ -1,0 +1,19 @@
+digraph UseCase {
+  rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10, arrowhead=none];
+  subgraph actors_left { rank=same; R [shape=box, style="rounded", label="Requester\n(END_USER)"]; }
+  subgraph actors_right { rank=same; T [shape=box, style="rounded", label="Technician"]; S [shape=box, style="rounded", label="Supervisor"]; }
+  subgraph cluster_sys { label="IT Help Desk System"; style="rounded"; color="#2457c5"; fontcolor="#2457c5";
+    node [shape=ellipse, style=filled, fillcolor="#eef3fe", color="#2457c5"];
+    U1 [label="Submit ticket\n(UR-01)"]; U2 [label="Track own tickets\n(UR-02)"]; U3 [label="Reopen resolved ticket\n(UR-06)"];
+    U4 [label="Close resolved ticket"]; U5 [label="Classify ticket\n(UR-03)"]; U6 [label="Assign ticket\n(UR-04)"];
+    U7 [label="View service dashboard\n(UR-07)"]; U8 [label="Start / resolve ticket\n(UR-05)"]; U9 [label="View assigned tickets"];
+    U10 [label="Validate ticket fields", fillcolor="#f2f4f7"]; U11 [label="Compute SLA deadline\n(UR-08)", fillcolor="#f2f4f7"];
+    U12 [label="Write audit entry", fillcolor="#f2f4f7"];
+  }
+  R -> U1; R -> U2; R -> U3; R -> U4;
+  S -> U5; S -> U6; S -> U7; S -> U4; S -> U2 [label="all tickets"];
+  T -> U8; T -> U9;
+  U1 -> U10 [style=dashed, arrowhead=open, label="«include»"]; U1 -> U11 [style=dashed, arrowhead=open, label="«include»"];
+  U6 -> U12 [style=dashed, arrowhead=open, label="«include»"]; U8 -> U12 [style=dashed, arrowhead=open, label="«include»"];
+  U3 -> U12 [style=dashed, arrowhead=open, label="«include»"];
+}
