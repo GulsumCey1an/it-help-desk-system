@@ -80,6 +80,8 @@ public class Ticket {
         }
     }
 
+    /** RED scaffold for SR-05: identity not yet stored on the ticket. */
+    public String getId() { return null; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public String getCategory() { return category; }
