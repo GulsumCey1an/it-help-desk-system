@@ -165,9 +165,7 @@ public class Ticket {
     private void validateCreationInputs(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
         requireText(title, "Title", MAX_TITLE_LENGTH);
         requireText(description, "Description", MAX_DESCRIPTION_LENGTH);
-        if (category == null || !ALLOWED_CATEGORIES.contains(category.toUpperCase())) {
-            throw new IllegalArgumentException("Invalid ticket category");
-        }
+        requireCategory(category);
         if (priority == null || creator == null || createdAt == null) {
             throw new IllegalArgumentException("Priority, creator, and timestamp are required");
         }
@@ -181,9 +179,7 @@ public class Ticket {
         if (actor == null || actor.getRole() != Role.SUPERVISOR) {
             throw new PermissionDeniedException("Only a supervisor can change category or priority");
         }
-        if (newCategory == null || !ALLOWED_CATEGORIES.contains(newCategory.toUpperCase())) {
-            throw new IllegalArgumentException("Invalid ticket category");
-        }
+        String normalizedCategory = requireCategory(newCategory);
         if (newPriority == null || timestamp == null) {
             throw new IllegalArgumentException("Priority and timestamp are required");
         }
@@ -191,7 +187,7 @@ public class Ticket {
             throw new IllegalStateException("Closed tickets cannot be reclassified");
         }
         String before = this.category + "/" + this.priority;
-        this.category = newCategory.toUpperCase();
+        this.category = normalizedCategory;
         this.priority = newPriority;
         this.slaDeadline = this.createdAt.plusHours(newPriority.getSlaHours());
         this.auditLogs.add(new AuditLog(this.status, this.status, actor, timestamp,
@@ -216,6 +212,14 @@ public class Ticket {
             case TECHNICIAN -> viewer.equals(assignedTechnician);
             case END_USER -> viewer.equals(creator);
         };
+    }
+
+    /** Validates a category against the allowed set and returns its normalized (upper-case) form. */
+    private static String requireCategory(String category) {
+        if (category == null || !ALLOWED_CATEGORIES.contains(category.toUpperCase())) {
+            throw new IllegalArgumentException("Invalid ticket category");
+        }
+        return category.toUpperCase();
     }
 
     private static void requireText(String value, String field, int maxLength) {
