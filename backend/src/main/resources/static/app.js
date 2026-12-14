@@ -1,0 +1,220 @@
+'use strict';
+
+// Browser client of the REST API (KAN-31). All data shown comes from /api/*.
+const state = { users: [], me: null, tickets: [], selectedId: null };
+const $ = (id) => document.getElementById(id);
+
+const STATUS_LABEL = { OPEN: 'Open', ASSIGNED: 'Assigned', IN_PROGRESS: 'In progress',
+    RESOLVED: 'Resolved', REOPENED: 'Reopened', CLOSED: 'Closed' };
+const titleCase = (s) => s.charAt(0) + s.slice(1).toLowerCase();
+
+async function api(path, options = {}) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (state.me) headers['X-User-Id'] = String(state.me.id);
+    const response = await fetch(path, { ...options, headers });
+    const body = response.status === 204 ? null : await response.json().catch(() => null);
+    if (!response.ok) {
+        const error = new Error(body && body.message ? body.message : `Request failed (${response.status})`);
+        error.status = response.status;
+        throw error;
+    }
+    return body;
+}
+
+function formatDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    return d.toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+
+function badge(text, cls) {
+    const span = document.createElement('span');
+    span.className = `badge ${cls}`;
+    span.textContent = text;
+    return span;
+}
+
+function toast(message) {
+    const el = $('toast');
+    el.textContent = message;
+    el.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { el.hidden = true; }, 3200);
+}
+
+function showView(view) {
+    $('viewTickets').hidden = view !== 'tickets';
+    $('viewNew').hidden = view !== 'new';
+    document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+    if (view === 'new') { $('fTitle').focus(); }
+}
+
+async function loadUsers() {
+    state.users = await api('/api/users');
+    const select = $('userSelect');
+    select.innerHTML = '';
+    for (const u of state.users) {
+        const option = document.createElement('option');
+        option.value = u.id;
+        option.textContent = `${u.fullName} (${titleCase(u.role.replace('_', ' '))})`;
+        select.appendChild(option);
+    }
+    const remembered = Number(sessionStorageGet('helpdesk.user'));
+    const initial = state.users.find((u) => u.id === remembered) || state.users[0];
+    select.value = initial.id;
+    await switchUser(initial.id);
+}
+
+function sessionStorageGet(key) {
+    try { return window.sessionStorage.getItem(key); } catch (e) { return null; }
+}
+function sessionStorageSet(key, value) {
+    try { window.sessionStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+}
+
+async function switchUser(id) {
+    state.me = state.users.find((u) => u.id === Number(id));
+    sessionStorageSet('helpdesk.user', String(state.me.id));
+    $('roleBadge').textContent = titleCase(state.me.role.replace('_', ' '));
+    const isRequester = state.me.role === 'END_USER';
+    $('listTitle').textContent = state.me.role === 'SUPERVISOR' ? 'All tickets'
+        : state.me.role === 'TECHNICIAN' ? 'Tickets assigned to me' : 'My tickets';
+    $('listHint').textContent = isRequester ? 'Tickets you submitted, newest first.'
+        : 'Tickets you are permitted to see, newest first.';
+    closeDrawer();
+    await loadTickets();
+}
+
+async function loadTickets() {
+    state.tickets = await api('/api/tickets');
+    const rows = $('ticketRows');
+    rows.innerHTML = '';
+    for (const t of state.tickets) {
+        const tr = document.createElement('tr');
+        tr.dataset.id = t.id;
+        if (t.id === state.selectedId) tr.classList.add('selected');
+        const cells = [
+            [t.id, 'mono'], [t.title, 'title'], [titleCase(t.category), ''], [null, ''], [null, ''],
+            [formatDate(t.slaDeadline), ''], [t.requester ? t.requester.fullName : '—', ''],
+            [t.assignedTechnician ? t.assignedTechnician.fullName : 'Unassigned', t.assignedTechnician ? '' : 'muted'],
+        ];
+        cells.forEach(([text, cls], i) => {
+            const td = document.createElement('td');
+            if (cls) td.className = cls;
+            if (i === 2 || i === 6) td.classList.add('opt');
+            if (i === 3) td.appendChild(badge(titleCase(t.priority), `pr-${t.priority}`));
+            else if (i === 4) td.appendChild(badge(STATUS_LABEL[t.status], `st-${t.status}`));
+            else td.textContent = text;
+            tr.appendChild(td);
+        });
+        tr.addEventListener('click', () => openTicket(t.id));
+        rows.appendChild(tr);
+    }
+    $('emptyState').hidden = state.tickets.length > 0;
+}
+
+async function openTicket(id) {
+    const t = await api(`/api/tickets/${encodeURIComponent(id)}`);
+    state.selectedId = t.id;
+    document.querySelectorAll('#ticketRows tr').forEach((tr) => tr.classList.toggle('selected', tr.dataset.id === t.id));
+    $('dId').textContent = t.id;
+    $('dTitle').textContent = t.title;
+    const badges = $('dBadges');
+    badges.innerHTML = '';
+    badges.appendChild(badge(STATUS_LABEL[t.status], `st-${t.status}`));
+    badges.appendChild(badge(`${titleCase(t.priority)} priority`, `pr-${t.priority}`));
+    $('dRequester').textContent = t.requester.fullName;
+    $('dCategory').textContent = titleCase(t.category);
+    $('dCreated').textContent = formatDate(t.createdAt);
+    $('dDeadline').textContent = formatDate(t.slaDeadline);
+    $('dTech').textContent = t.assignedTechnician ? t.assignedTechnician.fullName : 'Unassigned';
+    $('dDescription').textContent = t.description;
+
+    const canAssign = state.me.role === 'SUPERVISOR' && (t.status === 'OPEN' || t.status === 'REOPENED');
+    $('assignBox').hidden = !canAssign;
+    $('assignError').hidden = true;
+    if (canAssign) {
+        const select = $('techSelect');
+        select.innerHTML = '';
+        state.users.filter((u) => u.role === 'TECHNICIAN').forEach((u) => {
+            const option = document.createElement('option');
+            option.value = u.id;
+            option.textContent = u.fullName;
+            select.appendChild(option);
+        });
+    }
+
+    const audit = $('dAudit');
+    audit.innerHTML = '';
+    t.auditTrail.forEach((entry) => {
+        const li = document.createElement('li');
+        const what = document.createElement('div');
+        what.textContent = entry.note;
+        const when = document.createElement('div');
+        when.className = 'when';
+        const transition = entry.previousState ? `${STATUS_LABEL[entry.previousState]} → ${STATUS_LABEL[entry.newState]}` : STATUS_LABEL[entry.newState];
+        when.textContent = `${formatDate(entry.timestamp)} · ${entry.performedBy.fullName} · ${transition}`;
+        li.append(what, when);
+        audit.appendChild(li);
+    });
+    $('drawer').hidden = false;
+    document.body.classList.add('drawer-open');
+}
+
+function closeDrawer() {
+    state.selectedId = null;
+    $('drawer').hidden = true;
+    document.body.classList.remove('drawer-open');
+    document.querySelectorAll('#ticketRows tr').forEach((tr) => tr.classList.remove('selected'));
+}
+
+async function submitTicket(event) {
+    event.preventDefault();
+    const errorBox = $('formError');
+    errorBox.hidden = true;
+    const payload = {
+        title: $('fTitle').value,
+        description: $('fDescription').value,
+        category: $('fCategory').value,
+        priority: $('fPriority').value,
+    };
+    try {
+        const created = await api('/api/tickets', { method: 'POST', body: JSON.stringify(payload) });
+        $('ticketForm').reset();
+        $('fPriority').value = 'MEDIUM';
+        showView('tickets');
+        await loadTickets();
+        await openTicket(created.id);
+        toast(`Ticket ${created.id} submitted`);
+    } catch (e) {
+        errorBox.textContent = e.message;
+        errorBox.hidden = false;
+    }
+}
+
+async function assignSelected() {
+    const errorBox = $('assignError');
+    errorBox.hidden = true;
+    try {
+        const updated = await api(`/api/tickets/${encodeURIComponent(state.selectedId)}/assignment`, {
+            method: 'POST', body: JSON.stringify({ technicianId: Number($('techSelect').value) }),
+        });
+        await loadTickets();
+        await openTicket(updated.id);
+        toast(`${updated.id} assigned to ${updated.assignedTechnician.fullName}`);
+    } catch (e) {
+        errorBox.textContent = e.message;
+        errorBox.hidden = false;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    $('userSelect').addEventListener('change', (e) => switchUser(e.target.value));
+    document.querySelectorAll('.nav-item').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
+    $('newFromList').addEventListener('click', () => showView('new'));
+    $('cancelNew').addEventListener('click', () => showView('tickets'));
+    $('ticketForm').addEventListener('submit', submitTicket);
+    $('closeDrawer').addEventListener('click', closeDrawer);
+    $('assignBtn').addEventListener('click', assignSelected);
+    loadUsers().catch((e) => toast(e.message));
+});

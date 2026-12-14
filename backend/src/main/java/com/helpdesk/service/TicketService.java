@@ -51,4 +51,13 @@ public class TicketService {
         return ticket;
     }
 
+    /**
+     * SR-03, SR-04: assigns a visible ticket to a technician. Authorization and
+     * state rules are enforced by {@link Ticket#assignTo}.
+     */
+    public Ticket assign(User actor, String ticketId, User technician) {
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        ticket.assignTo(technician, actor, LocalDateTime.now(clock));
+        return repository.save(ticket);
+    }
 }

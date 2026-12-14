@@ -5,6 +5,7 @@ on:
     branches: [ main, 'feature/**' ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   test-and-coverage:
@@ -16,6 +17,82 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
-      - name: Run Tests & JaCoCo Report
+      # verify = compile, unit + integration + acceptance tests, JaCoCo report, package.
+      # Packaging only happens if every test passes (Maven stops at the first failing phase).
+      - name: Build, test and package
         working-directory: ./backend
-        run: mvn clean test jacoco:report
+        run: mvn -B clean verify
+      - name: Coverage summary
+        if: always()
+        working-directory: ./backend
+        run: |
+          [ -f target/site/jacoco/jacoco.csv ] || exit 0
+          python3 - <<'PY'
+          import csv, collections
+          rows = list(csv.DictReader(open('target/site/jacoco/jacoco.csv')))
+          agg = collections.defaultdict(lambda: [0, 0, 0, 0])
+          for r in rows:
+              for key in (r['PACKAGE'], 'CORE(domain+service)' if r['PACKAGE'] in ('com.helpdesk.domain', 'com.helpdesk.service') else None, 'ALL'):
+                  if key:
+                      a = agg[key]
+                      a[0] += int(r['LINE_COVERED']); a[1] += int(r['LINE_MISSED'])
+                      a[2] += int(r['BRANCH_COVERED']); a[3] += int(r['BRANCH_MISSED'])
+          for k, (lc, lm, bc, bm) in sorted(agg.items()):
+              print(f"COVERAGE {k:28s} lines {100*lc/max(lc+lm,1):5.1f}% ({lc}/{lc+lm})  branches {100*bc/max(bc+bm,1):5.1f}% ({bc}/{bc+bm})")
+          PY
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.sha }}
+          path: backend/target/surefire-reports/
+          if-no-files-found: ignore
+      - name: Publish coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report-${{ github.sha }}
+          path: backend/target/site/jacoco/
+          if-no-files-found: ignore
+      - name: Publish application package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: it-helpdesk-${{ github.sha }}
+          path: backend/target/*.jar
+
+  ui-journey:
+    # Browser test of the critical user journey against the packaged application.
+    needs: test-and-coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: actions/download-artifact@v4
+        with:
+          name: it-helpdesk-${{ github.sha }}
+          path: app
+      - name: Start application
+        run: |
+          nohup java -jar app/*.jar > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:8080/api/users > /dev/null && exit 0; sleep 1; done
+          cat app.log; exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run UI journey
+        working-directory: ./e2e
+        run: npm install --no-audit --no-fund && SHOT_DIR=../screenshots node ui-journey.mjs
+      - name: Publish screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots-${{ github.sha }}
+          path: screenshots/
+          if-no-files-found: ignore
+      - name: Print screenshots (evidence runs only)
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[evidence]'))
+        run: for f in screenshots/*.png; do echo "BEGIN-SHOT $(basename $f)"; base64 -w 20000 "$f"; echo "END-SHOT"; done

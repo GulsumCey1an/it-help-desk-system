@@ -1,0 +1,68 @@
+package com.helpdesk.web;
+
+import com.helpdesk.domain.User;
+import com.helpdesk.service.TicketService;
+import com.helpdesk.web.ApiDtos.AssignTicketRequest;
+import com.helpdesk.web.ApiDtos.CreateTicketRequest;
+import com.helpdesk.web.ApiDtos.TicketDetails;
+import com.helpdesk.web.ApiDtos.TicketSummary;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/** REST interface of the ticket workflow (KAN-31). */
+@RestController
+@RequestMapping("/api/tickets")
+public class TicketController {
+
+    private final TicketService tickets;
+    private final CurrentUserResolver currentUser;
+
+    public TicketController(TicketService tickets, CurrentUserResolver currentUser) {
+        this.tickets = tickets;
+        this.currentUser = currentUser;
+    }
+
+    /** SR-01, SR-02, SR-05. */
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public TicketDetails submit(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                                @RequestBody CreateTicketRequest request) {
+        User requester = currentUser.resolve(userId);
+        return TicketDetails.of(tickets.submit(requester, request.title(), request.description(),
+                request.category(), request.priority()));
+    }
+
+    /** SR-06, SR-07. */
+    @GetMapping
+    public List<TicketSummary> list(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
+        return tickets.listVisibleTickets(currentUser.resolve(userId)).stream().map(TicketSummary::of).toList();
+    }
+
+    /** SR-06, SR-07. */
+    @GetMapping("/{id}")
+    public TicketDetails details(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                                 @PathVariable String id) {
+        return TicketDetails.of(tickets.getVisibleTicket(currentUser.resolve(userId), id));
+    }
+
+    /** SR-03, SR-04. */
+    @PostMapping("/{id}/assignment")
+    public TicketDetails assign(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                                @PathVariable String id, @RequestBody AssignTicketRequest request) {
+        User actor = currentUser.resolve(userId);
+        if (request == null || request.technicianId() == null) {
+            throw new IllegalArgumentException("technicianId is required");
+        }
+        User technician = currentUser.require(request.technicianId(), "technician");
+        return TicketDetails.of(tickets.assign(actor, id, technician));
+    }
+}
