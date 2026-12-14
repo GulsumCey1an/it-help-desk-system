@@ -26,10 +26,20 @@ jobs:
         if: always()
         working-directory: ./backend
         run: |
-          if [ -f target/site/jacoco/jacoco.csv ]; then
-            awk -F, 'NR>1 {pkg[$2]+=0; lm[$2]+=$8; lc[$2]+=$9; bm[$2]+=$6; bc[$2]+=$7}
-                     END {for (p in lm) printf "COVERAGE %-28s lines %5.1f%%  branches %5.1f%%\n", p, 100*lc[p]/(lm[p]+lc[p]), (bm[p]+bc[p])>0?100*bc[p]/(bm[p]+bc[p]):100}' target/site/jacoco/jacoco.csv | sort
-          fi
+          [ -f target/site/jacoco/jacoco.csv ] || exit 0
+          python3 - <<'PY'
+          import csv, collections
+          rows = list(csv.DictReader(open('target/site/jacoco/jacoco.csv')))
+          agg = collections.defaultdict(lambda: [0, 0, 0, 0])
+          for r in rows:
+              for key in (r['PACKAGE'], 'CORE(domain+service)' if r['PACKAGE'] in ('com.helpdesk.domain', 'com.helpdesk.service') else None, 'ALL'):
+                  if key:
+                      a = agg[key]
+                      a[0] += int(r['LINE_COVERED']); a[1] += int(r['LINE_MISSED'])
+                      a[2] += int(r['BRANCH_COVERED']); a[3] += int(r['BRANCH_MISSED'])
+          for k, (lc, lm, bc, bm) in sorted(agg.items()):
+              print(f"COVERAGE {k:28s} lines {100*lc/max(lc+lm,1):5.1f}% ({lc}/{lc+lm})  branches {100*bc/max(bc+bm,1):5.1f}% ({bc}/{bc+bm})")
+          PY
       - name: Publish test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,6 +93,6 @@ jobs:
           name: ui-screenshots-${{ github.sha }}
           path: screenshots/
           if-no-files-found: ignore
-      - name: Print screenshots (manual evidence runs only)
-        if: always() && github.event_name == 'workflow_dispatch'
+      - name: Print screenshots (evidence runs only)
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[evidence]'))
         run: for f in screenshots/*.png; do echo "BEGIN-SHOT $(basename $f)"; base64 -w 20000 "$f"; echo "END-SHOT"; done
