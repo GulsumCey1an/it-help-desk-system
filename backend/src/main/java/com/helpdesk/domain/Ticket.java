@@ -228,11 +228,12 @@ public class Ticket {
     }
 
     /**
-     * SR-15: a ticket is overdue when it is still OPEN strictly after its response deadline.
-     * Assumption A-03: assignment counts as the response.
+     * SR-15 v1.1 (CR-02): a ticket is overdue when no technician has started work
+     * (status OPEN or ASSIGNED) strictly after its response deadline.
      */
     public boolean isOverdue(LocalDateTime now) {
-        return status == TicketStatus.OPEN && now.isAfter(slaDeadline);
+        boolean awaitingResponse = status == TicketStatus.OPEN || status == TicketStatus.ASSIGNED;
+        return awaitingResponse && now.isAfter(slaDeadline);
     }
 
     /** Visibility rule SR-07 / decision table DT-2. */

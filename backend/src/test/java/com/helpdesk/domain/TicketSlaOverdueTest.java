@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * KAN-35 / SR-15 / scenario SC-4: a ticket still OPEN after its response deadline is overdue.
- * Baseline assumption A-03: the response is the assignment, so assigned tickets are not open breaches.
+ * SRS v1.1 / CR-02: the response is the technician starting work, so OPEN and ASSIGNED tickets can be overdue.
  */
 class TicketSlaOverdueTest {
 
@@ -43,11 +43,26 @@ class TicketSlaOverdueTest {
         assertTrue(low.isOverdue(created.plusHours(48).plusMinutes(1)));
     }
 
-    @Test
-    void assignedTicketIsNotAnOpenBreachEvenAfterTheDeadline_SR15_A03() {
-        Ticket ticket = critical();
-        ticket.assignTo(mert, selin, created.plusHours(3));
+    // CR-02 (client decision 14 Dec 2026): "response" = technician starts work.
+    // Removed test assignedTicketIsNotAnOpenBreachEvenAfterTheDeadline_SR15_A03 — the old behaviour
+    // (assignment counts as response) is no longer required.
 
-        assertFalse(ticket.isOverdue(created.plusHours(4)));
+    @Test
+    void assignedButNotStartedTicketIsOverdueAfterTheDeadline_SR15_CR02() {
+        Ticket ticket = critical();
+        ticket.assignTo(mert, selin, created.plusMinutes(30));
+
+        assertFalse(ticket.isOverdue(created.plusHours(2)));
+        assertTrue(ticket.isOverdue(created.plusHours(2).plusMinutes(1)),
+                "assignment alone is not a response any more");
+    }
+
+    @Test
+    void ticketIsNotOverdueOnceATechnicianHasStartedWork_SR15_CR02() {
+        Ticket ticket = critical();
+        ticket.assignTo(mert, selin, created.plusMinutes(30));
+        ticket.startWork(mert, created.plusHours(1));
+
+        assertFalse(ticket.isOverdue(created.plusHours(5)));
     }
 }
