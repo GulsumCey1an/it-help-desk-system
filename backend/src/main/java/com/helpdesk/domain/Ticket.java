@@ -8,7 +8,10 @@ import java.util.Set;
 
 public class Ticket {
     private static final Set<String> ALLOWED_CATEGORIES = Set.of("HARDWARE", "NETWORK", "SOFTWARE", "ACCOUNT");
+    static final int MAX_TITLE_LENGTH = 100;
+    static final int MAX_DESCRIPTION_LENGTH = 2000;
 
+    private final String id;
     private final String title;
     private final String description;
     private final String category;
@@ -24,9 +27,18 @@ public class Ticket {
     private int reopenCount;
     private final List<AuditLog> auditLogs = new ArrayList<>();
 
+    /**
+     * Creates a ticket that has not been registered yet (no identifier).
+     * Used by domain unit tests; the application always registers tickets with an ID (SR-05).
+     */
     public Ticket(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
+        this(null, title, description, category, priority, creator, createdAt);
+    }
+
+    public Ticket(String id, String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
         validateCreationInputs(title, description, category, priority, creator, createdAt);
 
+        this.id = id;
         this.title = title.trim();
         this.description = description.trim();
         this.category = category.toUpperCase();
@@ -69,8 +81,14 @@ public class Ticket {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be blank");
         }
+        if (title.trim().length() > MAX_TITLE_LENGTH) {
+            throw new IllegalArgumentException("Title must not exceed " + MAX_TITLE_LENGTH + " characters");
+        }
         if (description == null || description.trim().isEmpty()) {
             throw new IllegalArgumentException("Description cannot be blank");
+        }
+        if (description.trim().length() > MAX_DESCRIPTION_LENGTH) {
+            throw new IllegalArgumentException("Description must not exceed " + MAX_DESCRIPTION_LENGTH + " characters");
         }
         if (category == null || !ALLOWED_CATEGORIES.contains(category.toUpperCase())) {
             throw new IllegalArgumentException("Invalid ticket category");
@@ -80,8 +98,7 @@ public class Ticket {
         }
     }
 
-    /** RED scaffold for SR-05: identity not yet stored on the ticket. */
-    public String getId() { return null; }
+    public String getId() { return id; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public String getCategory() { return category; }
