@@ -16,6 +16,28 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: 'maven'
-      - name: Run Tests & JaCoCo Report
+      # verify = compile, unit + integration + acceptance tests, JaCoCo report, package.
+      # Packaging only happens if every test passes (Maven stops at the first failing phase).
+      - name: Build, test and package
         working-directory: ./backend
-        run: mvn clean test jacoco:report
+        run: mvn -B clean verify
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.sha }}
+          path: backend/target/surefire-reports/
+          if-no-files-found: ignore
+      - name: Publish coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report-${{ github.sha }}
+          path: backend/target/site/jacoco/
+          if-no-files-found: ignore
+      - name: Publish application package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: it-helpdesk-${{ github.sha }}
+          path: backend/target/*.jar

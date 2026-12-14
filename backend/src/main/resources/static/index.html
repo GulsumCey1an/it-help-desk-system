@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus IT Help Desk</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark" aria-hidden="true">HD</span>
+        <div>
+            <div class="brand-name">Campus IT Help Desk</div>
+            <div class="brand-sub">Service request workflow</div>
+        </div>
+    </div>
+    <div class="identity">
+        <label for="userSelect">Acting as</label>
+        <select id="userSelect" aria-describedby="identityHint"></select>
+        <span id="roleBadge" class="role-badge"></span>
+    </div>
+</header>
+<div class="notice" id="identityHint">Demo environment: synthetic users and data, simulated sign-in. Do not enter real personal information.</div>
+
+<main class="layout">
+    <nav class="sidenav" aria-label="Sections">
+        <button class="nav-item active" data-view="tickets" id="navTickets">Tickets</button>
+        <button class="nav-item" data-view="new" id="navNew">New ticket</button>
+    </nav>
+
+    <section class="content">
+        <div id="viewTickets" class="view">
+            <div class="view-head">
+                <div>
+                    <h1 id="listTitle">My tickets</h1>
+                    <p class="muted" id="listHint">Tickets you can see, newest first.</p>
+                </div>
+                <button class="btn btn-primary" id="newFromList">+ New ticket</button>
+            </div>
+            <div class="card table-card">
+                <table class="tickets" aria-describedby="listHint">
+                    <thead>
+                    <tr>
+                        <th>ID</th><th>Title</th><th>Category</th><th>Priority</th><th>Status</th>
+                        <th>Response due</th><th>Requester</th><th>Technician</th>
+                    </tr>
+                    </thead>
+                    <tbody id="ticketRows"></tbody>
+                </table>
+                <div class="empty" id="emptyState" hidden>No tickets to show.</div>
+            </div>
+        </div>
+
+        <div id="viewNew" class="view" hidden>
+            <div class="view-head">
+                <div>
+                    <h1>Submit a ticket</h1>
+                    <p class="muted">Describe the problem; the IT Support Unit will classify and assign it.</p>
+                </div>
+            </div>
+            <form class="card form" id="ticketForm" novalidate>
+                <label>Title <span class="hint">(max 100 characters)</span>
+                    <input name="title" id="fTitle" maxlength="120" placeholder="e.g. Projector in B-204 shows no signal">
+                </label>
+                <label>Description <span class="hint">(max 2,000 characters)</span>
+                    <textarea name="description" id="fDescription" rows="5"></textarea>
+                </label>
+                <div class="row">
+                    <label>Category
+                        <select name="category" id="fCategory">
+                            <option value="HARDWARE">Hardware</option>
+                            <option value="NETWORK">Network</option>
+                            <option value="SOFTWARE">Software</option>
+                            <option value="ACCOUNT">Account</option>
+                        </select>
+                    </label>
+                    <label>Priority
+                        <select name="priority" id="fPriority">
+                            <option value="LOW">Low — response within 48 h</option>
+                            <option value="MEDIUM" selected>Medium — response within 24 h</option>
+                            <option value="HIGH">High — response within 8 h</option>
+                            <option value="CRITICAL">Critical — response within 2 h</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-error" id="formError" role="alert" hidden></div>
+                <div class="actions">
+                    <button type="button" class="btn" id="cancelNew">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="submitTicket">Submit ticket</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <aside class="drawer" id="drawer" hidden aria-label="Ticket details">
+        <div class="drawer-head">
+            <div>
+                <div class="muted mono" id="dId"></div>
+                <h2 id="dTitle"></h2>
+            </div>
+            <button class="btn btn-ghost" id="closeDrawer" aria-label="Close">✕</button>
+        </div>
+        <div class="badges" id="dBadges"></div>
+        <dl class="facts">
+            <dt>Requester</dt><dd id="dRequester"></dd>
+            <dt>Category</dt><dd id="dCategory"></dd>
+            <dt>Submitted</dt><dd id="dCreated"></dd>
+            <dt>Response due</dt><dd id="dDeadline"></dd>
+            <dt>Technician</dt><dd id="dTech"></dd>
+        </dl>
+        <h3>Description</h3>
+        <p class="description" id="dDescription"></p>
+        <div class="assign card" id="assignBox" hidden>
+            <h3>Assign to technician</h3>
+            <div class="row">
+                <select id="techSelect"></select>
+                <button class="btn btn-primary" id="assignBtn">Assign</button>
+            </div>
+            <div class="form-error" id="assignError" role="alert" hidden></div>
+        </div>
+        <h3>History</h3>
+        <ol class="timeline" id="dAudit"></ol>
+    </aside>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
