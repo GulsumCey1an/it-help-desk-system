@@ -46,6 +46,11 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     ResponseEntity<ApiError> unexpected(Exception e) {
+        if (e instanceof org.springframework.web.ErrorResponse framework) {
+            // Framework errors (unknown path 404, wrong method 405, ...) keep their own status (D-08)
+            HttpStatus status = HttpStatus.valueOf(framework.getStatusCode().value());
+            return error(status, status.getReasonPhrase());
+        }
         log.error("Unexpected error", e);
         return error(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error; see server log");
     }
