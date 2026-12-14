@@ -36,7 +36,7 @@ public class TicketService {
     public List<Ticket> listVisibleTickets(User viewer) {
         Objects.requireNonNull(viewer, "viewer is required");
         return repository.findAll().stream()
-                .filter(ticket -> canView(viewer, ticket))
+                .filter(ticket -> ticket.isVisibleTo(viewer))
                 .sorted(Comparator.comparing(Ticket::getCreatedAt).thenComparing(Ticket::getId).reversed())
                 .toList();
     }
@@ -45,22 +45,10 @@ public class TicketService {
     public Ticket getVisibleTicket(User viewer, String ticketId) {
         Objects.requireNonNull(viewer, "viewer is required");
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
-        if (!canView(viewer, ticket)) {
+        if (!ticket.isVisibleTo(viewer)) {
             throw new PermissionDeniedException("You are not permitted to view ticket " + ticketId);
         }
         return ticket;
     }
 
-    private boolean canView(User viewer, Ticket ticket) {
-        switch (viewer.getRole()) {
-            case SUPERVISOR:
-                return true;
-            case TECHNICIAN:
-                return viewer.equals(ticket.getAssignedTechnician());
-            case END_USER:
-                return viewer.equals(ticket.getCreator());
-            default:
-                return false;
-        }
-    }
 }

@@ -88,6 +88,18 @@ public class Ticket {
         }
     }
 
+    /** Visibility rule SR-07 / decision table DT-2. */
+    public boolean isVisibleTo(User viewer) {
+        if (viewer == null) {
+            return false;
+        }
+        return switch (viewer.getRole()) {
+            case SUPERVISOR -> true;
+            case TECHNICIAN -> viewer.equals(assignedTechnician);
+            case END_USER -> viewer.equals(creator);
+        };
+    }
+
     private static void requireText(String value, String field, int maxLength) {
         if (value == null || value.trim().isEmpty()) {
             throw new IllegalArgumentException(field + " cannot be blank");
