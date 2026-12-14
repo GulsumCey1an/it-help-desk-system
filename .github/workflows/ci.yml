@@ -169,4 +169,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=${GITHUB_REF#refs/tags/}
-          gh release create "$TAG" dist/*.jar --title "$TAG" --notes "Release $TAG built from ${GITHUB_SHA} by CI run ${GITHUB_RUN_ID}. Container image: ghcr.io/gulsumcey1an/it-help-desk-system:$TAG. See docs/release/release-process.md."
+          NOTES="Release $TAG built from ${GITHUB_SHA} by CI run ${GITHUB_RUN_ID}. Container image: ghcr.io/gulsumcey1an/it-help-desk-system:$TAG. See docs/release/release-process.md."
+          # D-10: the release may already exist when the tag was created from the GitHub UI "Draft a new release" form.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.jar --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" dist/*.jar --title "$TAG" --notes "$NOTES"
+          fi
