@@ -41,6 +41,16 @@ public class Ticket {
     }
 
     public void assignTo(User technician, User assignedBy, LocalDateTime timestamp) {
+        validateAssignment(technician, assignedBy, timestamp);
+
+        TicketStatus previous = this.status;
+        this.assignedTechnician = technician;
+        this.status = TicketStatus.ASSIGNED;
+        this.auditLogs.add(new AuditLog(previous, TicketStatus.ASSIGNED, assignedBy, timestamp,
+                "Assigned to technician: " + technician.getFullName()));
+    }
+
+    private void validateAssignment(User technician, User assignedBy, LocalDateTime timestamp) {
         if (assignedBy == null || assignedBy.getRole() != Role.SUPERVISOR) {
             throw new IllegalStateException("Only a supervisor can assign tickets");
         }
@@ -53,12 +63,6 @@ public class Ticket {
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp is required");
         }
-
-        TicketStatus previous = this.status;
-        this.assignedTechnician = technician;
-        this.status = TicketStatus.ASSIGNED;
-        this.auditLogs.add(new AuditLog(previous, TicketStatus.ASSIGNED, assignedBy, timestamp,
-                "Assigned to technician: " + technician.getFullName()));
     }
 
     private void validateCreationInputs(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
