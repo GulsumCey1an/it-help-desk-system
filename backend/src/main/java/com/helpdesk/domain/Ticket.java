@@ -40,6 +40,27 @@ public class Ticket {
         this.auditLogs.add(new AuditLog(null, TicketStatus.OPEN, creator, createdAt, "Ticket submitted"));
     }
 
+    public void assignTo(User technician, User assignedBy, LocalDateTime timestamp) {
+        if (assignedBy == null || assignedBy.getRole() != Role.SUPERVISOR) {
+            throw new IllegalStateException("Only a supervisor can assign tickets");
+        }
+        if (technician == null || technician.getRole() != Role.TECHNICIAN) {
+            throw new IllegalArgumentException("Ticket must be assigned to a valid technician");
+        }
+        if (this.status == TicketStatus.CLOSED) {
+            throw new IllegalStateException("Closed tickets cannot be assigned");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
+
+        TicketStatus previous = this.status;
+        this.assignedTechnician = technician;
+        this.status = TicketStatus.ASSIGNED;
+        this.auditLogs.add(new AuditLog(previous, TicketStatus.ASSIGNED, assignedBy, timestamp,
+                "Assigned to technician: " + technician.getFullName()));
+    }
+
     private void validateCreationInputs(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Title cannot be blank");
