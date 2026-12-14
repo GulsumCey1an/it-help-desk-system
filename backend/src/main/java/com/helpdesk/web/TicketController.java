@@ -37,21 +37,22 @@ public class TicketController {
     public TicketDetails submit(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
                                 @RequestBody CreateTicketRequest request) {
         User requester = currentUser.resolve(userId);
-        return TicketDetails.of(tickets.submit(requester, request.title(), request.description(),
+        return details(tickets.submit(requester, request.title(), request.description(),
                 request.category(), request.priority()));
     }
 
     /** SR-06, SR-07. */
     @GetMapping
     public List<TicketSummary> list(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
-        return tickets.listVisibleTickets(currentUser.resolve(userId)).stream().map(TicketSummary::of).toList();
+        return tickets.listVisibleTickets(currentUser.resolve(userId)).stream()
+                .map(t -> TicketSummary.of(t, tickets.isOverdue(t))).toList();
     }
 
     /** SR-06, SR-07. */
     @GetMapping("/{id}")
     public TicketDetails details(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
                                  @PathVariable String id) {
-        return TicketDetails.of(tickets.getVisibleTicket(currentUser.resolve(userId), id));
+        return details(tickets.getVisibleTicket(currentUser.resolve(userId), id));
     }
 
     /** SR-03, SR-04. */
@@ -63,6 +64,10 @@ public class TicketController {
             throw new IllegalArgumentException("technicianId is required");
         }
         User technician = currentUser.require(request.technicianId(), "technician");
-        return TicketDetails.of(tickets.assign(actor, id, technician));
+        return details(tickets.assign(actor, id, technician));
+    }
+
+    private TicketDetails details(com.helpdesk.domain.Ticket ticket) {
+        return TicketDetails.of(ticket, tickets.isOverdue(ticket));
     }
 }

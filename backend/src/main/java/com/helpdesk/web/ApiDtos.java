@@ -28,11 +28,11 @@ public final class ApiDtos {
     }
 
     public record TicketSummary(String id, String title, String category, Priority priority, TicketStatus status,
-                                LocalDateTime createdAt, LocalDateTime slaDeadline, UserView requester,
-                                UserView assignedTechnician) {
-        static TicketSummary of(Ticket t) {
+                                LocalDateTime createdAt, LocalDateTime slaDeadline, boolean overdue,
+                                UserView requester, UserView assignedTechnician) {
+        static TicketSummary of(Ticket t, boolean overdue) {
             return new TicketSummary(t.getId(), t.getTitle(), t.getCategory(), t.getPriority(), t.getStatus(),
-                    t.getCreatedAt(), t.getSlaDeadline(), UserView.of(t.getCreator()),
+                    t.getCreatedAt(), t.getSlaDeadline(), overdue, UserView.of(t.getCreator()),
                     UserView.of(t.getAssignedTechnician()));
         }
     }
@@ -46,12 +46,12 @@ public final class ApiDtos {
     }
 
     public record TicketDetails(String id, String title, String description, String category, Priority priority,
-                                TicketStatus status, LocalDateTime createdAt, LocalDateTime slaDeadline,
+                                TicketStatus status, LocalDateTime createdAt, LocalDateTime slaDeadline, boolean overdue,
                                 UserView requester, UserView assignedTechnician, String resolutionNote,
                                 int reopenCount, List<AuditEntry> auditTrail) {
-        static TicketDetails of(Ticket t) {
+        static TicketDetails of(Ticket t, boolean overdue) {
             return new TicketDetails(t.getId(), t.getTitle(), t.getDescription(), t.getCategory(), t.getPriority(),
-                    t.getStatus(), t.getCreatedAt(), t.getSlaDeadline(), UserView.of(t.getCreator()),
+                    t.getStatus(), t.getCreatedAt(), t.getSlaDeadline(), overdue, UserView.of(t.getCreator()),
                     UserView.of(t.getAssignedTechnician()), t.getResolutionNote(), t.getReopenCount(),
                     t.getAuditLogs().stream().map(AuditEntry::of).toList());
         }
