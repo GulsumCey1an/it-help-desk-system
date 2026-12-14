@@ -171,6 +171,12 @@ public class Ticket {
         }
     }
 
+    /** KAN-13 (RED scaffold): reassignment not implemented yet. */
+    public synchronized void reassign(User newTechnician, User expectedCurrentTechnician, User supervisor,
+                                     LocalDateTime timestamp) {
+        throw new UnsupportedOperationException("Reassignment not implemented");
+    }
+
     /**
      * SR-13: a supervisor changes category and/or priority of a ticket that is not CLOSED.
      * A priority change recomputes the response deadline from the original creation time (SR-10).
