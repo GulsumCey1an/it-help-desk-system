@@ -78,23 +78,22 @@ public class Ticket {
     }
 
     private void validateCreationInputs(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
-        if (title == null || title.trim().isEmpty()) {
-            throw new IllegalArgumentException("Title cannot be blank");
-        }
-        if (title.trim().length() > MAX_TITLE_LENGTH) {
-            throw new IllegalArgumentException("Title must not exceed " + MAX_TITLE_LENGTH + " characters");
-        }
-        if (description == null || description.trim().isEmpty()) {
-            throw new IllegalArgumentException("Description cannot be blank");
-        }
-        if (description.trim().length() > MAX_DESCRIPTION_LENGTH) {
-            throw new IllegalArgumentException("Description must not exceed " + MAX_DESCRIPTION_LENGTH + " characters");
-        }
+        requireText(title, "Title", MAX_TITLE_LENGTH);
+        requireText(description, "Description", MAX_DESCRIPTION_LENGTH);
         if (category == null || !ALLOWED_CATEGORIES.contains(category.toUpperCase())) {
             throw new IllegalArgumentException("Invalid ticket category");
         }
         if (priority == null || creator == null || createdAt == null) {
             throw new IllegalArgumentException("Priority, creator, and timestamp are required");
+        }
+    }
+
+    private static void requireText(String value, String field, int maxLength) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(field + " cannot be blank");
+        }
+        if (value.trim().length() > maxLength) {
+            throw new IllegalArgumentException(field + " must not exceed " + maxLength + " characters");
         }
     }
 
