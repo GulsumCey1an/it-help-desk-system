@@ -173,6 +173,11 @@ public class Ticket {
         }
     }
 
+    /** SR-13 (RED scaffold): supervisor reclassification not implemented yet. */
+    public synchronized void reclassify(String newCategory, Priority newPriority, User actor, LocalDateTime timestamp) {
+        throw new UnsupportedOperationException("Reclassification not implemented");
+    }
+
     /**
      * SR-15: a ticket is overdue when it is still OPEN strictly after its response deadline.
      * Assumption A-03: assignment counts as the response.
