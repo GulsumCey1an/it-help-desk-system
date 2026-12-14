@@ -1,5 +1,6 @@
 package com.helpdesk.domain;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,6 +11,9 @@ public class Ticket {
     private static final Set<String> ALLOWED_CATEGORIES = Set.of("HARDWARE", "NETWORK", "SOFTWARE", "ACCOUNT");
     static final int MAX_TITLE_LENGTH = 100;
     static final int MAX_DESCRIPTION_LENGTH = 2000;
+    private static final int MIN_RESOLUTION_NOTE_LENGTH = 15;
+    private static final int MAX_REOPEN_COUNT = 2;
+    private static final Duration REOPEN_WINDOW = Duration.ofHours(72);
 
     private final String id;
     private final String title;
@@ -60,6 +64,86 @@ public class Ticket {
         this.status = TicketStatus.ASSIGNED;
         this.auditLogs.add(new AuditLog(previous, TicketStatus.ASSIGNED, assignedBy, timestamp,
                 "Assigned to technician: " + technician.getFullName()));
+    }
+
+    public void startWork(User technician, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.ASSIGNED && this.status != TicketStatus.REOPENED) {
+            throw new IllegalStateException("Ticket must be assigned or reopened before starting work");
+        }
+        validateAssignedTechnicianAction(technician, timestamp);
+
+        TicketStatus previous = this.status;
+        this.status = TicketStatus.IN_PROGRESS;
+        this.auditLogs.add(new AuditLog(previous, TicketStatus.IN_PROGRESS, technician, timestamp,
+                "Work started by technician"));
+    }
+
+    public void resolve(String note, User technician, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.IN_PROGRESS) {
+            throw new IllegalStateException("Ticket must be in progress before it can be resolved");
+        }
+        validateAssignedTechnicianAction(technician, timestamp);
+        if (note == null || note.trim().length() < MIN_RESOLUTION_NOTE_LENGTH) {
+            throw new IllegalArgumentException("Resolution note must be at least 15 characters");
+        }
+
+        TicketStatus previous = this.status;
+        this.resolutionNote = note.trim();
+        this.resolvedAt = timestamp;
+        this.status = TicketStatus.RESOLVED;
+        this.auditLogs.add(new AuditLog(previous, TicketStatus.RESOLVED, technician, timestamp,
+                "Resolved: " + this.resolutionNote));
+    }
+
+    public void reopen(User requester, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.RESOLVED) {
+            throw new IllegalStateException("Only resolved tickets can be reopened");
+        }
+        validateCreatorAction(requester, timestamp);
+
+        if (Duration.between(this.resolvedAt, timestamp).compareTo(REOPEN_WINDOW) > 0) {
+            throw new IllegalStateException("Ticket cannot be reopened after 72 hours");
+        }
+        if (this.reopenCount >= MAX_REOPEN_COUNT) {
+            this.status = TicketStatus.CLOSED;
+            this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.CLOSED, requester, timestamp,
+                    "Auto-closed after exceeding maximum reopen limit"));
+            throw new IllegalStateException("Maximum reopen limit reached; ticket is now closed");
+        }
+
+        this.reopenCount++;
+        this.status = TicketStatus.REOPENED;
+        this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.REOPENED, requester, timestamp,
+                "Ticket reopened by creator (attempt " + this.reopenCount + ")"));
+    }
+
+    public void close(User requester, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.RESOLVED) {
+            throw new IllegalStateException("Only resolved tickets can be closed");
+        }
+        validateCreatorAction(requester, timestamp);
+
+        this.status = TicketStatus.CLOSED;
+        this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.CLOSED, requester, timestamp,
+                "Ticket confirmed and closed by creator"));
+    }
+
+    private void validateCreatorAction(User requester, LocalDateTime timestamp) {
+        if (requester == null || !requester.equals(this.creator)) {
+            throw new IllegalStateException("Only the ticket creator can reopen or close this ticket");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
+    }
+
+    private void validateAssignedTechnicianAction(User technician, LocalDateTime timestamp) {
+        if (technician == null || !technician.equals(this.assignedTechnician)) {
+            throw new IllegalStateException("Only the assigned technician can update or resolve this ticket");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
     }
 
     private void validateAssignment(User technician, User assignedBy, LocalDateTime timestamp) {
