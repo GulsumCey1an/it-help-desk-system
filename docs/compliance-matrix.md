@@ -60,7 +60,7 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 5.2 | Shared documentation | 1 | Verified | Versioned `docs/` in repository |
 | 5.3 | Java + Maven + JUnit | 1 | Verified | `backend/pom.xml` (Java 21, JUnit 5) |
 | 5.4 | CI pipeline as code | 1 | Verified | `.github/workflows/ci.yml` |
-| 5.5 | Docker for server application | 4 | Missing | KAN-36 |
+| 5.5 | Docker for server application | 4 | Partial | Dockerfile, Compose, CI container smoke test (PR #14); not yet on `main` |
 | 5.6 | UI automation where relevant | 3 | Verified | `e2e/ui-journey.mjs` runs in CI |
 | 5.7 | Integration diagram/table of tools | 3 | Verified | `architecture.png` toolchain part |
 
@@ -69,20 +69,20 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 |---|---|---|---|---|
 | 6.1 | Instructor read access to repo, board, docs, CI | 1 | Partial | Repository public; Jira access for instructor not verified |
 | 6.2 | Short-lived branches, PRs, task IDs in branches/commits | 1 | Verified | `feature/KAN-n-…` branches, commit prefixes |
-| 6.3 | Main protected: checks + review | 2 | **Missing** | Not protected; KAN-37 |
-| 6.4 | Every feature/bug PR reviewed by another member | 2 | **Missing** | PR #3/#4 unreviewed; post-merge reviews requested |
+| 6.3 | Main protected: checks + review | 2 | **Missing** | Not protected; steps for the owner in `release/release-process.md` §4 (KAN-37) |
+| 6.4 | Every feature/bug PR reviewed by another member | 2 | **Missing** | PR #3, #4, #9, #10 merged unreviewed; PRs #5–#8, #11–#16 waiting for review |
 | 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
-| 6.6 | Release tags tied to work and CI | 6 | Missing | KAN-37 |
-| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Furkan and Rümeysa have no commits/reviews yet; plan in Jira |
+| 6.6 | Release tags tied to work and CI | 6 | Partial | Release job and version 0.4.0 ready (PR #15); first tag after merges |
+| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Rümeysa has no commits yet; nobody has recorded a review yet |
 
 ## §7 TDD and testing
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 7.1 | Core rules developed test-first | 2 | Verified | 6 cycles |
-| 7.2 | ≥5 documented cycles; every student ≥1 | 6 | Partial | 6 cycles from 2 members; Furkan/Rümeysa planned |
+| 7.2 | ≥5 documented cycles; every student ≥1 | 6 | Partial | 10 cycles from 3 members; Rümeysa planned |
 | 7.3 | Each cycle: ID, test, Red rev + failure, Green rev + pass, Refactor | 2 | Verified | `tdd/tdd-evidence.md` with CI links |
 | 7.4 | Red revisions preserved | 2 | Verified | Retained branches `feature/*-tdd-red-evidence` |
-| 7.5 | Valid, invalid, boundary, authorization, state transitions covered | 3 | Partial | Transitions not yet implemented |
+| 7.5 | Valid, invalid, boundary, authorization, state transitions covered | 3 | Partial | Transitions merged by Hatice (PR #9/#10) unreviewed; D-06/D-07 open |
 | 7.6 | ≥3 integration tests | 3 | Verified | IT01–IT06 |
 | 7.7 | ≥3 acceptance scenarios | 3 | Verified | AT01–AT03 + UI journey |
 | 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 94.6 % lines core (domain+service) |

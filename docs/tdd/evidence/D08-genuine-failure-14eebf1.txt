@@ -1,0 +1,8 @@
+[INFO] Running com.helpdesk.web.HealthEndpointTest
+11:47:32.686 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.helpdesk.web.HealthEndpointTest]: HealthEndpointTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:47:32.925 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.helpdesk.HelpDeskApplication for test class com.helpdesk.web.HealthEndpointTest
+ INFO 2540 --- [it-helpdesk] [           main] com.helpdesk.web.HealthEndpointTest      : Starting HealthEndpointTest using Java 21.0.13.1 with PID 2540 (started by runner in /home/runner/work/it-help-desk-system/it-help-desk-system/backend)
+ INFO 2540 --- [it-helpdesk] [           main] com.helpdesk.web.HealthEndpointTest      : No active profile set, falling back to 1 default profile: "default"
+ INFO 2540 --- [it-helpdesk] [           main] com.helpdesk.web.HealthEndpointTest      : Started HealthEndpointTest in 2.708 seconds (process running for 5.054)
+ERROR 2540 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Unexpected error
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource actuator/env.

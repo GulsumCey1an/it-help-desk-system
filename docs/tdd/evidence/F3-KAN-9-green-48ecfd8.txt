@@ -1,0 +1,19 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49278089821 conclusion=success sha=48ecfd8b3365e749e88440f9006ee304a5448ccc branch=feature/KAN-9-ticket-classification at=2026-12-14T11:41:43Z
+2026-12-14T11:42:07.0656701Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T11:42:07.1047211Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.helpdesk.domain.TicketClassificationTest
+2026-12-14T11:42:07.1216758Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+2026-12-14T11:42:07.1341397Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T11:42:07.1556880Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.helpdesk.domain.TicketSlaOverdueTest
+2026-12-14T11:42:07.1670186Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.helpdesk.domain.TicketResolutionTest
+2026-12-14T11:42:07.1879859Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+2026-12-14T11:42:07.2206832Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T11:42:07.3003312Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T11:42:13.4937051Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.145 s -- in com.helpdesk.web.TicketApiIntegrationTest
+2026-12-14T11:42:13.7498337Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.272 s -- in com.helpdesk.web.TicketOverdueApiTest
+2026-12-14T11:42:15.0213089Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.259 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+2026-12-14T11:42:15.0336935Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.service.TicketOverdueServiceTest
+2026-12-14T11:42:15.0425837Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T11:42:15.0646962Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T11:42:15.0663219Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+2026-12-14T11:42:15.1602026Z [INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
+2026-12-14T11:42:17.6394683Z [INFO] BUILD SUCCESS

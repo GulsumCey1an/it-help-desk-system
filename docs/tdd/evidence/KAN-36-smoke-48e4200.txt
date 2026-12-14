@@ -1,0 +1,6 @@
+health: starting
+health: starting
+health: starting
+health: healthy
+{"status":"UP","groups":["liveness","readiness"]}{}
+SMOKE TEST PASSED for 48e4200

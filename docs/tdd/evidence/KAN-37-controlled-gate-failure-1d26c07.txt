@@ -1,0 +1,2 @@
+[WARNING] Rule violated for package com.helpdesk.domain: lines covered ratio is 0.94, but expected minimum is 0.99
+[INFO] BUILD FAILURE

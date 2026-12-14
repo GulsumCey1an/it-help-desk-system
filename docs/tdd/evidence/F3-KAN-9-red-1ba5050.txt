@@ -1,0 +1,61 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49277957728 conclusion=failure sha=1ba505075677df8036cd9af82bb714c59cb75790 branch=feature/KAN-9-ticket-classification at=2026-12-14T11:40:56Z
+2026-12-14T11:41:19.8724679Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T11:41:19.9023083Z [ERROR] Tests run: 5, Failures: 3, Errors: 2, Skipped: 0, Time elapsed: 0.040 s <<< FAILURE! -- in com.helpdesk.domain.TicketClassificationTest
+2026-12-14T11:41:19.9024649Z [ERROR] com.helpdesk.domain.TicketClassificationTest.closedTicketCannotBeReclassified_SR13 -- Time elapsed: 0.013 s <<< FAILURE!
+2026-12-14T11:41:19.9026102Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:41:19.9029961Z 	at com.helpdesk.domain.TicketClassificationTest.closedTicketCannotBeReclassified_SR13(TicketClassificationTest.java:73)
+2026-12-14T11:41:19.9032457Z Caused by: java.lang.UnsupportedOperationException: Reclassification not implemented
+2026-12-14T11:41:19.9033059Z 	at com.helpdesk.domain.Ticket.reclassify(Ticket.java:178)
+2026-12-14T11:41:19.9033984Z 	at com.helpdesk.domain.TicketClassificationTest.lambda$closedTicketCannotBeReclassified_SR13$4(TicketClassificationTest.java:74)
+2026-12-14T11:41:19.9036657Z [ERROR] com.helpdesk.domain.TicketClassificationTest.supervisorChangesCategoryAndChangeIsAudited_KAN8_SR16 -- Time elapsed: 0.002 s <<< ERROR!
+2026-12-14T11:41:19.9037591Z java.lang.UnsupportedOperationException: Reclassification not implemented
+2026-12-14T11:41:19.9038174Z 	at com.helpdesk.domain.Ticket.reclassify(Ticket.java:178)
+2026-12-14T11:41:19.9039016Z 	at com.helpdesk.domain.TicketClassificationTest.supervisorChangesCategoryAndChangeIsAudited_KAN8_SR16(TicketClassificationTest.java:35)
+2026-12-14T11:41:19.9042515Z [ERROR] com.helpdesk.domain.TicketClassificationTest.invalidCategoryOrMissingPriorityIsRejectedWithoutChange_KAN10 -- Time elapsed: 0.003 s <<< FAILURE!
+2026-12-14T11:41:19.9044758Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:41:19.9048408Z 	at com.helpdesk.domain.TicketClassificationTest.invalidCategoryOrMissingPriorityIsRejectedWithoutChange_KAN10(TicketClassificationTest.java:57)
+2026-12-14T11:41:19.9050812Z Caused by: java.lang.UnsupportedOperationException: Reclassification not implemented
+2026-12-14T11:41:19.9051621Z 	at com.helpdesk.domain.Ticket.reclassify(Ticket.java:178)
+2026-12-14T11:41:19.9052453Z 	at com.helpdesk.domain.TicketClassificationTest.lambda$invalidCategoryOrMissingPriorityIsRejectedWithoutChange_KAN10$2(TicketClassificationTest.java:58)
+2026-12-14T11:41:19.9055878Z [ERROR] com.helpdesk.domain.TicketClassificationTest.supervisorRaisesPriorityAndDeadlineIsRecomputedFromCreationTime_SR13_SR10 -- Time elapsed: 0.002 s <<< ERROR!
+2026-12-14T11:41:19.9056887Z java.lang.UnsupportedOperationException: Reclassification not implemented
+2026-12-14T11:41:19.9057285Z 	at com.helpdesk.domain.Ticket.reclassify(Ticket.java:178)
+2026-12-14T11:41:19.9057884Z 	at com.helpdesk.domain.TicketClassificationTest.supervisorRaisesPriorityAndDeadlineIsRecomputedFromCreationTime_SR13_SR10(TicketClassificationTest.java:26)
+2026-12-14T11:41:19.9060544Z [ERROR] com.helpdesk.domain.TicketClassificationTest.requesterAndTechnicianCannotReclassify_SR13_NFR03 -- Time elapsed: 0.002 s <<< FAILURE!
+2026-12-14T11:41:19.9061613Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:41:19.9064680Z 	at com.helpdesk.domain.TicketClassificationTest.requesterAndTechnicianCannotReclassify_SR13_NFR03(TicketClassificationTest.java:46)
+2026-12-14T11:41:19.9079592Z Caused by: java.lang.UnsupportedOperationException: Reclassification not implemented
+2026-12-14T11:41:19.9079938Z 	at com.helpdesk.domain.Ticket.reclassify(Ticket.java:178)
+2026-12-14T11:41:19.9080354Z 	at com.helpdesk.domain.TicketClassificationTest.lambda$requesterAndTechnicianCannotReclassify_SR13_NFR03$0(TicketClassificationTest.java:47)
+2026-12-14T11:41:19.9354936Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+2026-12-14T11:41:19.9365482Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T11:41:19.9532038Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketSlaOverdueTest
+2026-12-14T11:41:19.9585808Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketResolutionTest
+2026-12-14T11:41:19.9774977Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+2026-12-14T11:41:19.9864201Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T11:41:20.0535013Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.065 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T11:41:24.0744601Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.994 s -- in com.helpdesk.web.TicketApiIntegrationTest
+2026-12-14T11:41:24.2315071Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s -- in com.helpdesk.web.TicketOverdueApiTest
+2026-12-14T11:41:25.0837443Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.859 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+2026-12-14T11:41:25.0864174Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.helpdesk.service.TicketOverdueServiceTest
+2026-12-14T11:41:25.0867256Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T11:41:25.0895413Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T11:41:25.0912599Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+2026-12-14T11:41:25.1672657Z [ERROR] Failures: 
+2026-12-14T11:41:25.1673536Z [ERROR]   TicketClassificationTest.closedTicketCannotBeReclassified_SR13:73 Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:41:25.1674999Z [ERROR]   TicketClassificationTest.invalidCategoryOrMissingPriorityIsRejectedWithoutChange_KAN10:57 Unexpected exception type thrown, expected: <java.lang.IllegalArgumentException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:41:25.1676276Z [ERROR]   TicketClassificationTest.requesterAndTechnicianCannotReclassify_SR13_NFR03:46 Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:41:25.1676816Z [ERROR] Errors: 
+2026-12-14T11:41:25.1677509Z [ERROR]   TicketClassificationTest.supervisorChangesCategoryAndChangeIsAudited_KAN8_SR16:35 » UnsupportedOperation Reclassification not implemented
+2026-12-14T11:41:25.1678223Z [ERROR]   TicketClassificationTest.supervisorRaisesPriorityAndDeadlineIsRecomputedFromCreationTime_SR13_SR10:26 » UnsupportedOperation Reclassification not implemented
+2026-12-14T11:41:25.1678791Z [ERROR] Tests run: 49, Failures: 3, Errors: 2, Skipped: 0
+2026-12-14T11:41:25.1697031Z [INFO] BUILD FAILURE
+2026-12-14T11:41:25.1709786Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T11:41:25.1710430Z [ERROR] 
+2026-12-14T11:41:25.1710946Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T11:41:25.1711709Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T11:41:25.1712124Z [ERROR] -> [Help 1]
+2026-12-14T11:41:25.1712316Z [ERROR] 
+2026-12-14T11:41:25.1712593Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T11:41:25.1712934Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T11:41:25.1713320Z [ERROR] 
