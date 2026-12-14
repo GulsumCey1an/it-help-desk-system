@@ -4,6 +4,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -52,5 +57,35 @@ class TicketAssignmentPreconditionTest {
         ticket.assignTo(mert, selin, t0.plusMinutes(1));
 
         assertThrows(PermissionDeniedException.class, () -> ticket.assignTo(deniz, requester, t0.plusMinutes(2)));
+    }
+
+    /**
+     * SC-2 concurrency: of many simultaneous assignment attempts exactly one succeeds.
+     * Hardening test added after GREEN; a race cannot be forced reliably, so it is not used as a RED.
+     */
+    @Test
+    void concurrentAssignmentsLetExactlyOneSupervisorWin_SC2() throws InterruptedException {
+        AtomicInteger successes = new AtomicInteger();
+        ExecutorService pool = Executors.newFixedThreadPool(8);
+        CountDownLatch start = new CountDownLatch(1);
+        for (int i = 0; i < 8; i++) {
+            User technician = i % 2 == 0 ? mert : deniz;
+            pool.submit(() -> {
+                start.await();
+                try {
+                    ticket.assignTo(technician, selin, t0.plusMinutes(1));
+                    successes.incrementAndGet();
+                } catch (IllegalStateException expected) {
+                    // lost the race
+                }
+                return null;
+            });
+        }
+        start.countDown();
+        pool.shutdown();
+        assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS));
+
+        assertEquals(1, successes.get());
+        assertEquals(2, ticket.getAuditLogs().size());
     }
 }

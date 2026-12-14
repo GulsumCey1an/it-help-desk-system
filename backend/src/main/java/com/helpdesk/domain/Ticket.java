@@ -52,7 +52,7 @@ public class Ticket {
         this.auditLogs.add(new AuditLog(null, TicketStatus.OPEN, creator, createdAt, "Ticket submitted"));
     }
 
-    public void assignTo(User technician, User assignedBy, LocalDateTime timestamp) {
+    public synchronized void assignTo(User technician, User assignedBy, LocalDateTime timestamp) {
         validateAssignment(technician, assignedBy, timestamp);
 
         TicketStatus previous = this.status;
