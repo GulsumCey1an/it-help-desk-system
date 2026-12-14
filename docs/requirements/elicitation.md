@@ -24,9 +24,11 @@ Client: **simulated** — IT Support Unit of a public university. Nothing below 
 | F-8 | Reopening "limits" not quantified; requester and supervisor goals conflict | Q-2 / A-05 | Conflict — proposed 7 days / 2 reopens |
 | F-9 | Personal data of students/staff would be processed in a real deployment | NFR-07 | Synthetic data only |
 
-## 2. E-2 Structured interview with simulated-client role-player (PLANNED — not yet held)
+## 2. E-2 Structured interview with simulated-client role-player — HELD 14 Dec 2026
 
-**Status:** not performed. Requires a person outside the team (e.g., the instructor, a student of another team, or IT staff willing to role-play). Results must be recorded with date, participants, findings and decisions; nothing is to be filled in before the meeting happens.
+**Status:** performed with Doç. Dr. Barış Çukurbaşı as role-player; answers in `client/2026-12-14-role-player-review.md`. Original guide below.
+
+**Status before the session:** not performed. Requires a person outside the team (e.g., the instructor, a student of another team, or IT staff willing to role-play). Results must be recorded with date, participants, findings and decisions; nothing is to be filled in before the meeting happens.
 
 Role to be played: Service-desk Supervisor and Head of IT Support Unit (STK-3, STK-4). Duration 20–30 min.
 

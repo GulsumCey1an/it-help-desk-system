@@ -17,8 +17,8 @@ This is an internal check, **not** the independent review required by the course
 | V1-8 | Comprehensibility | Glossary missing | Added SRS §1.5 |
 | V1-9 | Consistency | `docs/project-baseline.md` (7 Dec) proposed WIP 4/3/2; Jira board configured 5/2/2 | Board values adopted in `kanban-process.md`; baseline note superseded |
 
-## V-2 Independent review with simulated-client role-player — **PENDING**
-Required by the course guide (instructor, another team, or agreed role-player). To be recorded with date, reviewer, issues, decisions. Owner: Gülsüm (organise), Rümeysa (requirements validation).
+## V-2 Independent review with simulated-client role-player — 14 Dec 2026
+Role-player: Doç. Dr. Barış Çukurbaşı (Head of IT Unit role). Full record: `client/2026-12-14-role-player-review.md`. Issues: RC-1 (3 values), Q-1 interpretation, missing department data, missing overdue count on dashboard. Decisions recorded in the change log (CR-01 approved modified, CR-02 approved, RC-1 resolved).
 
 ## V-3 Test-case generation as validation
 Writing tests for SR-05 surfaced the concurrency aspect (two simultaneous submissions), which was added to SR-05 and NFR-04.
