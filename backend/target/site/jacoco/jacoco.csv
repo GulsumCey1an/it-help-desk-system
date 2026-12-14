@@ -1,7 +1,0 @@
-GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
-it-helpdesk-backend,com.helpdesk.domain,Ticket,40,106,7,11,12,23,17,7,10,5
-it-helpdesk-backend,com.helpdesk.domain,AuditLog,15,18,0,0,5,7,5,1,5,1
-it-helpdesk-backend,com.helpdesk.domain,User,41,15,4,0,8,6,8,1,6,1
-it-helpdesk-backend,com.helpdesk.domain,TicketStatus,0,39,0,0,0,2,0,1,0,1
-it-helpdesk-backend,com.helpdesk.domain,Priority,0,42,0,0,0,6,0,3,0,3
-it-helpdesk-backend,com.helpdesk.domain,Role,0,21,0,0,0,2,0,1,0,1

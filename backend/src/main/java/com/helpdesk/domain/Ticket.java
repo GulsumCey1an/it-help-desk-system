@@ -25,18 +25,7 @@ public class Ticket {
     private final List<AuditLog> auditLogs = new ArrayList<>();
 
     public Ticket(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
-        if (title == null || title.trim().isEmpty()) {
-            throw new IllegalArgumentException("Title cannot be blank");
-        }
-        if (description == null || description.trim().isEmpty()) {
-            throw new IllegalArgumentException("Description cannot be blank");
-        }
-        if (category == null || !ALLOWED_CATEGORIES.contains(category.toUpperCase())) {
-            throw new IllegalArgumentException("Invalid ticket category");
-        }
-        if (priority == null || creator == null || createdAt == null) {
-            throw new IllegalArgumentException("Priority, creator, and timestamp are required");
-        }
+        validateCreationInputs(title, description, category, priority, creator, createdAt);
 
         this.title = title.trim();
         this.description = description.trim();
@@ -49,6 +38,21 @@ public class Ticket {
         this.reopenCount = 0;
 
         this.auditLogs.add(new AuditLog(null, TicketStatus.OPEN, creator, createdAt, "Ticket submitted"));
+    }
+
+    private void validateCreationInputs(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be blank");
+        }
+        if (description == null || description.trim().isEmpty()) {
+            throw new IllegalArgumentException("Description cannot be blank");
+        }
+        if (category == null || !ALLOWED_CATEGORIES.contains(category.toUpperCase())) {
+            throw new IllegalArgumentException("Invalid ticket category");
+        }
+        if (priority == null || creator == null || createdAt == null) {
+            throw new IllegalArgumentException("Priority, creator, and timestamp are required");
+        }
     }
 
     public String getTitle() { return title; }
