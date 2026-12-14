@@ -12,6 +12,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import static org.hamcrest.Matchers.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -129,5 +130,26 @@ class TicketApiIntegrationTest {
         mvc.perform(get("/api/tickets/" + id).header("X-User-Id", 20))
                 .andExpect(jsonPath("$.assignedTechnician.fullName", is("Mert Yildiz")))
                 .andExpect(jsonPath("$.auditTrail", hasSize(2)));
+    }
+
+    @Test
+    void IT09_supervisorReclassifiesAndRequesterIsRefused_SR13() throws Exception {
+        String id = submitAs(10, VALID); // HIGH, NETWORK
+        String body = "{\"category\":\"HARDWARE\",\"priority\":\"CRITICAL\"}";
+
+        mvc.perform(put("/api/tickets/" + id + "/classification").header("X-User-Id", 10)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isForbidden());
+
+        mvc.perform(put("/api/tickets/" + id + "/classification").header("X-User-Id", 20)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.category", is("HARDWARE")))
+                .andExpect(jsonPath("$.priority", is("CRITICAL")))
+                .andExpect(jsonPath("$.auditTrail", hasSize(2)));
+
+        mvc.perform(put("/api/tickets/" + id + "/classification").header("X-User-Id", 20)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"category\":\"PRINTERS\",\"priority\":\"LOW\"}"))
+                .andExpect(status().isBadRequest());
     }
 }

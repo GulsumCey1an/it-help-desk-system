@@ -56,6 +56,12 @@ try {
   expect((await page.textContent('#dBadges')).includes('Assigned'), 'ticket is Assigned after supervisor action');
   await shot('06-ticket-assigned-history');
 
+  await page.selectOption('#cPriority', 'CRITICAL');
+  await page.click('#classifyBtn');
+  await page.waitForFunction(() => document.querySelector('#dBadges').textContent.includes('Critical'));
+  expect(true, 'supervisor raised the priority to Critical');
+  await shot('08-supervisor-reclassified');
+
   await actAs(30); // Mert, technician
   const mertIds = await page.$$eval('#ticketRows tr', (r) => r.map((x) => x.dataset.id));
   expect(mertIds.includes(newId), 'technician sees the ticket assigned to him');

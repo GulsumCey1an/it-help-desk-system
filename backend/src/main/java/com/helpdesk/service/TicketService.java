@@ -65,4 +65,11 @@ public class TicketService {
     public boolean isOverdue(Ticket ticket) {
         return ticket.isOverdue(LocalDateTime.now(clock));
     }
+
+    /** SR-13: supervisor changes category and/or priority. */
+    public Ticket reclassify(User actor, String ticketId, String category, Priority priority) {
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        ticket.reclassify(category, priority, actor, LocalDateTime.now(clock));
+        return repository.save(ticket);
+    }
 }
