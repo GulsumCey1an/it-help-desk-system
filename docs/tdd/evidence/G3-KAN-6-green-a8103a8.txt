@@ -1,0 +1,9 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49259838610 conclusion=success sha=a8103a810d4d0fa6a40f29de6bce7c4664ff571a branch=feature/KAN-6-ticket-tracking at=2026-12-14T09:58:12Z
+2026-12-14T09:58:23.5387504Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T09:58:23.5517285Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:58:23.5608573Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T09:58:23.6414807Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T09:58:23.7057497Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T09:58:23.7112434Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T09:58:23.7591801Z [INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+2026-12-14T09:58:23.9390649Z [INFO] BUILD SUCCESS

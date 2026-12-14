@@ -1,0 +1,29 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49260117803 conclusion=failure sha=583892c26e6e47e4ff6d0257e86226f06dfb226e branch=feature/KAN-31-web-integration at=2026-12-14T09:59:47Z
+2026-12-14T09:59:57.5624971Z [ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.076 s <<< FAILURE! -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T09:59:57.5646924Z [ERROR] com.helpdesk.domain.TicketAssignmentTest.shouldRejectAssignmentByNonSupervisorOrToNonTechnician_SR04 -- Time elapsed: 0.039 s <<< FAILURE!
+2026-12-14T09:59:57.5675894Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.IllegalStateException>
+2026-12-14T09:59:57.5826665Z 	at com.helpdesk.domain.TicketAssignmentTest.shouldRejectAssignmentByNonSupervisorOrToNonTechnician_SR04(TicketAssignmentTest.java:34)
+2026-12-14T09:59:57.5914060Z Caused by: java.lang.IllegalStateException: Only a supervisor can assign tickets
+2026-12-14T09:59:57.5946252Z 	at com.helpdesk.domain.Ticket.validateAssignment(Ticket.java:67)
+2026-12-14T09:59:57.5946894Z 	at com.helpdesk.domain.Ticket.assignTo(Ticket.java:56)
+2026-12-14T09:59:57.5947990Z 	at com.helpdesk.domain.TicketAssignmentTest.lambda$shouldRejectAssignmentByNonSupervisorOrToNonTechnician_SR04$0(TicketAssignmentTest.java:35)
+2026-12-14T09:59:57.5951201Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:59:57.5952768Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T09:59:57.6643528Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T09:59:57.6983648Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T09:59:57.7170660Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T09:59:57.7540207Z [ERROR] Failures: 
+2026-12-14T09:59:57.7541361Z [ERROR]   TicketAssignmentTest.shouldRejectAssignmentByNonSupervisorOrToNonTechnician_SR04:34 Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.IllegalStateException>
+2026-12-14T09:59:57.7543192Z [ERROR] Tests run: 17, Failures: 1, Errors: 0, Skipped: 0
+2026-12-14T09:59:57.7568918Z [INFO] BUILD FAILURE
+2026-12-14T09:59:57.7600526Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T09:59:57.7616535Z [ERROR] 
+2026-12-14T09:59:57.7624394Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T09:59:57.7626005Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T09:59:57.7627245Z [ERROR] -> [Help 1]
+2026-12-14T09:59:57.7627892Z [ERROR] 
+2026-12-14T09:59:57.7628504Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T09:59:57.7629445Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T09:59:57.7629945Z [ERROR] 
+2026-12-14T09:59:57.7630491Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T09:59:57.7631386Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

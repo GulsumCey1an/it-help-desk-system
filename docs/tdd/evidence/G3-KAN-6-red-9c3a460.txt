@@ -1,0 +1,56 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49259804589 conclusion=failure sha=9c3a460ceee68cf91a50f5aef68b81a564db8d1c branch=feature/KAN-6-ticket-tracking at=2026-12-14T09:58:00Z
+2026-12-14T09:58:25.4048502Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.092 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T09:58:25.4193741Z [ERROR] Tests run: 6, Failures: 2, Errors: 4, Skipped: 0, Time elapsed: 0.034 s <<< FAILURE! -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T09:58:25.4195044Z [ERROR] com.helpdesk.service.TicketVisibilityServiceTest.requesterListsOnlyOwnTicketsNewestFirst_SR06 -- Time elapsed: 0.006 s <<< ERROR!
+2026-12-14T09:58:25.4196265Z java.lang.UnsupportedOperationException: not implemented
+2026-12-14T09:58:25.4197270Z 	at com.helpdesk.service.TicketService.listVisibleTickets(TicketService.java:35)
+2026-12-14T09:58:25.4198771Z 	at com.helpdesk.service.TicketVisibilityServiceTest.requesterListsOnlyOwnTicketsNewestFirst_SR06(TicketVisibilityServiceTest.java:48)
+2026-12-14T09:58:25.4212761Z [ERROR] com.helpdesk.service.TicketVisibilityServiceTest.technicianSeesOnlyTicketsAssignedToThem_SR07_DT2_R4_R5 -- Time elapsed: 0.004 s <<< ERROR!
+2026-12-14T09:58:25.4213929Z java.lang.UnsupportedOperationException: not implemented
+2026-12-14T09:58:25.4214721Z 	at com.helpdesk.service.TicketService.listVisibleTickets(TicketService.java:35)
+2026-12-14T09:58:25.4215947Z 	at com.helpdesk.service.TicketVisibilityServiceTest.technicianSeesOnlyTicketsAssignedToThem_SR07_DT2_R4_R5(TicketVisibilityServiceTest.java:79)
+2026-12-14T09:58:25.4219790Z [ERROR] com.helpdesk.service.TicketVisibilityServiceTest.unknownTicketIdIsReportedAsNotFound -- Time elapsed: 0.004 s <<< FAILURE!
+2026-12-14T09:58:25.4221328Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <com.helpdesk.service.TicketNotFoundException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T09:58:25.4226402Z 	at com.helpdesk.service.TicketVisibilityServiceTest.unknownTicketIdIsReportedAsNotFound(TicketVisibilityServiceTest.java:87)
+2026-12-14T09:58:25.4229493Z Caused by: java.lang.UnsupportedOperationException: not implemented
+2026-12-14T09:58:25.4230293Z 	at com.helpdesk.service.TicketService.getVisibleTicket(TicketService.java:40)
+2026-12-14T09:58:25.4231434Z 	at com.helpdesk.service.TicketVisibilityServiceTest.lambda$unknownTicketIdIsReportedAsNotFound$2(TicketVisibilityServiceTest.java:87)
+2026-12-14T09:58:25.4234474Z [ERROR] com.helpdesk.service.TicketVisibilityServiceTest.requesterIsRefusedAnotherRequestersTicket_SR07_DT2_R3 -- Time elapsed: 0.002 s <<< FAILURE!
+2026-12-14T09:58:25.4236193Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T09:58:25.4241362Z 	at com.helpdesk.service.TicketVisibilityServiceTest.requesterIsRefusedAnotherRequestersTicket_SR07_DT2_R3(TicketVisibilityServiceTest.java:64)
+2026-12-14T09:58:25.4244852Z Caused by: java.lang.UnsupportedOperationException: not implemented
+2026-12-14T09:58:25.4245676Z 	at com.helpdesk.service.TicketService.getVisibleTicket(TicketService.java:40)
+2026-12-14T09:58:25.4246843Z 	at com.helpdesk.service.TicketVisibilityServiceTest.lambda$requesterIsRefusedAnotherRequestersTicket_SR07_DT2_R3$0(TicketVisibilityServiceTest.java:65)
+2026-12-14T09:58:25.4249639Z [ERROR] com.helpdesk.service.TicketVisibilityServiceTest.requesterCanOpenOwnTicketDetails_SR06 -- Time elapsed: 0.002 s <<< ERROR!
+2026-12-14T09:58:25.4250662Z java.lang.UnsupportedOperationException: not implemented
+2026-12-14T09:58:25.4251422Z 	at com.helpdesk.service.TicketService.getVisibleTicket(TicketService.java:40)
+2026-12-14T09:58:25.4252681Z 	at com.helpdesk.service.TicketVisibilityServiceTest.requesterCanOpenOwnTicketDetails_SR06(TicketVisibilityServiceTest.java:56)
+2026-12-14T09:58:25.4256230Z [ERROR] com.helpdesk.service.TicketVisibilityServiceTest.supervisorSeesAllTickets_SR07_DT2_R1 -- Time elapsed: 0.001 s <<< ERROR!
+2026-12-14T09:58:25.4257261Z java.lang.UnsupportedOperationException: not implemented
+2026-12-14T09:58:25.4257997Z 	at com.helpdesk.service.TicketService.listVisibleTickets(TicketService.java:35)
+2026-12-14T09:58:25.4259097Z 	at com.helpdesk.service.TicketVisibilityServiceTest.supervisorSeesAllTickets_SR07_DT2_R1(TicketVisibilityServiceTest.java:70)
+2026-12-14T09:58:25.4406717Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T09:58:25.4553638Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T09:58:25.4895375Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T09:58:25.4974815Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:58:25.5729345Z [ERROR] Failures: 
+2026-12-14T09:58:25.5732537Z [ERROR]   TicketVisibilityServiceTest.requesterIsRefusedAnotherRequestersTicket_SR07_DT2_R3:64 Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T09:58:25.5734785Z [ERROR]   TicketVisibilityServiceTest.unknownTicketIdIsReportedAsNotFound:87 Unexpected exception type thrown, expected: <com.helpdesk.service.TicketNotFoundException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T09:58:25.5735955Z [ERROR] Errors: 
+2026-12-14T09:58:25.5737163Z [ERROR]   TicketVisibilityServiceTest.requesterCanOpenOwnTicketDetails_SR06:56 » UnsupportedOperation not implemented
+2026-12-14T09:58:25.5738869Z [ERROR]   TicketVisibilityServiceTest.requesterListsOnlyOwnTicketsNewestFirst_SR06:48 » UnsupportedOperation not implemented
+2026-12-14T09:58:25.5740201Z [ERROR]   TicketVisibilityServiceTest.supervisorSeesAllTickets_SR07_DT2_R1:70 » UnsupportedOperation not implemented
+2026-12-14T09:58:25.5741542Z [ERROR]   TicketVisibilityServiceTest.technicianSeesOnlyTicketsAssignedToThem_SR07_DT2_R4_R5:79 » UnsupportedOperation not implemented
+2026-12-14T09:58:25.5743099Z [ERROR] Tests run: 17, Failures: 2, Errors: 4, Skipped: 0
+2026-12-14T09:58:25.5753929Z [INFO] BUILD FAILURE
+2026-12-14T09:58:25.5770121Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T09:58:25.5771057Z [ERROR] 
+2026-12-14T09:58:25.5771808Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T09:58:25.5772984Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T09:58:25.5773728Z [ERROR] -> [Help 1]
+2026-12-14T09:58:25.5774078Z [ERROR] 
+2026-12-14T09:58:25.5774532Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T09:58:25.5775188Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T09:58:25.5775666Z [ERROR] 
+2026-12-14T09:58:25.5776202Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T09:58:25.5776963Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

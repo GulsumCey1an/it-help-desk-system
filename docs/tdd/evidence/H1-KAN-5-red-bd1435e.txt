@@ -1,0 +1,61 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49256262895 conclusion=failure sha=bd1435e58b963f921889f5a7af599261ae4f6863 branch=feature/KAN-5-tdd-red-evidence at=2026-12-14T09:38:09Z
+2026-12-14T09:38:22.2331323Z [ERROR] COMPILATION ERROR : 
+2026-12-14T09:38:22.2333156Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[11,9] cannot find symbol
+2026-12-14T09:38:22.2336931Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[11,30] cannot find symbol
+2026-12-14T09:38:22.2339549Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[11,74] cannot find symbol
+2026-12-14T09:38:22.2342329Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[14,9] cannot find symbol
+2026-12-14T09:38:22.2364777Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[14,29] cannot find symbol
+2026-12-14T09:38:22.2367850Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[14,106] cannot find symbol
+2026-12-14T09:38:22.2370777Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[16,22] cannot find symbol
+2026-12-14T09:38:22.2373822Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[23,9] cannot find symbol
+2026-12-14T09:38:22.2381287Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[23,30] cannot find symbol
+2026-12-14T09:38:22.2385581Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[23,74] cannot find symbol
+2026-12-14T09:38:22.2423390Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[27,17] cannot find symbol
+2026-12-14T09:38:22.2436230Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[27,63] cannot find symbol
+2026-12-14T09:38:22.2440450Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[30,17] cannot find symbol
+2026-12-14T09:38:22.2444161Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[30,75] cannot find symbol
+2026-12-14T09:38:22.2447364Z [INFO] BUILD FAILURE
+2026-12-14T09:38:22.2450208Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project it-helpdesk-backend: Compilation failure: Compilation failure: 
+2026-12-14T09:38:22.2452191Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[11,9] cannot find symbol
+2026-12-14T09:38:22.2453118Z [ERROR]   symbol:   class User
+2026-12-14T09:38:22.2453692Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2454656Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[11,30] cannot find symbol
+2026-12-14T09:38:22.2455544Z [ERROR]   symbol:   class User
+2026-12-14T09:38:22.2455977Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2456987Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[11,74] cannot find symbol
+2026-12-14T09:38:22.2457919Z [ERROR]   symbol:   variable Role
+2026-12-14T09:38:22.2458352Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2459347Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[14,9] cannot find symbol
+2026-12-14T09:38:22.2460571Z [ERROR]   symbol:   class Ticket
+2026-12-14T09:38:22.2461048Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2462161Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[14,29] cannot find symbol
+2026-12-14T09:38:22.2463099Z [ERROR]   symbol:   class Ticket
+2026-12-14T09:38:22.2463725Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2464748Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[14,106] cannot find symbol
+2026-12-14T09:38:22.2465685Z [ERROR]   symbol:   variable Priority
+2026-12-14T09:38:22.2466145Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2467153Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[16,22] cannot find symbol
+2026-12-14T09:38:22.2468072Z [ERROR]   symbol:   variable TicketStatus
+2026-12-14T09:38:22.2468556Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2469549Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[23,9] cannot find symbol
+2026-12-14T09:38:22.2470443Z [ERROR]   symbol:   class User
+2026-12-14T09:38:22.2470870Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2471891Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[23,30] cannot find symbol
+2026-12-14T09:38:22.2472817Z [ERROR]   symbol:   class User
+2026-12-14T09:38:22.2473262Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2474403Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[23,74] cannot find symbol
+2026-12-14T09:38:22.2475301Z [ERROR]   symbol:   variable Role
+2026-12-14T09:38:22.2475732Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2476737Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[27,17] cannot find symbol
+2026-12-14T09:38:22.2477616Z [ERROR]   symbol:   class Ticket
+2026-12-14T09:38:22.2478034Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2479088Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[27,63] cannot find symbol
+2026-12-14T09:38:22.2480287Z [ERROR]   symbol:   variable Priority
+2026-12-14T09:38:22.2480759Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2481777Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[30,17] cannot find symbol
+2026-12-14T09:38:22.2482692Z [ERROR]   symbol:   class Ticket
+2026-12-14T09:38:22.2483140Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2484285Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketCreationTest.java:[30,75] cannot find symbol
+2026-12-14T09:38:22.2485203Z [ERROR]   symbol:   variable Priority
+2026-12-14T09:38:22.2485657Z [ERROR]   location: class com.helpdesk.domain.TicketCreationTest
+2026-12-14T09:38:22.2486117Z [ERROR] -> [Help 1]

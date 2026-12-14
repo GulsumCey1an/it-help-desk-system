@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor R as Requester (END_USER)
+    participant UI as Browser UI
+    participant C as TicketController
+    participant S as TicketService
+    participant G as TicketIdGenerator
+    participant T as Ticket
+    participant Repo as TicketRepository
+    R->>UI: fill title, description, category, priority
+    UI->>C: POST /api/tickets (X-User-Id)
+    C->>C: resolve simulated user
+    C->>S: submit(requester, fields)
+    S->>G: next()
+    G-->>S: "HD-000005"
+    S->>T: new Ticket(id, fields, requester, now(clock))
+    alt input valid (SR-02)
+        T->>T: status = OPEN, slaDeadline = createdAt + priority hours, audit "Ticket submitted"
+        S->>Repo: save(ticket)
+        S-->>C: ticket
+        C-->>UI: 201 Created {id, status OPEN, slaDeadline}
+        UI-->>R: show reference HD-000005
+    else title blank / too long, invalid category
+        T-->>S: IllegalArgumentException("Title cannot be blank")
+        S-->>C: exception (nothing saved)
+        C-->>UI: 400 Bad Request {message}
+        UI-->>R: show field error
+    end
+    R->>UI: open "My tickets"
+    UI->>C: GET /api/tickets
+    C->>S: listVisibleTickets(requester)
+    S->>Repo: findAll()
+    S->>S: filter isVisibleTo(requester), newest first
+    C-->>UI: 200 [own tickets only]
