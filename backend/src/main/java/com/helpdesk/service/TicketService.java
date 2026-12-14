@@ -7,6 +7,7 @@ import com.helpdesk.domain.User;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 
 /** Application service for the ticket workflow. */
@@ -27,5 +28,15 @@ public class TicketService {
         Ticket ticket = new Ticket(idGenerator.next(), title, description, category, priority,
                 requester, LocalDateTime.now(clock));
         return repository.save(ticket);
+    }
+
+    /** SR-06, SR-07 (RED scaffold): tickets the viewer may see, newest first. */
+    public List<Ticket> listVisibleTickets(User viewer) {
+        throw new UnsupportedOperationException("not implemented");
+    }
+
+    /** SR-06, SR-07 (RED scaffold): one ticket, if the viewer may see it. */
+    public Ticket getVisibleTicket(User viewer, String ticketId) {
+        throw new UnsupportedOperationException("not implemented");
     }
 }
