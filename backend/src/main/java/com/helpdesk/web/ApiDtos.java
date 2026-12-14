@@ -21,6 +21,9 @@ public final class ApiDtos {
     public record AssignTicketRequest(Long technicianId) {
     }
 
+    public record ClassifyTicketRequest(String category, Priority priority) {
+    }
+
     public record UserView(Long id, String fullName, String role) {
         static UserView of(User user) {
             return user == null ? null : new UserView(user.getId(), user.getFullName(), user.getRole().name());

@@ -3,6 +3,7 @@ package com.helpdesk.web;
 import com.helpdesk.domain.User;
 import com.helpdesk.service.TicketService;
 import com.helpdesk.web.ApiDtos.AssignTicketRequest;
+import com.helpdesk.web.ApiDtos.ClassifyTicketRequest;
 import com.helpdesk.web.ApiDtos.CreateTicketRequest;
 import com.helpdesk.web.ApiDtos.TicketDetails;
 import com.helpdesk.web.ApiDtos.TicketSummary;
@@ -10,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -65,6 +67,17 @@ public class TicketController {
         }
         User technician = currentUser.require(request.technicianId(), "technician");
         return details(tickets.assign(actor, id, technician));
+    }
+
+    /** SR-13. */
+    @PutMapping("/{id}/classification")
+    public TicketDetails classify(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                                  @PathVariable String id, @RequestBody ClassifyTicketRequest request) {
+        User actor = currentUser.resolve(userId);
+        if (request == null) {
+            throw new IllegalArgumentException("category and priority are required");
+        }
+        return details(tickets.reclassify(actor, id, request.category(), request.priority()));
     }
 
     private TicketDetails details(com.helpdesk.domain.Ticket ticket) {

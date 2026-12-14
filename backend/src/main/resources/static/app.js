@@ -135,6 +135,11 @@ async function openTicket(id) {
     $('dTech').textContent = t.assignedTechnician ? t.assignedTechnician.fullName : 'Unassigned';
     $('dDescription').textContent = t.description;
 
+    const canClassify = state.me.role === 'SUPERVISOR' && t.status !== 'CLOSED';
+    $('classifyBox').hidden = !canClassify;
+    $('classifyError').hidden = true;
+    if (canClassify) { $('cCategory').value = t.category; $('cPriority').value = t.priority; }
+
     const canAssign = state.me.role === 'SUPERVISOR' && (t.status === 'OPEN' || t.status === 'REOPENED');
     $('assignBox').hidden = !canAssign;
     $('assignError').hidden = true;
@@ -213,6 +218,22 @@ async function assignSelected() {
     }
 }
 
+async function classifySelected() {
+    const errorBox = $('classifyError');
+    errorBox.hidden = true;
+    try {
+        const updated = await api(`/api/tickets/${encodeURIComponent(state.selectedId)}/classification`, {
+            method: 'PUT', body: JSON.stringify({ category: $('cCategory').value, priority: $('cPriority').value }),
+        });
+        await loadTickets();
+        await openTicket(updated.id);
+        toast(`${updated.id} reclassified: ${titleCase(updated.category)}, ${titleCase(updated.priority)}`);
+    } catch (e) {
+        errorBox.textContent = e.message;
+        errorBox.hidden = false;
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     $('userSelect').addEventListener('change', (e) => switchUser(e.target.value));
     document.querySelectorAll('.nav-item').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
@@ -221,5 +242,6 @@ document.addEventListener('DOMContentLoaded', () => {
     $('ticketForm').addEventListener('submit', submitTicket);
     $('closeDrawer').addEventListener('click', closeDrawer);
     $('assignBtn').addEventListener('click', assignSelected);
+    $('classifyBtn').addEventListener('click', classifySelected);
     loadUsers().catch((e) => toast(e.message));
 });
