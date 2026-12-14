@@ -101,6 +101,7 @@ async function loadTickets() {
         cells.forEach(([text, cls], i) => {
             const td = document.createElement('td');
             if (cls) td.className = cls;
+            if (i === 2 || i === 6) td.classList.add('opt');
             if (i === 3) td.appendChild(badge(titleCase(t.priority), `pr-${t.priority}`));
             else if (i === 4) td.appendChild(badge(STATUS_LABEL[t.status], `st-${t.status}`));
             else td.textContent = text;
@@ -157,11 +158,13 @@ async function openTicket(id) {
         audit.appendChild(li);
     });
     $('drawer').hidden = false;
+    document.body.classList.add('drawer-open');
 }
 
 function closeDrawer() {
     state.selectedId = null;
     $('drawer').hidden = true;
+    document.body.classList.remove('drawer-open');
     document.querySelectorAll('#ticketRows tr').forEach((tr) => tr.classList.remove('selected'));
 }
 

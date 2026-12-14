@@ -92,3 +92,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #b2ccff; border-c
 .timeline .when { color: var(--muted); font-size: 12px; }
 
 .toast { position: fixed; bottom: 22px; right: 22px; background: #1d2433; color: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+/* With the details drawer open, hide secondary columns so the table fits. */
+body.drawer-open .tickets .opt { display: none; }
+@media (max-width: 1100px) { .tickets .opt { display: none; } .drawer { width: 320px; } }
