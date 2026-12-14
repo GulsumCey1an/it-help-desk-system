@@ -145,3 +145,23 @@ jobs:
             docker tag it-helpdesk:${{ github.sha }} $IMAGE:${GITHUB_REF#refs/tags/}
             docker push $IMAGE:${GITHUB_REF#refs/tags/}
           fi
+
+  release:
+    # Creates a GitHub release for a v* tag after tests, UI journey and container smoke test passed (KAN-37).
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test-and-coverage, ui-journey, docker-image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: it-helpdesk-${{ github.sha }}
+          path: dist
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=${GITHUB_REF#refs/tags/}
+          gh release create "$TAG" dist/*.jar --title "$TAG" --notes "Release $TAG built from ${GITHUB_SHA} by CI run ${GITHUB_RUN_ID}. Container image: ghcr.io/gulsumcey1an/it-help-desk-system:$TAG. See docs/release/release-process.md."
