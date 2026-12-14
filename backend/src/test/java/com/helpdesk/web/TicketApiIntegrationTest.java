@@ -152,4 +152,26 @@ class TicketApiIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON).content("{\"category\":\"PRINTERS\",\"priority\":\"LOW\"}"))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void IT10_supervisorReassignsAndStaleRequestGets409_KAN13() throws Exception {
+        String id = submitAs(10, VALID);
+        mvc.perform(post("/api/tickets/" + id + "/assignment").header("X-User-Id", 20)
+                .contentType(MediaType.APPLICATION_JSON).content("{\"technicianId\":30}"))
+                .andExpect(status().isOk());
+
+        mvc.perform(post("/api/tickets/" + id + "/reassignment").header("X-User-Id", 20)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"technicianId\":31,\"expectedTechnicianId\":30}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.assignedTechnician.fullName", is("Deniz Acar")))
+                .andExpect(jsonPath("$.auditTrail", hasSize(3)));
+
+        mvc.perform(post("/api/tickets/" + id + "/reassignment").header("X-User-Id", 20)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"technicianId\":30,\"expectedTechnicianId\":30}"))
+                .andExpect(status().isConflict());
+
+        mvc.perform(post("/api/tickets/" + id + "/reassignment").header("X-User-Id", 10)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"technicianId\":30,\"expectedTechnicianId\":31}"))
+                .andExpect(status().isForbidden());
+    }
 }

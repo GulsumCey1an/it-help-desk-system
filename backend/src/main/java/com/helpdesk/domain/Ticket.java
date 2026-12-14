@@ -172,6 +172,39 @@ public class Ticket {
     }
 
     /**
+     * KAN-13: a supervisor hands an ASSIGNED or IN_PROGRESS ticket to another technician.
+     * {@code expectedCurrentTechnician} must match the current assignee, otherwise the request is stale.
+     */
+    public synchronized void reassign(User newTechnician, User expectedCurrentTechnician, User supervisor,
+                                     LocalDateTime timestamp) {
+        if (supervisor == null || supervisor.getRole() != Role.SUPERVISOR) {
+            throw new PermissionDeniedException("Only a supervisor can reassign tickets");
+        }
+        if (this.status != TicketStatus.ASSIGNED && this.status != TicketStatus.IN_PROGRESS) {
+            throw new IllegalStateException("Ticket in status " + this.status + " cannot be reassigned");
+        }
+        if (newTechnician == null || newTechnician.getRole() != Role.TECHNICIAN) {
+            throw new IllegalArgumentException("Ticket must be reassigned to a valid technician");
+        }
+        if (newTechnician.equals(this.assignedTechnician)) {
+            throw new IllegalArgumentException("Ticket is already assigned to " + newTechnician.getFullName());
+        }
+        if (!this.assignedTechnician.equals(expectedCurrentTechnician)) {
+            throw new IllegalStateException("Assignment changed meanwhile; current technician is "
+                    + this.assignedTechnician.getFullName());
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
+        User previous = this.assignedTechnician;
+        TicketStatus previousStatus = this.status;
+        this.assignedTechnician = newTechnician;
+        this.status = TicketStatus.ASSIGNED;
+        this.auditLogs.add(new AuditLog(previousStatus, TicketStatus.ASSIGNED, supervisor, timestamp,
+                "Reassigned from " + previous.getFullName() + " to " + newTechnician.getFullName()));
+    }
+
+    /**
      * SR-13: a supervisor changes category and/or priority of a ticket that is not CLOSED.
      * A priority change recomputes the response deadline from the original creation time (SR-10).
      */

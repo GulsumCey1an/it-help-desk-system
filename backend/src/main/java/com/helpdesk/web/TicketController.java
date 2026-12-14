@@ -4,6 +4,7 @@ import com.helpdesk.domain.User;
 import com.helpdesk.service.TicketService;
 import com.helpdesk.web.ApiDtos.AssignTicketRequest;
 import com.helpdesk.web.ApiDtos.ClassifyTicketRequest;
+import com.helpdesk.web.ApiDtos.ReassignTicketRequest;
 import com.helpdesk.web.ApiDtos.CreateTicketRequest;
 import com.helpdesk.web.ApiDtos.TicketDetails;
 import com.helpdesk.web.ApiDtos.TicketSummary;
@@ -67,6 +68,18 @@ public class TicketController {
         }
         User technician = currentUser.require(request.technicianId(), "technician");
         return details(tickets.assign(actor, id, technician));
+    }
+
+    /** KAN-13. */
+    @PostMapping("/{id}/reassignment")
+    public TicketDetails reassign(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                                  @PathVariable String id, @RequestBody ReassignTicketRequest request) {
+        User actor = currentUser.resolve(userId);
+        if (request == null || request.technicianId() == null || request.expectedTechnicianId() == null) {
+            throw new IllegalArgumentException("technicianId and expectedTechnicianId are required");
+        }
+        return details(tickets.reassign(actor, id, currentUser.require(request.technicianId(), "technician"),
+                currentUser.require(request.expectedTechnicianId(), "technician")));
     }
 
     /** SR-13. */
