@@ -30,8 +30,8 @@ class TicketAssignmentTest {
 
         Ticket ticket = new Ticket("VPN Error", "Cannot connect to campus VPN", "NETWORK", Priority.HIGH, requester, now);
 
-        // END_USER cannot assign a ticket
-        assertThrows(IllegalStateException.class, () ->
+        // END_USER cannot assign a ticket: a permission error, distinguishable from a state conflict (NFR-03)
+        assertThrows(PermissionDeniedException.class, () ->
             ticket.assignTo(technician, requester, now.plusMinutes(5))
         );
 
@@ -39,5 +39,10 @@ class TicketAssignmentTest {
         assertThrows(IllegalArgumentException.class, () ->
             ticket.assignTo(requester, supervisor, now.plusMinutes(5))
         );
+
+        // Rejected attempts leave the ticket unchanged (AC-14.1)
+        assertEquals(TicketStatus.OPEN, ticket.getStatus());
+        assertNull(ticket.getAssignedTechnician());
+        assertEquals(1, ticket.getAuditLogs().size());
     }
 }
