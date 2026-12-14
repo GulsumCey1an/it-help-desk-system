@@ -1,0 +1,35 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49283321308 conclusion=failure sha=597a36189c1cce67e9bda654d59483d6ecfadc45 branch=feature/KAN-16-tdd-red-evidence at=2026-12-14T12:12:03Z
+2026-12-14T12:12:26.3265990Z [ERROR] COMPILATION ERROR : 
+2026-12-14T12:12:26.3269061Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[19,15] cannot find symbol
+2026-12-14T12:12:26.3273009Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[23,15] cannot find symbol
+2026-12-14T12:12:26.3330728Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[42,19] cannot find symbol
+2026-12-14T12:12:26.3342951Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[46,15] cannot find symbol
+2026-12-14T12:12:26.3347960Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[50,19] cannot find symbol
+2026-12-14T12:12:26.3352055Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[55,19] cannot find symbol
+2026-12-14T12:12:26.3360656Z [INFO] BUILD FAILURE
+2026-12-14T12:12:26.3364762Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project it-helpdesk-backend: Compilation failure: Compilation failure: 
+2026-12-14T12:12:26.3366431Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[19,15] cannot find symbol
+2026-12-14T12:12:26.3367529Z [ERROR]   symbol:   method startWork(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:26.3368261Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:26.3369362Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[23,15] cannot find symbol
+2026-12-14T12:12:26.3370596Z [ERROR]   symbol:   method resolve(java.lang.String,com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:26.3371393Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:26.3372657Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[42,19] cannot find symbol
+2026-12-14T12:12:26.3373739Z [ERROR]   symbol:   method startWork(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:26.3374492Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:26.3375481Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[46,15] cannot find symbol
+2026-12-14T12:12:26.3376534Z [ERROR]   symbol:   method startWork(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:26.3377210Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:26.3378180Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[50,19] cannot find symbol
+2026-12-14T12:12:26.3379277Z [ERROR]   symbol:   method resolve(java.lang.String,com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:26.3380227Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:26.3381161Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketResolutionTest.java:[55,19] cannot find symbol
+2026-12-14T12:12:26.3382663Z [ERROR]   symbol:   method resolve(java.lang.String,com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:26.3383461Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:26.3384020Z [ERROR] -> [Help 1]
+2026-12-14T12:12:26.3384590Z [ERROR] 
+2026-12-14T12:12:26.3385095Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T12:12:26.3385768Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T12:12:26.3386250Z [ERROR] 
+2026-12-14T12:12:26.3386843Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T12:12:26.3387847Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,23 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49283320482 conclusion=failure sha=92653713817238c18bd3fcd6eeafe4d346f8b48f branch=feature/KAN-18-19-tdd-green-evidence at=2026-12-14T12:12:03Z
+2026-12-14T12:12:14.9203676Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T12:12:14.9374440Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T12:12:14.9453511Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketResolutionTest
+2026-12-14T12:12:14.9517834Z [ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.029 s <<< FAILURE! -- in com.helpdesk.domain.TicketLifecycleClosureTest
+2026-12-14T12:12:14.9520336Z [ERROR] com.helpdesk.domain.TicketLifecycleClosureTest.shouldRejectUnauthorizedOrExpiredReopenAndAutoCloseOnThirdAttempt_SR07_SR08 -- Time elapsed: 0.013 s <<< FAILURE!
+2026-12-14T12:12:14.9523107Z org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+2026-12-14T12:12:14.9545655Z 	at com.helpdesk.domain.TicketLifecycleClosureTest.shouldRejectUnauthorizedOrExpiredReopenAndAutoCloseOnThirdAttempt_SR07_SR08(TicketLifecycleClosureTest.java:59)
+2026-12-14T12:12:15.0279743Z [ERROR] Failures: 
+2026-12-14T12:12:15.0281447Z [ERROR]   TicketLifecycleClosureTest.shouldRejectUnauthorizedOrExpiredReopenAndAutoCloseOnThirdAttempt_SR07_SR08:59 Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+2026-12-14T12:12:15.0285114Z [ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0
+2026-12-14T12:12:15.0315456Z [INFO] BUILD FAILURE
+2026-12-14T12:12:15.0340999Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T12:12:15.0341767Z [ERROR] 
+2026-12-14T12:12:15.0342862Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T12:12:15.0344549Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T12:12:15.0345430Z [ERROR] -> [Help 1]
+2026-12-14T12:12:15.0345726Z [ERROR] 
+2026-12-14T12:12:15.0346059Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T12:12:15.0346824Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T12:12:15.0347401Z [ERROR] 
+2026-12-14T12:12:15.0348153Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T12:12:15.0349058Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
