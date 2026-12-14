@@ -1,0 +1,119 @@
+# Course Specification Compliance Matrix
+
+Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. **Verified** = evidence exists and was checked; **Partial** = some evidence, gaps named; **Missing** = no evidence yet; **N/A** = does not apply to a Kanban team. "Week" = checkpoint the item belongs to.
+
+## §1 Team formation and method
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 1.1 | Kanban team of 3–5 | 1 | Verified | 4 members, Jira accounts for all four |
+| 1.2 | Method chosen and justified | 1 | Verified | `process/kanban-process.md` §1 |
+| 1.3 | Defined workflow start/end, work-item definition, entry/exit policies | 1 | Verified | `kanban-process.md` §2–3 (v1.0, team confirmation pending) |
+| 1.4 | Explicit WIP limits, breach inspection | 1 | Partial | Limits configured on board (5/2/2) and documented; first breach inspection due at week 4 |
+| 1.5 | Blocked-work handling | 1 | Verified | `kanban-process.md` §4 |
+| 1.6 | TDD during development, not a separate phase | 2 | Verified | Red/Green/Refactor revisions on feature branches (`tdd/tdd-evidence.md`) |
+| 1.7 | Track WIP, throughput, cycle time, age; define cycle-time start/end | 3 | Verified | `process/kanban-metrics.md` from Jira changelog |
+| 1.8 | At least one observed bottleneck + action | 3 | Verified | B-1 review bypass → PI-1 |
+| 1.9 | Regular improvement discussions | 3–6 | Partial | Improvement log exists; team meetings not yet recorded |
+| 1.10 | Sprint/velocity artefacts | — | N/A | Kanban team; none created |
+
+## §2 Client, stakeholders, scope
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 2.1 | Client identified (simulated allowed, role/goals/context) | 1 | Verified | SRS §1.4 |
+| 2.2 | Independent requirement review by instructor / other team / role-player | 2 | **Missing** | Planned KAN-41 (due 16 Dec) |
+| 2.3 | ≥3 stakeholder roles incl. operator and affected non-user; goals, conflicts, authority, contact | 1 | Verified | SRS §2.1 (7 roles) |
+| 2.4 | Weekly client feedback with dates, participants, decisions; unanswered questions logged | 1–6 | Partial | Open questions Q-1, Q-2 logged; no client meeting held yet |
+| 2.5 | Problem, outcome, boundary, interfaces, out-of-scope | 1 | Verified | SRS §1.3, §7 |
+| 2.6 | Feasibility (technology, team, data, infrastructure, time, external access) | 3 | Partial | Architecture decisions + risks; dedicated feasibility section is in the week-3 report |
+| 2.7 | 4–6 core capabilities, MVP, 2–3 deferrable features | 1 | Verified | SRS §1.3, §2.5 |
+| 2.8 | Risk register with owner, likelihood, impact, mitigation; reviewed each checkpoint | 1 | Verified | `requirements/risk-register.md` (first review 14 Dec) |
+
+## §3 Requirements engineering
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 3.1 | ≥2 elicitation techniques, one with direct stakeholder interaction | 1 | Partial | Document analysis done; interview E-2 **not yet held** |
+| 3.2 | Questions/focus, findings, assumptions, candidates recorded | 1 | Verified | `elicitation.md` |
+| 3.3 | Conflicts, dependencies, priorities; one ambiguity resolved | 1 | Verified | SRS §8 (Q-1 ambiguity, Q-2 conflict) |
+| 3.4 | Two classification dimensions; domain-derived and organizational requirements | 2 | Verified | SRS §3–4 (UR/SR, F/NF, OR-01…04, NFR-07 domain-derived) |
+| 3.5 | ≥6 UR, ≥12 SR, ≥4 measurable NFR | 2 | Verified | 8 UR, 16 SR, 7 NFR |
+| 3.6 | Per requirement: ID, statement, classification, source, rationale, priority, dependencies, status, version, verification | 2 | Verified | SRS tables |
+| 3.7 | ≥2 form-based specifications, ≥1 decision table | 2 | Verified | FS-1…FS-3; DT-1, DT-2 |
+| 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Partial | NFR-03/04/05/07 measured; NFR-01/02/06 planned (KAN-39, KAN-42, KAN-36) |
+| 3.9 | ≥3 detailed scenarios | 2 | Verified | SC-1…SC-4 |
+| 3.10 | Acceptance criteria for every implemented item | 2 | Verified | SRS §5.7 + Jira |
+| 3.11 | Validation with client/role-player; issues and decisions recorded | 2 | Partial | Internal V-1 recorded; independent V-2 missing |
+| 3.12 | Change log from first baseline | 3 | Verified | `change-log.md` |
+| 3.13 | ≥2 meaningful changes, one affecting implemented rule | 4–6 | Partial | CR-01 proposed (awaiting approval); CR-02 not yet requested |
+
+## §4 Requirements document and UML
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 4.1 | SRS with intro, scope, stakeholders, glossary, UR, SR, interfaces, models, NFR, assumptions, change history | 2 | Verified | `requirements/srs.md` |
+| 4.2 | Use case, class, 2 sequence (one failure path), 1 state diagram | 2 | Verified | `design/uml/` |
+| 4.3 | Architecture with responsibilities, interfaces, ≥2 justified decisions | 3 | Verified | SRS §7, `architecture.png` |
+| 4.4 | Diagrams consistent with code and rules; evolution explained | 3 | Verified | `design/README.md` |
+
+## §5 Toolchain
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 5.1 | Shared PM tool with history | 1 | Verified | Jira KAN |
+| 5.2 | Shared documentation | 1 | Verified | Versioned `docs/` in repository |
+| 5.3 | Java + Maven + JUnit | 1 | Verified | `backend/pom.xml` (Java 21, JUnit 5) |
+| 5.4 | CI pipeline as code | 1 | Verified | `.github/workflows/ci.yml` |
+| 5.5 | Docker for server application | 4 | Missing | KAN-36 |
+| 5.6 | UI automation where relevant | 3 | Verified | `e2e/ui-journey.mjs` runs in CI |
+| 5.7 | Integration diagram/table of tools | 3 | Verified | `architecture.png` toolchain part |
+
+## §6 Git collaboration
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 6.1 | Instructor read access to repo, board, docs, CI | 1 | Partial | Repository public; Jira access for instructor not verified |
+| 6.2 | Short-lived branches, PRs, task IDs in branches/commits | 1 | Verified | `feature/KAN-n-…` branches, commit prefixes |
+| 6.3 | Main protected: checks + review | 2 | **Missing** | Not protected; KAN-37 |
+| 6.4 | Every feature/bug PR reviewed by another member | 2 | **Missing** | PR #3/#4 unreviewed; post-merge reviews requested |
+| 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
+| 6.6 | Release tags tied to work and CI | 6 | Missing | KAN-37 |
+| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Furkan and Rümeysa have no commits/reviews yet; plan in Jira |
+
+## §7 TDD and testing
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 7.1 | Core rules developed test-first | 2 | Verified | 6 cycles |
+| 7.2 | ≥5 documented cycles; every student ≥1 | 6 | Partial | 6 cycles from 2 members; Furkan/Rümeysa planned |
+| 7.3 | Each cycle: ID, test, Red rev + failure, Green rev + pass, Refactor | 2 | Verified | `tdd/tdd-evidence.md` with CI links |
+| 7.4 | Red revisions preserved | 2 | Verified | Retained branches `feature/*-tdd-red-evidence` |
+| 7.5 | Valid, invalid, boundary, authorization, state transitions covered | 3 | Partial | Transitions not yet implemented |
+| 7.6 | ≥3 integration tests | 3 | Verified | IT01–IT06 |
+| 7.7 | ≥3 acceptance scenarios | 3 | Verified | AT01–AT03 + UI journey |
+| 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 94.6 % lines core (domain+service) |
+| 7.9 | Controlled fault injection | 5 | Missing | KAN-43 |
+| 7.10 | Requirement change through tests + regression | 4 | Missing | CR-01 / KAN-34 |
+
+## §8 CI, delivery, operation
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 8.1 | Automated build + tests on shared changes, readable results | 1 | Verified | Runs on push/PR; reports uploaded; summary in log |
+| 8.2 | Failed checks stop packaging | 3 | Verified | `mvn verify` order + upload only on success |
+| 8.3 | Versioned artefact / container, deployed to test env | 4 | Partial | Jar packaged per commit; no version tag, no deployment (KAN-36/37) |
+| 8.4 | Genuine failed pipeline explained and fixed | 4 | Partial | Red runs are intentional; genuine failure not yet recorded (KAN-37) |
+| 8.5 | Independent setup, health check, rollback, data compatibility | 5 | Missing | KAN-36, KAN-38 |
+
+## §9 Defect learning and process metrics
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 9.1 | Defect log with symptom, discovery, cause, severity, action, regression | 3 | Verified | `quality/defect-log.md` (5 entries) |
+| 9.2 | ≥3 significant defects / exercises analysed; ≥1 lesson changes test/policy/pipeline | 6 | Partial | D-01…D-05; lesson PI-2 (Red push rule) |
+| 9.3 | ≥2 process improvements with before/after evidence | 6 | Partial | PI-2 and PI-4 have before/after; PI-1 effect pending |
+
+## §10–11 Checkpoints, DoD, demonstration
+| # | Requirement | Wk | Status | Evidence / gap |
+|---|---|---|---|---|
+| 10.1 | Week-1 evidence (team, method, client, MVP, stack, risks, tools, CI) | 1 | Verified (late) | Created 4–7 Dec, completed 14 Dec |
+| 10.2 | Week-2 evidence (usable workflow, stakeholder review, SRS, models, peer review, R-G-R, build) | 2 | Partial | Stakeholder review and peer review missing |
+| 10.3 | Week-3 integrated progress report | 3 | Verified | Week 3 report DOCX/PDF |
+| 10.4 | DoD agreed and recorded | 1 | Partial | DoD v1.0 written; team confirmation pending |
+| 10.5 | Unfinished work not moved to Done | — | Verified | KAN-5/12/14 corrected |
+| 10.6 | Evidence index | 3/6 | Verified (draft) | `docs/README.md` |
+
+## §14 Responsible AI
+| 14.1 | AI use recorded with purpose, outputs, verification | all | Verified | `ai-assistance-log.md` |
