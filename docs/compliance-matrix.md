@@ -20,9 +20,9 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 2.1 | Client identified (simulated allowed, role/goals/context) | 1 | Verified | SRS §1.4 |
-| 2.2 | Independent requirement review by instructor / other team / role-player | 2 | **Missing** | Planned KAN-41 (due 16 Dec) |
+| 2.2 | Independent requirement review by instructor / other team / role-player | 2 | Verified | Doç. Dr. Barış Çukurbaşı as role-player, 14 Dec (`requirements/client/`) |
 | 2.3 | ≥3 stakeholder roles incl. operator and affected non-user; goals, conflicts, authority, contact | 1 | Verified | SRS §2.1 (7 roles) |
-| 2.4 | Weekly client feedback with dates, participants, decisions; unanswered questions logged | 1–6 | Partial | Open questions Q-1, Q-2 logged; no client meeting held yet |
+| 2.4 | Weekly client feedback with dates, participants, decisions; unanswered questions logged | 1–6 | Partial | First client session 14 Dec recorded; weekly cadence to continue |
 | 2.5 | Problem, outcome, boundary, interfaces, out-of-scope | 1 | Verified | SRS §1.3, §7 |
 | 2.6 | Feasibility (technology, team, data, infrastructure, time, external access) | 3 | Partial | Architecture decisions + risks; dedicated feasibility section is in the week-3 report |
 | 2.7 | 4–6 core capabilities, MVP, 2–3 deferrable features | 1 | Verified | SRS §1.3, §2.5 |
@@ -31,7 +31,7 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 ## §3 Requirements engineering
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
-| 3.1 | ≥2 elicitation techniques, one with direct stakeholder interaction | 1 | Partial | Document analysis done; interview E-2 **not yet held** |
+| 3.1 | ≥2 elicitation techniques, one with direct stakeholder interaction | 1 | Verified | Document analysis, structured interview (14 Dec), prototype evaluation with 3 users (14 Dec) |
 | 3.2 | Questions/focus, findings, assumptions, candidates recorded | 1 | Verified | `elicitation.md` |
 | 3.3 | Conflicts, dependencies, priorities; one ambiguity resolved | 1 | Verified | SRS §8 (Q-1 ambiguity, Q-2 conflict) |
 | 3.4 | Two classification dimensions; domain-derived and organizational requirements | 2 | Verified | SRS §3–4 (UR/SR, F/NF, OR-01…04, NFR-07 domain-derived) |
@@ -41,9 +41,9 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Partial | NFR-03/04/05/07 measured; NFR-01/02/06 planned (KAN-39, KAN-42, KAN-36) |
 | 3.9 | ≥3 detailed scenarios | 2 | Verified | SC-1…SC-4 |
 | 3.10 | Acceptance criteria for every implemented item | 2 | Verified | SRS §5.7 + Jira |
-| 3.11 | Validation with client/role-player; issues and decisions recorded | 2 | Partial | Internal V-1 recorded; independent V-2 missing |
+| 3.11 | Validation with client/role-player; issues and decisions recorded | 2 | Verified | V-1 internal, V-2 role-player (validation-log.md) |
 | 3.12 | Change log from first baseline | 3 | Verified | `change-log.md` |
-| 3.13 | ≥2 meaningful changes, one affecting implemented rule | 4–6 | Partial | CR-01 proposed (awaiting approval); CR-02 not yet requested |
+| 3.13 | ≥2 meaningful changes, one affecting implemented rule | 4–6 | Partial | CR-02 approved and implemented on an implemented rule (PR #18); CR-01 approved, implementation pending (KAN-34) |
 
 ## §4 Requirements document and UML
 | # | Requirement | Wk | Status | Evidence / gap |
@@ -87,7 +87,7 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 7.7 | ≥3 acceptance scenarios | 3 | Verified | AT01–AT03 + UI journey |
 | 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 94.6 % lines core (domain+service) |
 | 7.9 | Controlled fault injection | 5 | Missing | KAN-43 |
-| 7.10 | Requirement change through tests + regression | 4 | Missing | CR-01 / KAN-34 |
+| 7.10 | Requirement change through tests + regression | 4 | Verified (on branch) | CR-02: removed test listed, revised tests RED→GREEN, full regression (PR #18) |
 
 ## §8 CI, delivery, operation
 | # | Requirement | Wk | Status | Evidence / gap |

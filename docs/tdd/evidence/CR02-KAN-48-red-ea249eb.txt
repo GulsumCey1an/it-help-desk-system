@@ -1,0 +1,54 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49291856162 conclusion=failure sha=ea249ebecb5b0336c8d1fdb0affe509a7fc19bb7 branch=feature/KAN-48-cr02-response-definition at=2026-12-14T12:59:39Z
+2026-12-14T13:00:03.9498628Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T13:00:03.9765080Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.helpdesk.domain.TicketClassificationTest
+2026-12-14T13:00:03.9917705Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.helpdesk.domain.TicketReassignmentTest
+2026-12-14T13:00:04.0124343Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+2026-12-14T13:00:04.0154270Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T13:00:04.0410934Z [ERROR] Tests run: 5, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.025 s <<< FAILURE! -- in com.helpdesk.domain.TicketSlaOverdueTest
+2026-12-14T13:00:04.0474537Z [ERROR] com.helpdesk.domain.TicketSlaOverdueTest.assignedButNotStartedTicketIsOverdueAfterTheDeadline_SR15_CR02 -- Time elapsed: 0.014 s <<< FAILURE!
+2026-12-14T13:00:04.0475842Z org.opentest4j.AssertionFailedError: assignment alone is not a response any more ==> expected: <true> but was: <false>
+2026-12-14T13:00:04.0479147Z 	at com.helpdesk.domain.TicketSlaOverdueTest.assignedButNotStartedTicketIsOverdueAfterTheDeadline_SR15_CR02(TicketSlaOverdueTest.java:56)
+2026-12-14T13:00:04.0481555Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.domain.TicketResolutionTest
+2026-12-14T13:00:04.0535067Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+2026-12-14T13:00:04.0585536Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T13:00:04.1361285Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T13:00:08.0862719Z 2026-12-14T13:00:08.075Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 404 Not Found
+2026-12-14T13:00:08.0906404Z 2026-12-14T13:00:08.085Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 404 Not Found
+2026-12-14T13:00:08.0999651Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.944 s -- in com.helpdesk.web.HealthEndpointTest
+2026-12-14T13:00:08.1632104Z 2026-12-14T13:00:08.139Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Title cannot be blank
+2026-12-14T13:00:08.5333743Z 2026-12-14T13:00:08.514Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 Only a supervisor can assign tickets
+2026-12-14T13:00:08.8114774Z 2026-12-14T13:00:08.801Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 You are not permitted to view ticket HD-000001
+2026-12-14T13:00:09.2471727Z 2026-12-14T13:00:09.237Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 Only a supervisor can change category or priority
+2026-12-14T13:00:09.2484266Z 2026-12-14T13:00:09.243Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Invalid ticket category
+2026-12-14T13:00:09.4687387Z 2026-12-14T13:00:09.463Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Ticket must be assigned to a valid technician
+2026-12-14T13:00:09.7150929Z 2026-12-14T13:00:09.704Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 401 Missing X-User-Id header
+2026-12-14T13:00:09.7152679Z 2026-12-14T13:00:09.709Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 401 Unknown user 999
+2026-12-14T13:00:09.7156850Z 2026-12-14T13:00:09.711Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 404 Ticket not found: HD-999999
+2026-12-14T13:00:09.9671447Z 2026-12-14T13:00:09.960Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 409 Ticket in status ASSIGNED cannot be assigned; only OPEN or REOPENED tickets can
+2026-12-14T13:00:10.2065401Z 2026-12-14T13:00:10.199Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 409 Assignment changed meanwhile; current technician is Deniz Acar
+2026-12-14T13:00:10.2091309Z 2026-12-14T13:00:10.202Z  WARN 2306 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 Only a supervisor can reassign tickets
+2026-12-14T13:00:10.2116159Z [INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.115 s -- in com.helpdesk.web.TicketApiIntegrationTest
+2026-12-14T13:00:10.4188231Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.209 s -- in com.helpdesk.web.TicketOverdueApiTest
+2026-12-14T13:00:11.0874722Z 2026-12-14T13:00:11.032Z  WARN 2306 --- [it-helpdesk] [o-auto-1-exec-2] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 Only a supervisor can assign tickets
+2026-12-14T13:00:11.5041223Z 2026-12-14T13:00:11.469Z  WARN 2306 --- [it-helpdesk] [o-auto-3-exec-1] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Title cannot be blank
+2026-12-14T13:00:11.5042876Z 2026-12-14T13:00:11.483Z  WARN 2306 --- [it-helpdesk] [o-auto-3-exec-3] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 You are not permitted to view ticket HD-000002
+2026-12-14T13:00:11.5085306Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.080 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+2026-12-14T13:00:11.5159238Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.helpdesk.service.TicketOverdueServiceTest
+2026-12-14T13:00:11.5200894Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T13:00:11.5202078Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T13:00:11.5203121Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+2026-12-14T13:00:11.5645966Z [ERROR] Failures: 
+2026-12-14T13:00:11.5646555Z [ERROR]   TicketSlaOverdueTest.assignedButNotStartedTicketIsOverdueAfterTheDeadline_SR15_CR02:56 assignment alone is not a response any more ==> expected: <true> but was: <false>
+2026-12-14T13:00:11.5647296Z [ERROR] Tests run: 59, Failures: 1, Errors: 0, Skipped: 0
+2026-12-14T13:00:11.5665847Z [INFO] BUILD FAILURE
+2026-12-14T13:00:11.5680431Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T13:00:11.5681355Z [ERROR] 
+2026-12-14T13:00:11.5681972Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T13:00:11.5682830Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T13:00:11.5683288Z [ERROR] -> [Help 1]
+2026-12-14T13:00:11.5683493Z [ERROR] 
+2026-12-14T13:00:11.5683790Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T13:00:11.5684273Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T13:00:11.5684629Z [ERROR] 
+2026-12-14T13:00:11.5685047Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T13:00:11.5685737Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
