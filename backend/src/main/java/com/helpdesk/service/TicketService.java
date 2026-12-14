@@ -60,4 +60,9 @@ public class TicketService {
         ticket.assignTo(technician, actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
+
+    /** SR-15 (RED scaffold): overdue against the service clock. */
+    public boolean isOverdue(Ticket ticket) {
+        return false;
+    }
 }

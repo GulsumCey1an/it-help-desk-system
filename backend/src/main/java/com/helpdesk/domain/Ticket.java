@@ -173,6 +173,11 @@ public class Ticket {
         }
     }
 
+    /** SR-15 (RED scaffold): overdue evaluation not implemented yet. */
+    public boolean isOverdue(LocalDateTime now) {
+        return false;
+    }
+
     /** Visibility rule SR-07 / decision table DT-2. */
     public boolean isVisibleTo(User viewer) {
         if (viewer == null) {
