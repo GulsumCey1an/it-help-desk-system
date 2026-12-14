@@ -1,6 +1,6 @@
 # Kanban Process Definition
 
-Version 1.0 — agreed baseline 14 Dec 2026 (proposed by Gülsüm Ceylan as Kanban coordinator; **team confirmation pending** at the next team meeting). Changes are recorded in §9.
+Version 1.0 — proposed 14 Dec 2026 by Gülsüm Ceylan; **accepted by the whole team at the meeting of 14 Dec 2026, ≈16:30** (`meetings/2026-12-14-team-meeting.md`). Changes are recorded in §9.
 
 ## 1. Why Kanban
 Four members with uneven availability and a fixed six-week window. Work arrives as small, independent rule-rich items (validation, assignment, transitions, SLA). Kanban lets us pull work continuously, limit parallel work and expose waiting (especially review) without artificial Sprint ceremonies. XP practices (TDD, CI, pairing for difficult rules) are used inside the Kanban flow.
@@ -64,3 +64,4 @@ Coordination check (Gülsüm, Furkan) on working days; team meeting twice weekly
 |---|---|---|---|
 | draft | 2026-12-07 | `docs/project-baseline.md` proposed Ready 4 / In Progress 3 / Review 2 | Initial proposal (PR #1) |
 | 1.0 | 2026-12-14 | Adopted limits actually configured on the KAN board (Ready 5 / In Progress 2 / Review 2); added explicit entry/exit policies, blocked-work rule, DoD v1.0 | Audit found the draft and board diverged; Review column had never been used (see metrics) |
+| 1.0 accepted | 2026-12-14 | Team accepted DoD, WIP/Review pull rule and peer-review rule | Meeting of 14 Dec |

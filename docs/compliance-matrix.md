@@ -8,12 +8,12 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 1.1 | Kanban team of 3–5 | 1 | Verified | 4 members, Jira accounts for all four |
 | 1.2 | Method chosen and justified | 1 | Verified | `process/kanban-process.md` §1 |
 | 1.3 | Defined workflow start/end, work-item definition, entry/exit policies | 1 | Verified | `kanban-process.md` §2–3 (v1.0, team confirmation pending) |
-| 1.4 | Explicit WIP limits, breach inspection | 1 | Partial | Limits configured on board (5/2/2) and documented; first breach inspection due at week 4 |
+| 1.4 | Explicit WIP limits, breach inspection | 1 | Verified | Limits 5/2/2; Review breach (10 > 2) inspected at the 14 Dec meeting with a pull rule |
 | 1.5 | Blocked-work handling | 1 | Verified | `kanban-process.md` §4 |
 | 1.6 | TDD during development, not a separate phase | 2 | Verified | Red/Green/Refactor revisions on feature branches (`tdd/tdd-evidence.md`) |
 | 1.7 | Track WIP, throughput, cycle time, age; define cycle-time start/end | 3 | Verified | `process/kanban-metrics.md` from Jira changelog |
 | 1.8 | At least one observed bottleneck + action | 3 | Verified | B-1 review bypass → PI-1 |
-| 1.9 | Regular improvement discussions | 3–6 | Partial | Improvement log exists; team meetings not yet recorded |
+| 1.9 | Regular improvement discussions | 3–6 | Verified | Team meeting 14 Dec (`process/meetings/`), improvement log PI-1…PI-7 |
 | 1.10 | Sprint/velocity artefacts | — | N/A | Kanban team; none created |
 
 ## §2 Client, stakeholders, scope
@@ -111,7 +111,7 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 10.1 | Week-1 evidence (team, method, client, MVP, stack, risks, tools, CI) | 1 | Verified (late) | Created 4–7 Dec, completed 14 Dec |
 | 10.2 | Week-2 evidence (usable workflow, stakeholder review, SRS, models, peer review, R-G-R, build) | 2 | Partial | Stakeholder review and peer review missing |
 | 10.3 | Week-3 integrated progress report | 3 | Verified | Week 3 report DOCX/PDF |
-| 10.4 | DoD agreed and recorded | 1 | Partial | DoD v1.0 written; team confirmation pending |
+| 10.4 | DoD agreed and recorded | 1 | Verified | Accepted by all four members, 14 Dec |
 | 10.5 | Unfinished work not moved to Done | — | Verified | KAN-5/12/14 corrected |
 | 10.6 | Evidence index | 3/6 | Verified (draft) | `docs/README.md` |
 
