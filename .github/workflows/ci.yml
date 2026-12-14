@@ -5,6 +5,7 @@ on:
     branches: [ main, 'feature/**' ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   test-and-coverage:
@@ -21,6 +22,14 @@ jobs:
       - name: Build, test and package
         working-directory: ./backend
         run: mvn -B clean verify
+      - name: Coverage summary
+        if: always()
+        working-directory: ./backend
+        run: |
+          if [ -f target/site/jacoco/jacoco.csv ]; then
+            awk -F, 'NR>1 {pkg[$2]+=0; lm[$2]+=$8; lc[$2]+=$9; bm[$2]+=$6; bc[$2]+=$7}
+                     END {for (p in lm) printf "COVERAGE %-28s lines %5.1f%%  branches %5.1f%%\n", p, 100*lc[p]/(lm[p]+lc[p]), (bm[p]+bc[p])>0?100*bc[p]/(bm[p]+bc[p]):100}' target/site/jacoco/jacoco.csv | sort
+          fi
       - name: Publish test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -41,3 +50,39 @@ jobs:
         with:
           name: it-helpdesk-${{ github.sha }}
           path: backend/target/*.jar
+
+  ui-journey:
+    # Browser test of the critical user journey against the packaged application.
+    needs: test-and-coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: actions/download-artifact@v4
+        with:
+          name: it-helpdesk-${{ github.sha }}
+          path: app
+      - name: Start application
+        run: |
+          nohup java -jar app/*.jar > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:8080/api/users > /dev/null && exit 0; sleep 1; done
+          cat app.log; exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run UI journey
+        working-directory: ./e2e
+        run: npm install --no-audit --no-fund && SHOT_DIR=../screenshots node ui-journey.mjs
+      - name: Publish screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots-${{ github.sha }}
+          path: screenshots/
+          if-no-files-found: ignore
+      - name: Print screenshots (manual evidence runs only)
+        if: always() && github.event_name == 'workflow_dispatch'
+        run: for f in screenshots/*.png; do echo "BEGIN-SHOT $(basename $f)"; base64 -w 20000 "$f"; echo "END-SHOT"; done

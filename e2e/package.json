@@ -1,0 +1,8 @@
+{
+  "name": "it-helpdesk-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser journey test of the running IT Help Desk (KAN-31)",
+  "scripts": { "test": "node ui-journey.mjs" },
+  "dependencies": { "playwright-core": "1.48.2" }
+}
