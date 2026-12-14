@@ -1,5 +1,6 @@
 package com.helpdesk.domain;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,6 +10,8 @@ import java.util.Set;
 public class Ticket {
     private static final Set<String> ALLOWED_CATEGORIES = Set.of("HARDWARE", "NETWORK", "SOFTWARE", "ACCOUNT");
     private static final int MIN_RESOLUTION_NOTE_LENGTH = 15;
+    private static final int MAX_REOPEN_COUNT = 2;
+    private static final long REOPEN_WINDOW_HOURS = 72;
 
     private final String title;
     private final String description;
@@ -78,6 +81,48 @@ public class Ticket {
         this.status = TicketStatus.RESOLVED;
         this.auditLogs.add(new AuditLog(previous, TicketStatus.RESOLVED, technician, timestamp,
                 "Resolved: " + this.resolutionNote));
+    }
+
+    public void reopen(User requester, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.RESOLVED) {
+            throw new IllegalStateException("Only resolved tickets can be reopened");
+        }
+        validateCreatorAction(requester, timestamp);
+
+        if (Duration.between(this.resolvedAt, timestamp).toHours() > REOPEN_WINDOW_HOURS) {
+            throw new IllegalStateException("Ticket cannot be reopened after 72 hours");
+        }
+        if (this.reopenCount >= MAX_REOPEN_COUNT) {
+            this.status = TicketStatus.CLOSED;
+            this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.CLOSED, requester, timestamp,
+                    "Auto-closed after exceeding maximum reopen limit"));
+            throw new IllegalStateException("Maximum reopen limit reached; ticket is now closed");
+        }
+
+        this.reopenCount++;
+        this.status = TicketStatus.REOPENED;
+        this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.REOPENED, requester, timestamp,
+                "Ticket reopened by creator (attempt " + this.reopenCount + ")"));
+    }
+
+    public void close(User requester, LocalDateTime timestamp) {
+        if (this.status != TicketStatus.RESOLVED) {
+            throw new IllegalStateException("Only resolved tickets can be closed");
+        }
+        validateCreatorAction(requester, timestamp);
+
+        this.status = TicketStatus.CLOSED;
+        this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.CLOSED, requester, timestamp,
+                "Ticket confirmed and closed by creator"));
+    }
+
+    private void validateCreatorAction(User requester, LocalDateTime timestamp) {
+        if (requester == null || !requester.equals(this.creator)) {
+            throw new IllegalStateException("Only the ticket creator can reopen or close this ticket");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
     }
 
     private void validateAssignedTechnicianAction(User technician, LocalDateTime timestamp) {
