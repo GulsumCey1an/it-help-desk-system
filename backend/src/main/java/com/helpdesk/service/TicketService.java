@@ -61,8 +61,8 @@ public class TicketService {
         return repository.save(ticket);
     }
 
-    /** SR-15 (RED scaffold): overdue against the service clock. */
+    /** SR-15: overdue against the service clock. */
     public boolean isOverdue(Ticket ticket) {
-        return false;
+        return ticket.isOverdue(LocalDateTime.now(clock));
     }
 }
