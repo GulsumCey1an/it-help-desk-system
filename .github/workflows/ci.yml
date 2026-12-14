@@ -3,6 +3,7 @@ name: IT Help Desk CI
 on:
   push:
     branches: [ main, 'feature/**' ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -96,3 +97,56 @@ jobs:
       - name: Print screenshots (evidence runs only)
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[evidence]'))
         run: for f in screenshots/*.png; do echo "BEGIN-SHOT $(basename $f)"; base64 -w 20000 "$f"; echo "END-SHOT"; done
+
+  docker-image:
+    # Versioned container image + test deployment with health-check smoke test (KAN-36).
+    # Runs only after all tests passed; pushes to GHCR only from main or a release tag.
+    needs: test-and-coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Determine version
+        id: meta
+        run: |
+          VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' backend/pom.xml | sed -n 2p)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "image=ghcr.io/gulsumcey1an/it-help-desk-system" >> "$GITHUB_OUTPUT"
+          echo "Building version $VERSION at ${GITHUB_SHA::7}"
+      - name: Get tested jar from the test job
+        uses: actions/download-artifact@v4
+        with:
+          name: it-helpdesk-${{ github.sha }}
+          path: backend/target
+      - name: Build image
+        run: |
+          docker build --build-arg VERSION=${{ steps.meta.outputs.version }} --build-arg REVISION=${{ github.sha }} \
+            -t it-helpdesk:${{ github.sha }} .
+      - name: Deploy to test environment and smoke test
+        run: |
+          docker run -d --name helpdesk-test -p 8080:8080 it-helpdesk:${{ github.sha }}
+          for i in $(seq 1 60); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' helpdesk-test)
+            echo "health: $status"; [ "$status" = "healthy" ] && break; sleep 2
+          done
+          [ "$status" = "healthy" ] || { docker logs helpdesk-test; exit 1; }
+          curl -fsS http://localhost:8080/actuator/health
+          curl -fsS http://localhost:8080/actuator/info; echo
+          curl -fsS -H 'X-User-Id: 20' http://localhost:8080/api/tickets | head -c 300; echo
+          echo "SMOKE TEST PASSED for ${GITHUB_SHA::7}"
+      - name: Container log
+        if: always()
+        run: docker logs helpdesk-test 2>&1 | tail -40 || true
+      - name: Push image (main and release tags only)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          IMAGE=${{ steps.meta.outputs.image }}
+          docker tag it-helpdesk:${{ github.sha }} $IMAGE:sha-${GITHUB_SHA::7}
+          docker push $IMAGE:sha-${GITHUB_SHA::7}
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            docker tag it-helpdesk:${{ github.sha }} $IMAGE:${GITHUB_REF#refs/tags/}
+            docker push $IMAGE:${GITHUB_REF#refs/tags/}
+          fi

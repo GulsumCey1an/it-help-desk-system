@@ -1,0 +1,18 @@
+# Test environment for the IT Help Desk (KAN-36). Usage: docker compose up -d
+# IMAGE can point to a released tag for rollback, e.g. IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v0.3.0
+services:
+  helpdesk:
+    image: ${IMAGE:-it-helpdesk:local}
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    environment:
+      HELPDESK_DEMO_DATA: "true"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 40s
