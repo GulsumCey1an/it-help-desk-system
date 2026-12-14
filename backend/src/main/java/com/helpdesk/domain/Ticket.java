@@ -9,10 +9,13 @@ import java.util.Set;
 
 public class Ticket {
     private static final Set<String> ALLOWED_CATEGORIES = Set.of("HARDWARE", "NETWORK", "SOFTWARE", "ACCOUNT");
+    static final int MAX_TITLE_LENGTH = 100;
+    static final int MAX_DESCRIPTION_LENGTH = 2000;
     private static final int MIN_RESOLUTION_NOTE_LENGTH = 15;
     private static final int MAX_REOPEN_COUNT = 2;
     private static final Duration REOPEN_WINDOW = Duration.ofHours(72);
 
+    private final String id;
     private final String title;
     private final String description;
     private final String category;
@@ -28,9 +31,18 @@ public class Ticket {
     private int reopenCount;
     private final List<AuditLog> auditLogs = new ArrayList<>();
 
+    /**
+     * Creates a ticket that has not been registered yet (no identifier).
+     * Used by domain unit tests; the application always registers tickets with an ID (SR-05).
+     */
     public Ticket(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
+        this(null, title, description, category, priority, creator, createdAt);
+    }
+
+    public Ticket(String id, String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
         validateCreationInputs(title, description, category, priority, creator, createdAt);
 
+        this.id = id;
         this.title = title.trim();
         this.description = description.trim();
         this.category = category.toUpperCase();
@@ -150,12 +162,8 @@ public class Ticket {
     }
 
     private void validateCreationInputs(String title, String description, String category, Priority priority, User creator, LocalDateTime createdAt) {
-        if (title == null || title.trim().isEmpty()) {
-            throw new IllegalArgumentException("Title cannot be blank");
-        }
-        if (description == null || description.trim().isEmpty()) {
-            throw new IllegalArgumentException("Description cannot be blank");
-        }
+        requireText(title, "Title", MAX_TITLE_LENGTH);
+        requireText(description, "Description", MAX_DESCRIPTION_LENGTH);
         if (category == null || !ALLOWED_CATEGORIES.contains(category.toUpperCase())) {
             throw new IllegalArgumentException("Invalid ticket category");
         }
@@ -164,6 +172,16 @@ public class Ticket {
         }
     }
 
+    private static void requireText(String value, String field, int maxLength) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(field + " cannot be blank");
+        }
+        if (value.trim().length() > maxLength) {
+            throw new IllegalArgumentException(field + " must not exceed " + maxLength + " characters");
+        }
+    }
+
+    public String getId() { return id; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }
     public String getCategory() { return category; }
