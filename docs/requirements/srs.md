@@ -3,9 +3,9 @@
 | Item | Value |
 |---|---|
 | Document ID | SRS-HD |
-| Version | 1.0 (initial baseline) |
+| Version | 1.1 (after client review 14 Dec 2026; baseline 1.0 kept in Git history) |
 | Baseline date | 14 December 2026 |
-| Status | Team-approved baseline; **simulated-client validation pending** (see `validation-log.md`) |
+| Status | Validated by simulated-client role-player on 14 Dec 2026 (V-2); see `client/2026-12-14-role-player-review.md` |
 | Owner | Gülsüm Ceylan (requirements engineering); co-editor Hatice Nur Filizoğlu |
 | Repository | https://github.com/GulsumCey1an/it-help-desk-system |
 | Board | Jira project KAN — https://it-help-desk-team.atlassian.net |
@@ -43,8 +43,8 @@ The client is **simulated**: the *IT Support Unit of a Turkish public university
 | Supervisor | Service-desk supervisor who classifies and assigns tickets (role `SUPERVISOR`). |
 | Category | One of `HARDWARE`, `NETWORK`, `SOFTWARE`, `ACCOUNT`. |
 | Priority | One of `LOW`, `MEDIUM`, `HIGH`, `CRITICAL`. |
-| SLA response deadline | Latest time by which a ticket must receive its first response (see SR-10, A-03). |
-| Response | In this baseline: assignment of the ticket to a technician (assumption A-03). |
+| SLA response deadline | Latest time by which a technician must start work on the ticket (SR-10, A-03 v1.1). |
+| Response | A technician starts work on the ticket (status IN_PROGRESS) — decided by the client, 14 Dec (CR-02). |
 | Resolution note | Technician's description of the fix; mandatory for resolution. |
 | Reopen | Requester's rejection of a resolution that returns the ticket to active work. |
 | Audit entry | Immutable record of a state change: previous state, new state, actor, time, note. |
@@ -130,11 +130,12 @@ IDs SR-01…SR-04 and SR-10 keep the numbering already used in the test names co
 | SR-08 | The system shall permit only the transitions of the ticket state model (§6.4): OPEN→ASSIGNED, ASSIGNED→IN_PROGRESS, IN_PROGRESS→RESOLVED, RESOLVED→CLOSED, RESOLVED→REOPENED, REOPENED→ASSIGNED, REOPENED→IN_PROGRESS. Any other requested transition shall be rejected and the ticket shall remain unchanged. | UR-05 | KAN-16, KAN-18 | Process consistency | Must | SR-03 | Planned | 1.0 | Unit (all pairs) |
 | SR-09 | Transition permissions: only the assigned technician may start work (→IN_PROGRESS) or resolve; only the requester or a supervisor may close a resolved ticket; only the requester may reopen. Unauthorized requests shall be rejected without change. | UR-05, UR-06 | KAN-19 | Authorization | Must | SR-08 | Planned | 1.0 | Authorization test matrix |
 | SR-10 | On creation the system shall set the SLA response deadline to creation time plus 48 h (LOW), 24 h (MEDIUM), 8 h (HIGH) or 2 h (CRITICAL), in calendar hours. | UR-08 | Topic 4 key rule; A-03, A-04 | Service levels | Must | SR-01 | Implemented | 1.0 | Unit `TicketCreationTest` |
-| SR-11 | The system shall reject resolution of a ticket unless a resolution note containing at least 10 non-whitespace characters is supplied; on success it shall store the note and resolution time. | UR-05 | KAN-21 | Accountable resolution | Must | SR-08 | Planned | 1.0 | Unit (boundary 9/10) |
-| SR-12 | The system shall accept a reopen request only when (a) the requester of the ticket makes it, (b) the ticket is `RESOLVED`, (c) at most 7 × 24 h have passed since resolution, and (d) the ticket has been reopened fewer than 2 times. Otherwise it shall reject the request without change (decision table DT-1). | UR-06 | KAN-22, KAN-23; A-05 | Limit reopen loops | Must | SR-11 | Planned | 1.0 | Unit (DT-1 rules, boundaries) |
+| SR-11 | The system shall reject resolution of a ticket unless a resolution note containing at least 15 non-whitespace characters is supplied (v1.1, client decision; was 10); on success it shall store the note and resolution time. | UR-05 | KAN-21 | Accountable resolution | Must | SR-08 | Planned | 1.0 | Unit (boundary 9/10) |
+| SR-12 | The system shall accept a reopen request only when (a) the requester of the ticket makes it, (b) the ticket is `RESOLVED`, (c) at most 72 h have passed since resolution (v1.1, client decision; was 168 h), and (d) the ticket has been reopened fewer than 2 times. Otherwise it shall reject the request without change (decision table DT-1). | UR-06 | KAN-22, KAN-23; A-05 | Limit reopen loops | Must | SR-11 | Planned | 1.0 | Unit (DT-1 rules, boundaries) |
 | SR-13 | The system shall allow only a supervisor to change category or priority of a ticket that is not `CLOSED`; a priority change shall recompute the SLA deadline from the original creation time. | UR-03 | KAN-8, KAN-9, KAN-10 | Correct urgency | Should | SR-10 | Planned | 1.0 | Unit |
 | SR-14 | The system shall provide supervisors with counts of tickets per status and per priority, computed from stored tickets at request time. | UR-07 | KAN-25, KAN-26 | Monitoring | Should | SR-01 | Planned | 1.0 | Unit + API integration |
-| SR-15 | The system shall mark a ticket as *overdue* when its status is still `OPEN` at a time later than its SLA deadline, evaluated against a controlled clock. | UR-08 | KAN-9; A-03 | Make breaches visible | Should | SR-10 | Planned | 1.0 | Unit (deadline −1 min / exact / +1 min) |
+| SR-15 | The system shall mark a ticket as *overdue* when no technician has started work (status `OPEN` or `ASSIGNED`) at a time later than its SLA deadline (v1.1, CR-02; was: still `OPEN`), evaluated against a controlled clock. | UR-08 | KAN-9; A-03 | Make breaches visible | Should | SR-10 | Planned | 1.0 | Unit (deadline −1 min / exact / +1 min) |
+| SR-18 | The system shall allow a supervisor to hand an ASSIGNED or IN_PROGRESS ticket to another technician only if the request names the currently assigned technician; the ticket shall return to ASSIGNED and an audit entry shall record both technicians. Otherwise the request shall be rejected without change. | UR-04 | KAN-13; SC-2 | Ownership changes without silent overwrite | Could | SR-03 | Proposed by Furkan Üstüncan 14 Dec (implemented in PR #16), pending team approval | 1.1-draft | Unit `TicketReassignmentTest`, IT10 |
 | SR-16 | Every state-changing operation shall append an immutable audit entry with previous state, new state, actor, timestamp and note. | UR-04, UR-05 | Topic 4; STK-4 | Accountability | Must | — | Implemented for create/assign | 1.0 | Unit |
 
 ### 4.2 Non-functional requirements (measurable)
@@ -204,11 +205,11 @@ IDs SR-01…SR-04 and SR-10 keep the numbering already used in the test names co
 |---|---|---|---|---|---|
 | Actor is the ticket's requester | N | Y | Y | Y | Y |
 | Ticket status is `RESOLVED` | – | N | Y | Y | Y |
-| Elapsed since resolution ≤ 168 h | – | – | N | Y | Y |
+| Elapsed since resolution ≤ 72 h | – | – | N | Y | Y |
 | reopenCount < 2 | – | – | – | N | Y |
 | **Outcome** | Reject: not permitted | Reject: invalid state | Reject: window expired | Reject: limit reached | **Accept**: status `REOPENED`, reopenCount + 1, audit entry |
 
-Boundaries to test: exactly 168 h 00 min → accept; 168 h + 1 min → reject; reopenCount 1 → accept, 2 → reject.
+Boundaries to test: exactly 72 h 00 min → accept; 72 h + 1 min → reject; reopenCount 1 → accept, 2 → reject.
 
 ### 5.5 Decision table DT-2 — Visibility of a ticket (SR-07)
 | Condition / Rule | R1 | R2 | R3 | R4 | R5 |
@@ -292,9 +293,9 @@ Decisions and trade-offs:
 |---|---|---|---|
 | A-01 | The client is simulated; a role-player outside the team will validate the baseline. | All | Open — role-player to be named |
 | A-02 | Any role may submit a ticket (staff can also report problems). | SR-01 | Assumed |
-| A-03 | "Response" for the SLA means assignment to a technician (leaving `OPEN`). Alternative interpretation: first technician action (`IN_PROGRESS`). **Ambiguity recorded, to be decided in interview E-2.** | SR-10, SR-15, UR-08 | Open question Q-1 |
-| A-04 | SLA hours are calendar hours, not working hours; no holiday calendar. | SR-10 | Assumed; working-hours calendar deferred |
-| A-05 | Reopen window 7 days and limit 2 resolve the conflict between STK-1 (reopen freely) and STK-3 (stable closure). Values need client confirmation. | SR-12 | Open question Q-2 |
+| A-03 | "Response" = technician starts work (`IN_PROGRESS`). Baseline 1.0 assumed assignment; replaced after the client decision (CR-02). | SR-10, SR-15, UR-08 | **Closed 14 Dec (client)** |
+| A-04 | SLA hours are calendar hours including weekends. | SR-10 | **Confirmed by client 14 Dec** |
+| A-05 | Reopen window 72 h, at most 2 reopenings. | SR-12 | **Decided by client 14 Dec** (was 7 days in v1.0) |
 | A-06 | ID sequences may have gaps; IDs are never reused. | SR-05 | Assumed |
 | A-07 | Users and roles are seeded synthetic records; no user-management UI. | All | Assumed |
 

@@ -1,0 +1,61 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49280491843 conclusion=failure sha=8c64185c9912a7c4e12584ab6df07de4d1305471 branch=feature/KAN-13-reassignment at=2026-12-14T11:55:51Z
+2026-12-14T11:56:13.9698035Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T11:56:13.9777494Z [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.helpdesk.domain.TicketClassificationTest
+2026-12-14T11:56:14.0318184Z [ERROR] Tests run: 5, Failures: 2, Errors: 3, Skipped: 0, Time elapsed: 0.047 s <<< FAILURE! -- in com.helpdesk.domain.TicketReassignmentTest
+2026-12-14T11:56:14.0320307Z [ERROR] com.helpdesk.domain.TicketReassignmentTest.reassigningInProgressTicketReturnsItToAssignedForTheNewTechnician_KAN13 -- Time elapsed: 0.015 s <<< ERROR!
+2026-12-14T11:56:14.0347782Z java.lang.UnsupportedOperationException: Reassignment not implemented
+2026-12-14T11:56:14.0348766Z 	at com.helpdesk.domain.Ticket.reassign(Ticket.java:177)
+2026-12-14T11:56:14.0350707Z 	at com.helpdesk.domain.TicketReassignmentTest.reassigningInProgressTicketReturnsItToAssignedForTheNewTechnician_KAN13(TicketReassignmentTest.java:45)
+2026-12-14T11:56:14.0355941Z [ERROR] com.helpdesk.domain.TicketReassignmentTest.staleExpectedTechnicianIsRejectedWithoutChange_SC2 -- Time elapsed: 0.002 s <<< ERROR!
+2026-12-14T11:56:14.0357623Z java.lang.UnsupportedOperationException: Reassignment not implemented
+2026-12-14T11:56:14.0362716Z 	at com.helpdesk.domain.Ticket.reassign(Ticket.java:177)
+2026-12-14T11:56:14.0364416Z 	at com.helpdesk.domain.TicketReassignmentTest.staleExpectedTechnicianIsRejectedWithoutChange_SC2(TicketReassignmentTest.java:53)
+2026-12-14T11:56:14.0371295Z [ERROR] com.helpdesk.domain.TicketReassignmentTest.openTicketHasNothingToReassign_KAN13 -- Time elapsed: 0.010 s <<< FAILURE!
+2026-12-14T11:56:14.0373496Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:56:14.0393874Z 	at com.helpdesk.domain.TicketReassignmentTest.openTicketHasNothingToReassign_KAN13(TicketReassignmentTest.java:71)
+2026-12-14T11:56:14.0471043Z Caused by: java.lang.UnsupportedOperationException: Reassignment not implemented
+2026-12-14T11:56:14.0492380Z 	at com.helpdesk.domain.Ticket.reassign(Ticket.java:177)
+2026-12-14T11:56:14.0498486Z 	at com.helpdesk.domain.TicketReassignmentTest.lambda$openTicketHasNothingToReassign_KAN13$4(TicketReassignmentTest.java:71)
+2026-12-14T11:56:14.0537123Z [ERROR] com.helpdesk.domain.TicketReassignmentTest.supervisorReassignsAssignedTicketAndHistoryIsKept_KAN13 -- Time elapsed: 0.002 s <<< ERROR!
+2026-12-14T11:56:14.0539013Z java.lang.UnsupportedOperationException: Reassignment not implemented
+2026-12-14T11:56:14.0540063Z 	at com.helpdesk.domain.Ticket.reassign(Ticket.java:177)
+2026-12-14T11:56:14.0541598Z 	at com.helpdesk.domain.TicketReassignmentTest.supervisorReassignsAssignedTicketAndHistoryIsKept_KAN13(TicketReassignmentTest.java:32)
+2026-12-14T11:56:14.0547204Z [ERROR] com.helpdesk.domain.TicketReassignmentTest.onlySupervisorMayReassignAndOnlyToAnotherTechnician_NFR03 -- Time elapsed: 0.002 s <<< FAILURE!
+2026-12-14T11:56:14.0549676Z org.opentest4j.AssertionFailedError: Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:56:14.0557638Z 	at com.helpdesk.domain.TicketReassignmentTest.onlySupervisorMayReassignAndOnlyToAnotherTechnician_NFR03(TicketReassignmentTest.java:62)
+2026-12-14T11:56:14.0589155Z Caused by: java.lang.UnsupportedOperationException: Reassignment not implemented
+2026-12-14T11:56:14.0590189Z 	at com.helpdesk.domain.Ticket.reassign(Ticket.java:177)
+2026-12-14T11:56:14.0591875Z 	at com.helpdesk.domain.TicketReassignmentTest.lambda$onlySupervisorMayReassignAndOnlyToAnotherTechnician_NFR03$1(TicketReassignmentTest.java:62)
+2026-12-14T11:56:14.0628574Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+2026-12-14T11:56:14.0797944Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T11:56:14.0975410Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.helpdesk.domain.TicketSlaOverdueTest
+2026-12-14T11:56:14.1066886Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketResolutionTest
+2026-12-14T11:56:14.1178078Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+2026-12-14T11:56:14.1453474Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T11:56:14.2239490Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T11:56:19.1685984Z 2026-12-14T11:56:19.150Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 404 Not Found
+2026-12-14T11:56:19.1767895Z 2026-12-14T11:56:19.164Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 404 Not Found
+2026-12-14T11:56:19.1907880Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.930 s -- in com.helpdesk.web.HealthEndpointTest
+2026-12-14T11:56:19.2491934Z 2026-12-14T11:56:19.242Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Title cannot be blank
+2026-12-14T11:56:19.7925420Z 2026-12-14T11:56:19.770Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 Only a supervisor can assign tickets
+2026-12-14T11:56:20.1949575Z 2026-12-14T11:56:20.180Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 You are not permitted to view ticket HD-000001
+2026-12-14T11:56:20.8040881Z 2026-12-14T11:56:20.791Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 Only a supervisor can change category or priority
+2026-12-14T11:56:20.8045879Z 2026-12-14T11:56:20.799Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Invalid ticket category
+2026-12-14T11:56:21.0930116Z 2026-12-14T11:56:21.086Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Ticket must be assigned to a valid technician
+2026-12-14T11:56:21.3431219Z 2026-12-14T11:56:21.332Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 401 Missing X-User-Id header
+2026-12-14T11:56:21.3449553Z 2026-12-14T11:56:21.336Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 401 Unknown user 999
+2026-12-14T11:56:21.3478091Z 2026-12-14T11:56:21.338Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 404 Ticket not found: HD-999999
+2026-12-14T11:56:21.6708543Z 2026-12-14T11:56:21.660Z  WARN 2527 --- [it-helpdesk] [           main] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 409 Ticket in status ASSIGNED cannot be assigned; only OPEN or REOPENED tickets can
+2026-12-14T11:56:21.6877800Z [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.499 s -- in com.helpdesk.web.TicketApiIntegrationTest
+2026-12-14T11:56:21.9723173Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.295 s -- in com.helpdesk.web.TicketOverdueApiTest
+2026-12-14T11:56:22.8319756Z 2026-12-14T11:56:22.771Z  WARN 2527 --- [it-helpdesk] [o-auto-1-exec-2] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 Only a supervisor can assign tickets
+2026-12-14T11:56:23.4594899Z 2026-12-14T11:56:23.416Z  WARN 2527 --- [it-helpdesk] [o-auto-3-exec-1] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 400 Title cannot be blank
+2026-12-14T11:56:23.4597608Z 2026-12-14T11:56:23.435Z  WARN 2527 --- [it-helpdesk] [o-auto-3-exec-3] com.helpdesk.web.ApiExceptionHandler     : Request rejected: 403 You are not permitted to view ticket HD-000002
+2026-12-14T11:56:23.4657601Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.487 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+2026-12-14T11:56:23.4716123Z [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.service.TicketOverdueServiceTest
+2026-12-14T11:56:23.4838376Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T11:56:23.5051235Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T11:56:23.5093524Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+2026-12-14T11:56:23.6228068Z [ERROR] Failures: 
+2026-12-14T11:56:23.6229906Z [ERROR]   TicketReassignmentTest.onlySupervisorMayReassignAndOnlyToAnotherTechnician_NFR03:62 Unexpected exception type thrown, expected: <com.helpdesk.domain.PermissionDeniedException> but was: <java.lang.UnsupportedOperationException>
+2026-12-14T11:56:23.6232394Z [ERROR]   TicketReassignmentTest.openTicketHasNothingToReassign_KAN13:71 Unexpected exception type thrown, expected: <java.lang.IllegalStateException> but was: <java.lang.UnsupportedOperationException>

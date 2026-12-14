@@ -1,0 +1,41 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49277456461 conclusion=failure sha=8cc4835cc156c4970750cefd783ab5499b5dccb3 branch=feature/KAN-35-sla-overdue at=2026-12-14T11:37:57Z
+2026-12-14T11:38:19.7485908Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T11:38:19.7965431Z [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+2026-12-14T11:38:19.8024428Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T11:38:19.8556931Z [ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.046 s <<< FAILURE! -- in com.helpdesk.domain.TicketSlaOverdueTest
+2026-12-14T11:38:19.8606358Z [ERROR] com.helpdesk.domain.TicketSlaOverdueTest.openTicketIsOverdueOneMinuteAfterTheDeadline_SR15_SC4 -- Time elapsed: 0.025 s <<< FAILURE!
+2026-12-14T11:38:19.8644203Z org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+2026-12-14T11:38:19.8825470Z 	at com.helpdesk.domain.TicketSlaOverdueTest.openTicketIsOverdueOneMinuteAfterTheDeadline_SR15_SC4(TicketSlaOverdueTest.java:35)
+2026-12-14T11:38:19.8935720Z [ERROR] com.helpdesk.domain.TicketSlaOverdueTest.lowPriorityDeadlineIs48HoursLater_SR10_SR15 -- Time elapsed: 0.005 s <<< FAILURE!
+2026-12-14T11:38:19.8937344Z org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+2026-12-14T11:38:19.8945475Z 	at com.helpdesk.domain.TicketSlaOverdueTest.lowPriorityDeadlineIs48HoursLater_SR10_SR15(TicketSlaOverdueTest.java:43)
+2026-12-14T11:38:19.8952910Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.domain.TicketResolutionTest
+2026-12-14T11:38:19.8955452Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+2026-12-14T11:38:19.9025824Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T11:38:19.9963243Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T11:38:26.6414472Z [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.622 s -- in com.helpdesk.web.TicketApiIntegrationTest
+2026-12-14T11:38:27.9272188Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.281 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+2026-12-14T11:38:27.9505647Z [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.010 s <<< FAILURE! -- in com.helpdesk.service.TicketOverdueServiceTest
+2026-12-14T11:38:27.9508251Z [ERROR] com.helpdesk.service.TicketOverdueServiceTest.ticketBecomesOverdueWhenTheServiceClockPassesTheDeadline_SR15 -- Time elapsed: 0.008 s <<< FAILURE!
+2026-12-14T11:38:27.9595351Z org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+2026-12-14T11:38:27.9674718Z 	at com.helpdesk.service.TicketOverdueServiceTest.ticketBecomesOverdueWhenTheServiceClockPassesTheDeadline_SR15(TicketOverdueServiceTest.java:31)
+2026-12-14T11:38:27.9681302Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T11:38:27.9684332Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T11:38:27.9715449Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+2026-12-14T11:38:28.0662671Z [ERROR] Failures: 
+2026-12-14T11:38:28.0663537Z [ERROR]   TicketSlaOverdueTest.lowPriorityDeadlineIs48HoursLater_SR10_SR15:43 expected: <true> but was: <false>
+2026-12-14T11:38:28.0665327Z [ERROR]   TicketSlaOverdueTest.openTicketIsOverdueOneMinuteAfterTheDeadline_SR15_SC4:35 expected: <true> but was: <false>
+2026-12-14T11:38:28.0666944Z [ERROR]   TicketOverdueServiceTest.ticketBecomesOverdueWhenTheServiceClockPassesTheDeadline_SR15:31 expected: <true> but was: <false>
+2026-12-14T11:38:28.0668087Z [ERROR] Tests run: 43, Failures: 3, Errors: 0, Skipped: 0
+2026-12-14T11:38:28.0691898Z [INFO] BUILD FAILURE
+2026-12-14T11:38:28.0709364Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T11:38:28.0711351Z [ERROR] 
+2026-12-14T11:38:28.0712778Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T11:38:28.0714726Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T11:38:28.0715838Z [ERROR] -> [Help 1]
+2026-12-14T11:38:28.0716276Z [ERROR] 
+2026-12-14T11:38:28.0717089Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T11:38:28.0718307Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T11:38:28.0719010Z [ERROR] 
+2026-12-14T11:38:28.0719754Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T11:38:28.0720978Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

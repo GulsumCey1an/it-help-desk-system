@@ -1,0 +1,6 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49283320676 conclusion=success sha=8b57c0c9ae9c5b38018dfb1781eae4e8aa01ff5d branch=feature/KAN-16-tdd-green-evidence at=2026-12-14T12:12:03Z
+2026-12-14T12:12:18.0130464Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.080 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T12:12:18.0221018Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T12:12:18.0290616Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.helpdesk.domain.TicketResolutionTest
+2026-12-14T12:12:18.0801541Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+2026-12-14T12:12:18.2680557Z [INFO] BUILD SUCCESS

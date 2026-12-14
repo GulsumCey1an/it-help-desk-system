@@ -1,0 +1,29 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49276487062 conclusion=failure sha=1687d3279af01969112c97a4a8735572bf933a5f branch=feature/KAN-33-assignment-precondition at=2026-12-14T11:32:15Z
+2026-12-14T11:32:35.3587800Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T11:32:35.3947096Z [ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.034 s <<< FAILURE! -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+2026-12-14T11:32:35.4013809Z [ERROR] com.helpdesk.domain.TicketAssignmentPreconditionTest.secondAssignmentOfAnAssignedTicketIsRejectedAndKeepsFirstTechnician_SR03_SC2 -- Time elapsed: 0.014 s <<< FAILURE!
+2026-12-14T11:32:35.4033660Z org.opentest4j.AssertionFailedError: Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+2026-12-14T11:32:35.4082185Z 	at com.helpdesk.domain.TicketAssignmentPreconditionTest.secondAssignmentOfAnAssignedTicketIsRejectedAndKeepsFirstTechnician_SR03_SC2(TicketAssignmentPreconditionTest.java:33)
+2026-12-14T11:32:35.4087144Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T11:32:35.4210524Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T11:32:35.4999662Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T11:32:39.8677268Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.336 s -- in com.helpdesk.web.TicketApiIntegrationTest
+2026-12-14T11:32:40.9689382Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.103 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+2026-12-14T11:32:40.9810629Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T11:32:41.0068969Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T11:32:41.0089561Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+2026-12-14T11:32:41.0861053Z [ERROR] Failures: 
+2026-12-14T11:32:41.0862429Z [ERROR]   TicketAssignmentPreconditionTest.secondAssignmentOfAnAssignedTicketIsRejectedAndKeepsFirstTechnician_SR03_SC2:33 Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+2026-12-14T11:32:41.0872036Z [ERROR] Tests run: 32, Failures: 1, Errors: 0, Skipped: 0
+2026-12-14T11:32:41.0883288Z [INFO] BUILD FAILURE
+2026-12-14T11:32:41.0899184Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project it-helpdesk-backend: There are test failures.
+2026-12-14T11:32:41.0900099Z [ERROR] 
+2026-12-14T11:32:41.0900821Z [ERROR] Please refer to /home/runner/work/it-help-desk-system/it-help-desk-system/backend/target/surefire-reports for the individual test results.
+2026-12-14T11:32:41.0901914Z [ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-14T11:32:41.0902511Z [ERROR] -> [Help 1]
+2026-12-14T11:32:41.0902788Z [ERROR] 
+2026-12-14T11:32:41.0903184Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T11:32:41.0903795Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T11:32:41.0904242Z [ERROR] 
+2026-12-14T11:32:41.0904752Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T11:32:41.0905606Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

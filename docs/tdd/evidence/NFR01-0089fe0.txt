@@ -1,0 +1,2 @@
+NFR-01 RESULT: stored>=1000, POST /api/tickets p95 = 1.5 ms, GET /api/tickets (supervisor, all tickets) p95 = 11.5 ms
+[INFO] Tests run: 60, Failures: 0, Errors: 0, Skipped: 0

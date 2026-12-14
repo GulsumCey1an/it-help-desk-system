@@ -1,0 +1,39 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49283320593 conclusion=failure sha=e77cbd338967f1adc0e7d2f1eeedc35636a69433 branch=feature/KAN-18-19-tdd-red-evidence at=2026-12-14T12:12:03Z
+2026-12-14T12:12:23.8606438Z [ERROR] COMPILATION ERROR : 
+2026-12-14T12:12:23.8607728Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[22,15] cannot find symbol
+2026-12-14T12:12:23.8611192Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[29,15] cannot find symbol
+2026-12-14T12:12:23.8613789Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[36,15] cannot find symbol
+2026-12-14T12:12:23.8616739Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[55,26] cannot find symbol
+2026-12-14T12:12:23.8619301Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[60,26] cannot find symbol
+2026-12-14T12:12:23.8621831Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[70,24] cannot find symbol
+2026-12-14T12:12:23.8624970Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[77,24] cannot find symbol
+2026-12-14T12:12:23.8644579Z [INFO] BUILD FAILURE
+2026-12-14T12:12:23.8671863Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:testCompile (default-testCompile) on project it-helpdesk-backend: Compilation failure: Compilation failure: 
+2026-12-14T12:12:23.8703477Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[22,15] cannot find symbol
+2026-12-14T12:12:23.8704933Z [ERROR]   symbol:   method reopen(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:23.8705618Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:23.8706692Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[29,15] cannot find symbol
+2026-12-14T12:12:23.8707780Z [ERROR]   symbol:   method reopen(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:23.8708450Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:23.8709580Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[36,15] cannot find symbol
+2026-12-14T12:12:23.8710625Z [ERROR]   symbol:   method close(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:23.8711386Z [ERROR]   location: variable ticket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:23.8712600Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[55,26] cannot find symbol
+2026-12-14T12:12:23.8713734Z [ERROR]   symbol:   method reopen(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:23.8714683Z [ERROR]   location: variable expiredTicket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:23.8715698Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[60,26] cannot find symbol
+2026-12-14T12:12:23.8716834Z [ERROR]   symbol:   method reopen(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:23.8717530Z [ERROR]   location: variable expiredTicket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:23.8718623Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[70,24] cannot find symbol
+2026-12-14T12:12:23.8719720Z [ERROR]   symbol:   method reopen(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:23.8720377Z [ERROR]   location: variable limitTicket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:23.8721443Z [ERROR] /home/runner/work/it-help-desk-system/it-help-desk-system/backend/src/test/java/com/helpdesk/domain/TicketLifecycleClosureTest.java:[77,24] cannot find symbol
+2026-12-14T12:12:23.8722647Z [ERROR]   symbol:   method reopen(com.helpdesk.domain.User,java.time.LocalDateTime)
+2026-12-14T12:12:23.8723492Z [ERROR]   location: variable limitTicket of type com.helpdesk.domain.Ticket
+2026-12-14T12:12:23.8723989Z [ERROR] -> [Help 1]
+2026-12-14T12:12:23.8724308Z [ERROR] 
+2026-12-14T12:12:23.8724806Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T12:12:23.8725427Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T12:12:23.8725906Z [ERROR] 
+2026-12-14T12:12:23.8726442Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T12:12:23.8727282Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

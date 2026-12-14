@@ -1,0 +1,4 @@
+[INFO] Tests run: 58, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+UI journey passed
+SMOKE TEST PASSED for d11d09d

@@ -1,0 +1,13 @@
+run=https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49276630315 conclusion=success sha=16802f761ffb24a455d68de4adf540cb7b36cb70 branch=feature/KAN-33-assignment-precondition at=2026-12-14T11:33:06Z
+2026-12-14T11:33:30.0868687Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in com.helpdesk.domain.TicketAssignmentTest
+2026-12-14T11:33:30.1108700Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+2026-12-14T11:33:30.1271536Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketCreationTest
+2026-12-14T11:33:30.1447579Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+2026-12-14T11:33:30.2428894Z [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.103 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+2026-12-14T11:33:36.7198928Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.440 s -- in com.helpdesk.web.TicketApiIntegrationTest
+2026-12-14T11:33:38.2227972Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.506 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+2026-12-14T11:33:38.2384167Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+2026-12-14T11:33:38.2548801Z [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+2026-12-14T11:33:38.2633939Z [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+2026-12-14T11:33:38.3481822Z [INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0
+2026-12-14T11:33:40.9124969Z [INFO] BUILD SUCCESS
