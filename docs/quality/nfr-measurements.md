@@ -8,4 +8,4 @@
 | NFR-07 Synthetic data | Review of seed users (`InMemoryUserDirectory`) and demo tickets: `example.edu` addresses, invented names | Code review | No real personal data | Verified |
 | NFR-01 Performance | Not yet measured | — | — | Planned: automated measurement test with 1,000 seeded tickets (KAN-39) |
 | NFR-02 Usability | Not yet measured; needs 3 non-team participants | — | — | Planned (E-3) |
-| NFR-06 Health | Not applicable yet (no container) | — | — | Planned with Docker (Furkan) |
+| NFR-06 Health | CI job `docker-image`: container reaches `healthy` and `/actuator/health` returns UP | GitHub runner, image from tested jar | `healthy` within ≈ 6–10 s (start period 40 s); runs 49279322129, 49281014555 | Verified on branch (PR #14) |

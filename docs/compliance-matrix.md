@@ -94,16 +94,16 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 |---|---|---|---|---|
 | 8.1 | Automated build + tests on shared changes, readable results | 1 | Verified | Runs on push/PR; reports uploaded; summary in log |
 | 8.2 | Failed checks stop packaging | 3 | Verified | `mvn verify` order + upload only on success |
-| 8.3 | Versioned artefact / container, deployed to test env | 4 | Partial | Jar packaged per commit; no version tag, no deployment (KAN-36/37) |
-| 8.4 | Genuine failed pipeline explained and fixed | 4 | Partial | Red runs are intentional; genuine failure not yet recorded (KAN-37) |
-| 8.5 | Independent setup, health check, rollback, data compatibility | 5 | Missing | KAN-36, KAN-38 |
+| 8.3 | Versioned artefact / container, deployed to test env | 4 | Partial | Version 0.4.0, image with version/commit labels, container deployed and smoke-tested in CI (PR #14/#15); first release tag pending |
+| 8.4 | Genuine failed pipeline explained and fixed | 4 | Verified (on branches) | D-08 run 49279024642, D-09 run 49280620889 — diagnosed and fixed; controlled gate exercise labelled |
+| 8.5 | Independent setup, health check, rollback, data compatibility | 5 | Partial | Health check and data-compatibility statement done; guide written; independent setup and rollback rehearsal pending (KAN-38) |
 
 ## §9 Defect learning and process metrics
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 9.1 | Defect log with symptom, discovery, cause, severity, action, regression | 3 | Verified | `quality/defect-log.md` (5 entries) |
 | 9.2 | ≥3 significant defects / exercises analysed; ≥1 lesson changes test/policy/pipeline | 6 | Partial | D-01…D-05; lesson PI-2 (Red push rule) |
-| 9.3 | ≥2 process improvements with before/after evidence | 6 | Partial | PI-2 and PI-4 have before/after; PI-1 effect pending |
+| 9.3 | ≥2 process improvements with before/after evidence | 6 | Verified | PI-2, PI-4, PI-5, PI-6 with before/after; PI-1 measured as not yet effective |
 
 ## §10–11 Checkpoints, DoD, demonstration
 | # | Requirement | Wk | Status | Evidence / gap |
