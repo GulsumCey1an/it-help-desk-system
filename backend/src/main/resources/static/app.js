@@ -104,6 +104,10 @@ async function loadTickets() {
             if (i === 2 || i === 6) td.classList.add('opt');
             if (i === 3) td.appendChild(badge(titleCase(t.priority), `pr-${t.priority}`));
             else if (i === 4) td.appendChild(badge(STATUS_LABEL[t.status], `st-${t.status}`));
+            else if (i === 5) {
+                td.textContent = text;
+                if (t.overdue) { td.append(' '); td.appendChild(badge('Overdue', 'overdue')); }
+            }
             else td.textContent = text;
             tr.appendChild(td);
         });
@@ -127,6 +131,7 @@ async function openTicket(id) {
     $('dCategory').textContent = titleCase(t.category);
     $('dCreated').textContent = formatDate(t.createdAt);
     $('dDeadline').textContent = formatDate(t.slaDeadline);
+    if (t.overdue) { $('dDeadline').append(' '); $('dDeadline').appendChild(badge('Overdue', 'overdue')); }
     $('dTech').textContent = t.assignedTechnician ? t.assignedTechnician.fullName : 'Unassigned';
     $('dDescription').textContent = t.description;
 
