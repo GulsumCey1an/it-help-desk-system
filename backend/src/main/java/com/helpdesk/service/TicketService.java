@@ -1,5 +1,6 @@
 package com.helpdesk.service;
 
+import com.helpdesk.domain.PermissionDeniedException;
 import com.helpdesk.domain.Priority;
 import com.helpdesk.domain.Ticket;
 import com.helpdesk.domain.TicketIdGenerator;
@@ -7,6 +8,8 @@ import com.helpdesk.domain.User;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
 
 /** Application service for the ticket workflow. */
@@ -28,4 +31,24 @@ public class TicketService {
                 requester, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
+
+    /** SR-06, SR-07: tickets the viewer may see, newest first. */
+    public List<Ticket> listVisibleTickets(User viewer) {
+        Objects.requireNonNull(viewer, "viewer is required");
+        return repository.findAll().stream()
+                .filter(ticket -> ticket.isVisibleTo(viewer))
+                .sorted(Comparator.comparing(Ticket::getCreatedAt).thenComparing(Ticket::getId).reversed())
+                .toList();
+    }
+
+    /** SR-06, SR-07: one ticket, if the viewer may see it (decision table DT-2). */
+    public Ticket getVisibleTicket(User viewer, String ticketId) {
+        Objects.requireNonNull(viewer, "viewer is required");
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        if (!ticket.isVisibleTo(viewer)) {
+            throw new PermissionDeniedException("You are not permitted to view ticket " + ticketId);
+        }
+        return ticket;
+    }
+
 }
