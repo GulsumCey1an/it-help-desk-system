@@ -11,8 +11,8 @@ git clone https://github.com/GulsumCey1an/it-help-desk-system.git
 cd it-help-desk-system
 # A: released image (after the first release tag exists)
 IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v0.4.0 docker compose up -d
-# A': build locally from the checked-out revision
-docker compose up -d --build
+# A': build locally from the checked-out revision (jar first, see Dockerfile)
+(cd backend && mvn -B -DskipTests package) && docker compose up -d --build
 # B: jar
 cd backend && mvn -B clean verify && java -jar target/it-helpdesk-backend-0.4.0.jar
 ```
