@@ -26,6 +26,7 @@ Status: **week-3 draft (14 Dec 2026)**. Final release tag and source revision wi
 | Defects | `quality/defect-log.md` |
 | Screenshots (from CI UI journey, real running build) | `evidence/screenshots/` |
 | AI assistance | `ai-assistance-log.md` |
+| Week-3 integrated progress report | `reports/Week3_Integrated_Progress_Report.pdf` (+ .docx) |
 | Client feedback | none yet — KAN-41 |
 | Deployment / setup guide | not yet — KAN-36, KAN-38 |
 
