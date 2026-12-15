@@ -72,8 +72,8 @@ Course guide *Software Engineering Semester Project 2026 Fall*; Sommerville, *So
 | # | Technique | Status | Evidence |
 |---|---|---|---|
 | E-1 | **Document analysis** of the course topic description (Topic 4), the team's initial Jira backlog (KAN-4…KAN-27, created 4–6 Dec 2026), and common service-desk practice (priority-based response targets, resolution/closure, reopening) | Performed 4–14 Dec 2026 | `elicitation.md` §1, Jira history |
-| E-2 | **Structured interview** with the simulated-client role-player (Supervisor + Head of Unit roles) | **Held 14 Dec 2026, 15:40–15:55** with Doç. Dr. Barış Çukurbaşı as role-player | `client/2026-12-14-role-player-review.md`; guide `elicitation.md` §2 |
-| E-3 | **Prototype evaluation** of the working web increment with three non-team participants (feeds NFR-02) | **Held 14 Dec 2026, 16:00–16:20** (3 non-team students; task times not yet timed) | `../quality/usability/2026-12-14-usability-evaluation.md` |
+| E-2 | **Structured interview** with the simulated-client role-player (Supervisor + Head of Unit roles) | **Held 14 Dec 2026** with Doç. Dr. Barış Çukurbaşı as role-player | `client/2026-12-14-role-player-review.md`; guide `elicitation.md` §2 |
+| E-3 | **Prototype evaluation** of the working web increment with three non-team participants (feeds NFR-02) | **Held 14 Dec 2026** (3 non-team students; task times not yet timed) | `../quality/usability/2026-12-14-usability-evaluation.md` |
 
 E-2 is the direct-stakeholder technique required by the course guide; it was held on 14 Dec and its decisions are recorded in v1.1 of this SRS and in `change-log.md`.
 

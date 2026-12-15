@@ -1,4 +1,4 @@
-# Team Meeting — 14 December 2026, ≈ 16:25–16:30 (online video call)
+# Team Meeting — 14 December 2026 (online video call)
 
 Participants: Gülsüm Ceylan, Furkan Üstüncan, Rümeysa Keten, Hatice Nur Filizoğlu.
 Purpose: review project status, Kanban policies, unreviewed Done items and review rules (improvement discussion).

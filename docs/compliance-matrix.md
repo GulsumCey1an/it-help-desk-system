@@ -69,7 +69,7 @@ Assessed 14 Dec 2026 (updated 19:40, after merges and release v0.4.0) against *S
 |---|---|---|---|---|
 | 6.1 | Instructor read access to repo, board, docs, CI | 1 | Verified (Jira: invitation by site admin 14 Dec) | Repository, docs and CI public; instructor invited to Jira by Hatice (site admin) |
 | 6.2 | Short-lived branches, PRs, task IDs in branches/commits | 1 | Verified | `feature/KAN-n-…` branches, commit prefixes |
-| 6.3 | Main protected: checks + review | 2 | Verified | Enabled 14 Dec ≈ 19:00 by the owner: PR + 1 approval + `test-and-coverage` |
+| 6.3 | Main protected: checks + review | 2 | Verified | Enabled 14 Dec by the owner: PR + 1 approval + `test-and-coverage` |
 | 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | 14 PRs approved by another member before merge (#5–#8, #11–#20); #9/#10 post-merge review (Furkan); #3/#4 morning self-merges reported as violations |
 | 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
 | 6.6 | Release tags tied to work and CI | 6 | Verified | Tag v0.4.0 on 00f3d76, release with jar by CI run 49326884625 |
