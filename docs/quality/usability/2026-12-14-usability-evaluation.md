@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Date / place | 14 Dec 2026, ≈ 16:00–16:20, XR Lab, Manisa Celal Bayar University |
+| Date / place | 14 Dec 2026, XR Lab, Manisa Celal Bayar University |
 | Participants | 3 students who are **not** members of the team (names kept by the team; available on request) |
 | Facilitator | Gülsüm Ceylan |
 | System | Working increment of the integration branch stack (web UI, synthetic data) |
