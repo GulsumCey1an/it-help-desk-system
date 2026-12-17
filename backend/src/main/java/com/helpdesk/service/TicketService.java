@@ -79,4 +79,31 @@ public class TicketService {
         ticket.reassign(newTechnician, expectedCurrentTechnician, actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
+    /** KAN-16: assigned technician starts working on an ASSIGNED or REOPENED ticket. */
+    public Ticket startWork(User actor, String ticketId) {
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        ticket.startWork(actor, LocalDateTime.now(clock));
+        return repository.save(ticket);
+    }
+
+    /** KAN-16: assigned technician resolves an IN_PROGRESS ticket with a resolution note. */
+    public Ticket resolve(User actor, String ticketId, String note) {
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        ticket.resolve(note, actor, LocalDateTime.now(clock));
+        return repository.save(ticket);
+    }
+
+    /** KAN-16: requester reopens a RESOLVED ticket within the allowed window and limit. */
+    public Ticket reopen(User actor, String ticketId) {
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        ticket.reopen(actor, LocalDateTime.now(clock));
+        return repository.save(ticket);
+    }
+
+    /** KAN-16: requester closes a RESOLVED ticket. */
+    public Ticket close(User actor, String ticketId) {
+        Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
+        ticket.close(actor, LocalDateTime.now(clock));
+        return repository.save(ticket);
+    }
 }
