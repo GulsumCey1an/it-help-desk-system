@@ -65,4 +65,7 @@ public final class ApiDtos {
 
     public record ApiError(int status, String error, String message) {
     }
+    public record ResolveTicketRequest(String resolutionNote) {
+        
+    }
 }
