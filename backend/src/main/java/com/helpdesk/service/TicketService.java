@@ -5,6 +5,9 @@ import com.helpdesk.domain.Priority;
 import com.helpdesk.domain.Ticket;
 import com.helpdesk.domain.TicketIdGenerator;
 import com.helpdesk.domain.User;
+import com.helpdesk.domain.Priority;
+import java.util.EnumMap;
+import java.util.Map;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -105,5 +108,16 @@ public class TicketService {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.close(actor, LocalDateTime.now(clock));
         return repository.save(ticket);
+    }
+    /** KAN-26: counts all tickets grouped by their assigned priority, including zero-count priorities. */
+    public Map<Priority, Long> countTicketsByPriority() {
+        Map<Priority, Long> counts = new EnumMap<>(Priority.class);
+        for (Priority priority : Priority.values()) {
+            counts.put(priority, 0L);
+        }
+        for (Ticket ticket : repository.findAll()) {
+            counts.merge(ticket.getPriority(), 1L, Long::sum);
+        }
+        return counts;
     }
 }
