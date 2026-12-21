@@ -41,9 +41,9 @@ class JdbcTicketRepositoryIntegrationTest {
         jdbcTemplate = new JdbcTemplate(dataSource);
 
         userDirectory = InMemoryUserDirectory.withSyntheticUsers();
-        requester = userDirectory.findById(20L).orElse(new User(20L, "Requester", "req@example.com", Role.END_USER));
-        supervisor = userDirectory.findById(1L).orElse(new User(1L, "Supervisor", "sup@example.com", Role.SUPERVISOR));
-        technician = userDirectory.findById(10L).orElse(new User(10L, "Technician", "tech@example.com", Role.TECHNICIAN));
+        requester = userDirectory.findById(10L).orElseThrow();
+        supervisor = userDirectory.findById(20L).orElseThrow();
+        technician = userDirectory.findById(30L).orElseThrow();
     }
         
 
