@@ -20,6 +20,8 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import com.helpdesk.web.ApiDtos.ResolveTicketRequest;
 import java.util.List;
+import com.helpdesk.domain.Priority;
+import java.util.Map;
 
 /** REST interface of the ticket workflow (KAN-31). */
 @RestController
@@ -49,6 +51,13 @@ public class TicketController {
     public List<TicketSummary> list(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
         return tickets.listVisibleTickets(currentUser.resolve(userId)).stream()
                 .map(t -> TicketSummary.of(t, tickets.isOverdue(t))).toList();
+    }
+    /** KAN-26: returns ticket counts grouped by priority for dashboard monitoring. */
+    @GetMapping("/counts-by-priority")
+    public Map<Priority, Long> countsByPriority(
+            @RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
+        currentUser.resolve(userId);
+        return tickets.countTicketsByPriority();
     }
 
     /** SR-06, SR-07. */
