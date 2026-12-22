@@ -2,7 +2,7 @@
 
 | Item | Value |
 |---|---|
-| Date / time | 14 December 2026, ≈ 15:40–15:55 (UTC+3) |
+| Date | 14 December 2026 (decisions recorded in the SRS, change log and Jira the same day) |
 | Place | XR Lab, Manisa Celal Bayar University (Faculty of Engineering) |
 | Role-player | **Doç. Dr. Barış Çukurbaşı**, acting as Head of the University IT Unit (Bilgi İşlem Birimi yöneticisi) — simulated client STK-3/STK-4. Not a team member. |
 | Team participants | Gülsüm Ceylan (conducted the session); team as reported by Gülsüm |

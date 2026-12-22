@@ -1,6 +1,6 @@
 # Kanban Process Definition
 
-Version 1.0 — proposed 14 Dec 2026 by Gülsüm Ceylan; **accepted by the whole team at the meeting of 14 Dec 2026, ≈16:30** (`meetings/2026-12-14-team-meeting.md`). Changes are recorded in §9.
+Version 1.0 — proposed 14 Dec 2026 by Gülsüm Ceylan; **accepted by the whole team at the meeting of 14 Dec 2026** (`meetings/2026-12-14-team-meeting.md`). Changes are recorded in §9.
 
 ## 1. Why Kanban
 Four members with uneven availability and a fixed six-week window. Work arrives as small, independent rule-rich items (validation, assignment, transitions, SLA). Kanban lets us pull work continuously, limit parallel work and expose waiting (especially review) without artificial Sprint ceremonies. XP practices (TDD, CI, pairing for difficult rules) are used inside the Kanban flow.
