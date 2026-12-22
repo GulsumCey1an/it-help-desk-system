@@ -1,11 +1,13 @@
 package com.helpdesk.web;
 
+import com.helpdesk.domain.TicketStatus;
 import com.helpdesk.domain.User;
 import com.helpdesk.service.TicketService;
 import com.helpdesk.web.ApiDtos.AssignTicketRequest;
 import com.helpdesk.web.ApiDtos.ClassifyTicketRequest;
-import com.helpdesk.web.ApiDtos.ReassignTicketRequest;
 import com.helpdesk.web.ApiDtos.CreateTicketRequest;
+import com.helpdesk.web.ApiDtos.ReassignTicketRequest;
+import com.helpdesk.web.ApiDtos.ResolveTicketRequest;
 import com.helpdesk.web.ApiDtos.TicketDetails;
 import com.helpdesk.web.ApiDtos.TicketSummary;
 import org.springframework.http.HttpStatus;
@@ -18,7 +20,6 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import com.helpdesk.web.ApiDtos.ResolveTicketRequest;
 import java.util.List;
 import com.helpdesk.domain.Priority;
 import java.util.Map;
@@ -58,6 +59,14 @@ public class TicketController {
             @RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
         currentUser.resolve(userId);
         return tickets.countTicketsByPriority();
+    }
+
+    /** KAN-25: returns ticket counts grouped by status for dashboard monitoring. */
+    @GetMapping("/counts-by-status")
+    public Map<TicketStatus, Long> countsByStatus(
+            @RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
+        currentUser.resolve(userId);
+        return tickets.countTicketsByStatus();
     }
 
     /** SR-06, SR-07. */
@@ -101,41 +110,42 @@ public class TicketController {
         }
         return details(tickets.reclassify(actor, id, request.category(), request.priority()));
     }
+
     /** KAN-16: start work. */
-@PostMapping("/{id}/start")
-public TicketDetails start(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
-                           @PathVariable String id) {
-    User actor = currentUser.resolve(userId);
-    return details(tickets.startWork(actor, id));
-}
-
-/** KAN-16: resolve ticket. */
-@PostMapping("/{id}/resolve")
-public TicketDetails resolve(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
-                             @PathVariable String id,
-                             @RequestBody ResolveTicketRequest request) {
-    User actor = currentUser.resolve(userId);
-    if (request == null || request.resolutionNote() == null) {
-        throw new IllegalArgumentException("resolutionNote is required");
+    @PostMapping("/{id}/start")
+    public TicketDetails start(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                               @PathVariable String id) {
+        User actor = currentUser.resolve(userId);
+        return details(tickets.startWork(actor, id));
     }
-    return details(tickets.resolve(actor, id, request.resolutionNote()));
-}
 
-/** KAN-16: reopen ticket. */
-@PostMapping("/{id}/reopen")
-public TicketDetails reopen(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
-                            @PathVariable String id) {
-    User actor = currentUser.resolve(userId);
-    return details(tickets.reopen(actor, id));
-}
+    /** KAN-16: resolve ticket. */
+    @PostMapping("/{id}/resolve")
+    public TicketDetails resolve(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                                 @PathVariable String id,
+                                 @RequestBody ResolveTicketRequest request) {
+        User actor = currentUser.resolve(userId);
+        if (request == null || request.resolutionNote() == null) {
+            throw new IllegalArgumentException("resolutionNote is required");
+        }
+        return details(tickets.resolve(actor, id, request.resolutionNote()));
+    }
 
-/** KAN-16: close ticket. */
-@PostMapping("/{id}/close")
-public TicketDetails close(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
-                           @PathVariable String id) {
-    User actor = currentUser.resolve(userId);
-    return details(tickets.close(actor, id));
-}
+    /** KAN-16: reopen ticket. */
+    @PostMapping("/{id}/reopen")
+    public TicketDetails reopen(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                                @PathVariable String id) {
+        User actor = currentUser.resolve(userId);
+        return details(tickets.reopen(actor, id));
+    }
+
+    /** KAN-16: close ticket. */
+    @PostMapping("/{id}/close")
+    public TicketDetails close(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+                               @PathVariable String id) {
+        User actor = currentUser.resolve(userId);
+        return details(tickets.close(actor, id));
+    }
 
     private TicketDetails details(com.helpdesk.domain.Ticket ticket) {
         return TicketDetails.of(ticket, tickets.isOverdue(ticket));
