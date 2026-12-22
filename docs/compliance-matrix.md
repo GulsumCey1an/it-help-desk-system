@@ -1,18 +1,18 @@
 # Course Specification Compliance Matrix
 
-Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. **Verified** = evidence exists and was checked; **Partial** = some evidence, gaps named; **Missing** = no evidence yet; **N/A** = does not apply to a Kanban team. "Week" = checkpoint the item belongs to.
+Assessed 14 Dec 2026 (updated 19:40, after merges and release v0.4.0) against *Software Engineering Semester Project 2026 Fall*. **Verified** = evidence exists and was checked; **Partial** = some evidence, gaps named; **Missing** = no evidence yet; **N/A** = does not apply to a Kanban team. "Week" = checkpoint the item belongs to.
 
 ## §1 Team formation and method
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 1.1 | Kanban team of 3–5 | 1 | Verified | 4 members, Jira accounts for all four |
 | 1.2 | Method chosen and justified | 1 | Verified | `process/kanban-process.md` §1 |
-| 1.3 | Defined workflow start/end, work-item definition, entry/exit policies | 1 | Verified | `kanban-process.md` §2–3 (v1.0, team confirmation pending) |
+| 1.3 | Defined workflow start/end, work-item definition, entry/exit policies | 1 | Verified | `kanban-process.md` §2–3 (v1.0, accepted by the team 14 Dec) |
 | 1.4 | Explicit WIP limits, breach inspection | 1 | Verified | Limits 5/2/2; Review breach (10 > 2) inspected at the 14 Dec meeting with a pull rule |
 | 1.5 | Blocked-work handling | 1 | Verified | `kanban-process.md` §4 |
 | 1.6 | TDD during development, not a separate phase | 2 | Verified | Red/Green/Refactor revisions on feature branches (`tdd/tdd-evidence.md`) |
 | 1.7 | Track WIP, throughput, cycle time, age; define cycle-time start/end | 3 | Verified | `process/kanban-metrics.md` from Jira changelog |
-| 1.8 | At least one observed bottleneck + action | 3 | Verified | B-1 review bypass → PI-1 |
+| 1.8 | At least one observed bottleneck + action | 3 | Verified | B-1 review bypass, B-2 review queue → pull rule, reviews, branch protection; Review 10 → 4 |
 | 1.9 | Regular improvement discussions | 3–6 | Verified | Team meeting 14 Dec (`process/meetings/`), improvement log PI-1…PI-7 |
 | 1.10 | Sprint/velocity artefacts | — | N/A | Kanban team; none created |
 
@@ -60,60 +60,60 @@ Assessed 14 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 5.2 | Shared documentation | 1 | Verified | Versioned `docs/` in repository |
 | 5.3 | Java + Maven + JUnit | 1 | Verified | `backend/pom.xml` (Java 21, JUnit 5) |
 | 5.4 | CI pipeline as code | 1 | Verified | `.github/workflows/ci.yml` |
-| 5.5 | Docker for server application | 4 | Partial | Dockerfile, Compose, CI container smoke test (PR #14); not yet on `main` |
+| 5.5 | Docker for server application | 4 | Verified | Dockerfile, Compose, CI container smoke test; image v0.4.0 pushed to GHCR |
 | 5.6 | UI automation where relevant | 3 | Verified | `e2e/ui-journey.mjs` runs in CI |
 | 5.7 | Integration diagram/table of tools | 3 | Verified | `architecture.png` toolchain part |
 
 ## §6 Git collaboration
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
-| 6.1 | Instructor read access to repo, board, docs, CI | 1 | Partial | Repository public; Jira access for instructor not verified |
+| 6.1 | Instructor read access to repo, board, docs, CI | 1 | Verified (Jira: invitation by site admin 14 Dec) | Repository, docs and CI public; instructor invited to Jira by Hatice (site admin) |
 | 6.2 | Short-lived branches, PRs, task IDs in branches/commits | 1 | Verified | `feature/KAN-n-…` branches, commit prefixes |
-| 6.3 | Main protected: checks + review | 2 | **Missing** | Not protected; steps for the owner in `release/release-process.md` §4 (KAN-37) |
-| 6.4 | Every feature/bug PR reviewed by another member | 2 | **Missing** | PR #3, #4, #9, #10 merged unreviewed; PRs #5–#8, #11–#16 waiting for review |
+| 6.3 | Main protected: checks + review | 2 | Verified | Enabled 14 Dec by the owner: PR + 1 approval + `test-and-coverage` |
+| 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | 14 PRs approved by another member before merge (#5–#8, #11–#20); #9/#10 post-merge review (Furkan); #3/#4 morning self-merges reported as violations |
 | 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
-| 6.6 | Release tags tied to work and CI | 6 | Partial | Release job and version 0.4.0 ready (PR #15); first tag after merges |
-| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Rümeysa has no commits yet; nobody has recorded a review yet |
+| 6.6 | Release tags tied to work and CI | 6 | Verified | Tag v0.4.0 on 00f3d76, release with jar by CI run 49326884625 |
+| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Gülsüm, Furkan, Hatice complete; Rümeysa: review of PR #18 (via Gülsüm's account) and meeting; code/tests in KAN-47 — computer out of service (see contribution records) |
 
 ## §7 TDD and testing
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 7.1 | Core rules developed test-first | 2 | Verified | 6 cycles |
-| 7.2 | ≥5 documented cycles; every student ≥1 | 6 | Partial | 10 cycles from 3 members; Rümeysa planned |
+| 7.2 | ≥5 documented cycles; every student ≥1 | 6 | Partial | 13 cycles from 3 members; Rümeysa's first cycle in KAN-47 |
 | 7.3 | Each cycle: ID, test, Red rev + failure, Green rev + pass, Refactor | 2 | Verified | `tdd/tdd-evidence.md` with CI links |
 | 7.4 | Red revisions preserved | 2 | Verified | Retained branches `feature/*-tdd-red-evidence` |
-| 7.5 | Valid, invalid, boundary, authorization, state transitions covered | 3 | Partial | Transitions merged by Hatice (PR #9/#10) unreviewed; D-06/D-07 open |
-| 7.6 | ≥3 integration tests | 3 | Verified | IT01–IT06 |
+| 7.5 | Valid, invalid, boundary, authorization, state transitions covered | 3 | Partial | Transitions tested (PR #9/#10, post-merge reviewed); D-06/D-07 open (KAN-47) |
+| 7.6 | ≥3 integration tests | 3 | Verified | IT01–IT10, health, NFR-01 |
 | 7.7 | ≥3 acceptance scenarios | 3 | Verified | AT01–AT03 + UI journey |
-| 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 94.6 % lines core (domain+service) |
+| 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 95.0 % lines core (domain+service), gate enforced |
 | 7.9 | Controlled fault injection | 5 | Missing | KAN-43 |
-| 7.10 | Requirement change through tests + regression | 4 | Verified (on branch) | CR-02: removed test listed, revised tests RED→GREEN, full regression (PR #18) |
+| 7.10 | Requirement change through tests + regression | 4 | Verified | CR-02: removed test listed, revised tests RED→GREEN, full regression (PR #18) |
 
 ## §8 CI, delivery, operation
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 8.1 | Automated build + tests on shared changes, readable results | 1 | Verified | Runs on push/PR; reports uploaded; summary in log |
 | 8.2 | Failed checks stop packaging | 3 | Verified | `mvn verify` order + upload only on success |
-| 8.3 | Versioned artefact / container, deployed to test env | 4 | Partial | Version 0.4.0, image with version/commit labels, container deployed and smoke-tested in CI (PR #14/#15); first release tag pending |
-| 8.4 | Genuine failed pipeline explained and fixed | 4 | Verified (on branches) | D-08 run 49279024642, D-09 run 49280620889 — diagnosed and fixed; controlled gate exercise labelled |
+| 8.3 | Versioned artefact / container, deployed to test env | 4 | Verified | v0.4.0 jar release + GHCR image; container deployed and smoke-tested in CI |
+| 8.4 | Genuine failed pipeline explained and fixed | 4 | Verified | D-08 run 49279024642, D-09 run 49280620889 — diagnosed and fixed; controlled gate exercise labelled |
 | 8.5 | Independent setup, health check, rollback, data compatibility | 5 | Partial | Health check and data-compatibility statement done; guide written; independent setup and rollback rehearsal pending (KAN-38) |
 
 ## §9 Defect learning and process metrics
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
-| 9.1 | Defect log with symptom, discovery, cause, severity, action, regression | 3 | Verified | `quality/defect-log.md` (5 entries) |
-| 9.2 | ≥3 significant defects / exercises analysed; ≥1 lesson changes test/policy/pipeline | 6 | Partial | D-01…D-05; lesson PI-2 (Red push rule) |
-| 9.3 | ≥2 process improvements with before/after evidence | 6 | Verified | PI-2, PI-4, PI-5, PI-6 with before/after; PI-1 measured as not yet effective |
+| 9.1 | Defect log with symptom, discovery, cause, severity, action, regression | 3 | Verified | `quality/defect-log.md` (D-01…D-10) |
+| 9.2 | ≥3 significant defects / exercises analysed; ≥1 lesson changes test/policy/pipeline | 6 | Verified | D-01…D-10 analysed; lessons changed policy (PI-2), pipeline (PI-5, D-10) and process (PI-7) |
+| 9.3 | ≥2 process improvements with before/after evidence | 6 | Verified | PI-2, PI-4, PI-5, PI-6, PI-7 with before/after |
 
 ## §10–11 Checkpoints, DoD, demonstration
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 10.1 | Week-1 evidence (team, method, client, MVP, stack, risks, tools, CI) | 1 | Verified (late) | Created 4–7 Dec, completed 14 Dec |
-| 10.2 | Week-2 evidence (usable workflow, stakeholder review, SRS, models, peer review, R-G-R, build) | 2 | Partial | Stakeholder review and peer review missing |
+| 10.2 | Week-2 evidence (usable workflow, stakeholder review, SRS, models, peer review, R-G-R, build) | 2 | Verified (late) | Completed 14 Dec: stakeholder review, peer reviews, merges |
 | 10.3 | Week-3 integrated progress report | 3 | Verified | Week 3 report DOCX/PDF |
 | 10.4 | DoD agreed and recorded | 1 | Verified | Accepted by all four members, 14 Dec |
-| 10.5 | Unfinished work not moved to Done | — | Verified | KAN-5/12/14 corrected |
-| 10.6 | Evidence index | 3/6 | Verified (draft) | `docs/README.md` |
+| 10.5 | Unfinished work not moved to Done | — | Verified | Board reconciled 19:16: 18 items Done by DoD; KAN-16/18/19/42 kept in Review with reason |
+| 10.6 | Evidence index | 3/6 | Verified | `docs/README.md` |
 
 ## §14 Responsible AI
 | 14.1 | AI use recorded with purpose, outputs, verification | all | Verified | `ai-assistance-log.md` |

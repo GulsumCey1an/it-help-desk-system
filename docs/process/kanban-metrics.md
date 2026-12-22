@@ -35,3 +35,17 @@ Data source: Jira changelog of project KAN, read on **14 Dec 2026 ≈13:15 (UTC+
 **Board hygiene finding.** Jira transitions were made in batches (10 Dec 01:22–01:27 and 14 Dec 11:51–12:00) rather than when work actually started, which makes cycle time unreliable. Policy added: move an item when its branch is created (start) and when its PR is opened (Review).
 
 Metrics will be recomputed from the changelog at the week-4 and week-6 checkpoints for before/after comparison.
+
+## 4. Update 14 Dec 2026, 19:30 (after reviews, merges and board reconciliation)
+Source: Jira changelog read 19:30. Cycle time = first transition into In Progress → transition into Done that meets the DoD (reviewed, merged, CI green); earlier moves to Done without review are not counted.
+
+| Metric | Value |
+|---|---|
+| Throughput week 51 (to 14 Dec 19:30) | **18 items Done by the DoD**: KAN-5, 6, 8, 9, 10, 12, 13, 14, 30, 31, 32, 33, 35, 36, 37, 39, 41, 48 |
+| Cycle time, items started 14 Dec | KAN-33 4 h 44 min; KAN-35 4 h 39 min; KAN-9 4 h 36 min; KAN-36 4 h 30 min; KAN-37 4 h 25 min; KAN-13 4 h 21 min; KAN-6/30/31/32 ≈ 6 h — median ≈ 4 h 40 min |
+| Cycle time KAN-5 | 4 d 18 h (10 Dec 01:22 → 14 Dec 19:16) |
+| Time in Review (Furkan's items) | ≈ 4 h 20–40 min of ≈ 4 h 40 min — development 5–64 min, the rest waiting for review |
+| WIP at 19:30 | In Progress 1 (KAN-28); Review 4 (limit 2): KAN-16, 18, 19 blocked by KAN-47 (D-06/D-07), KAN-42 waiting for NFR-02 timing; Ready 0 |
+| Oldest active item | KAN-28, 4 d 17 h (closes with the week-3 report) |
+
+**B-2 result.** The Review queue (10 at 15:15) was the constraint. After the team meeting's pull rule and peer-review decision, 14 PRs were approved and merged within 32 minutes (18:15–18:47) and branch protection was enabled. Review fell to 4; three of these are blocked by one defect item, so **KAN-47 is pulled first on 15 Dec** (blocked-work policy: split or return to Ready if blocked > 2 days).

@@ -1,7 +1,7 @@
 # Evidence Index — IT Help Desk and Service Request Workflow
 
 Kanban team: Gülsüm Ceylan · Furkan Üstüncan · Rümeysa Keten · Hatice Nur Filizoğlu — Manisa Celal Bayar University, Software Engineering 2026 Fall.
-Status: **week-3 draft (14 Dec 2026)**. Final release tag and source revision will be added at week 6.
+Status: **week 3 (14 Dec 2026, 19:40)** — release **v0.4.0** (tag on `00f3d76`, CI run 49326884625). Final release tag and source revision will be added at week 6.
 
 | Area | Evidence |
 |---|---|
@@ -27,13 +27,16 @@ Status: **week-3 draft (14 Dec 2026)**. Final release tag and source revision wi
 | Screenshots (from CI UI journey, real running build) | `evidence/screenshots/` |
 | AI assistance | `ai-assistance-log.md` |
 | Week-3 integrated progress report | `reports/Week3_Integrated_Progress_Report.pdf` (+ .docx) |
-| Client feedback | none yet — KAN-41 |
-| Deployment / setup guide | not yet — KAN-36, KAN-38 |
+| Client feedback (role-player, 14 Dec) | `requirements/client/2026-12-14-role-player-review.md` (+ photo) |
+| Usability session (14 Dec) | `quality/usability/2026-12-14-usability-evaluation.md` (+ photo) |
+| Team meeting (14 Dec) | `process/meetings/2026-12-14-team-meeting.md` (+ photo) |
+| Release v0.4.0 | https://github.com/GulsumCey1an/it-help-desk-system/releases/tag/v0.4.0 · image `ghcr.io/gulsumcey1an/it-help-desk-system:v0.4.0` |
+| Deployment / setup and rollback guide | `release/setup-and-rollback-guide.md`, `release/release-process.md` (rehearsal pending, KAN-38) |
 
 ## Run locally
 ```
 cd backend
 mvn clean verify          # build + all tests + coverage report (target/site/jacoco)
-java -jar target/it-helpdesk-backend-1.0.0-SNAPSHOT.jar
+java -jar target/it-helpdesk-backend-0.4.0.jar
 # open http://localhost:8080 and choose a synthetic user in "Acting as"
 ```

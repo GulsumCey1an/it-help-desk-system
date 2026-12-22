@@ -1,8 +1,8 @@
-# Team Meeting — 14 December 2026, ≈ 16:25–16:30 (XR Lab, MCBU)
+# Team Meeting — 14 December 2026 (online video call)
 
 Participants: Gülsüm Ceylan, Furkan Üstüncan, Rümeysa Keten, Hatice Nur Filizoğlu.
 Purpose: review project status, Kanban policies, unreviewed Done items and review rules (improvement discussion).
-Recorded from the decisions reported by the team; photo to be attached as `2026-12-14-team-meeting.png`.
+Recorded from the decisions reported by the team; photo: `2026-12-14-team-meeting.jpg` (video call screenshot of the four members).
 
 | # | Topic | Decision |
 |---|---|---|

@@ -5,7 +5,7 @@ import com.helpdesk.domain.Priority;
 import com.helpdesk.domain.Ticket;
 import com.helpdesk.domain.TicketIdGenerator;
 import com.helpdesk.domain.User;
-import com.helpdesk.domain.TicketStatus;
+
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -118,6 +118,14 @@ public class TicketService {
         }
         for (Ticket ticket : repository.findAll()) {
             counts.merge(ticket.getStatus(), 1L, Long::sum);
+    /** KAN-26: counts all tickets grouped by their assigned priority, including zero-count priorities. */
+    public Map<Priority, Long> countTicketsByPriority() {
+        Map<Priority, Long> counts = new EnumMap<>(Priority.class);
+        for (Priority priority : Priority.values()) {
+            counts.put(priority, 0L);
+        }
+        for (Ticket ticket : repository.findAll()) {
+            counts.merge(ticket.getPriority(), 1L, Long::sum);
         }
         return counts;
     }
