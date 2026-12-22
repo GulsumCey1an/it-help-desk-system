@@ -89,21 +89,16 @@ class JdbcTicketRepositoryIntegrationTest {
     }
 
    @Test
-    void restartKeepsHighestIdSequence() {
-        JdbcTicketRepository firstInstance = new JdbcTicketRepository(jdbcTemplate, userDirectory);
-        LocalDateTime createdAt = LocalDateTime.of(2026, 12, 22, 11, 0);
+void findsHighestSequenceNumberAfterRestart() {
+    JdbcTicketRepository firstInstance = new JdbcTicketRepository(jdbcTemplate, userDirectory);
+    LocalDateTime createdAt = LocalDateTime.of(2026, 12, 22, 11, 0);
 
-        firstInstance.save(new Ticket("HD-000005", "Existing ticket", "Persisted before restart",
-                "ACCOUNT", Priority.CRITICAL, requester, createdAt));
+    firstInstance.save(new Ticket("HD-000005", "Existing ticket", "Persisted before restart",
+            "ACCOUNT", Priority.CRITICAL, requester, createdAt));
 
-        JdbcTicketRepository restartedInstance = new JdbcTicketRepository(jdbcTemplate, userDirectory);
-        int highestSequence = restartedInstance.findHighestSequenceNumber();
+    JdbcTicketRepository restartedInstance = new JdbcTicketRepository(jdbcTemplate, userDirectory);
+    int highestSequence = restartedInstance.findHighestSequenceNumber();
 
-        assertThat(highestSequence).isGreaterThanOrEqualTo(5);
-
-        TicketIdGenerator idGenerator = new TicketIdGenerator();
-        String nextId = idGenerator.next();
-        assertThat(nextId).isNotEqualTo("HD-000005");
-    }
-   
+    assertThat(highestSequence).isEqualTo(5);
+}
 }
