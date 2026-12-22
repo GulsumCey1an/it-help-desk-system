@@ -110,7 +110,7 @@ public class TicketService {
         return repository.save(ticket);
     }
 
-    /** KAN-25: counts all tickets grouped by their current status, including zero-count statuses. */
+   /** KAN-25: counts all tickets grouped by their current status, including zero-count statuses. */
     public Map<TicketStatus, Long> countTicketsByStatus() {
         Map<TicketStatus, Long> counts = new EnumMap<>(TicketStatus.class);
         for (TicketStatus status : TicketStatus.values()) {
@@ -118,6 +118,10 @@ public class TicketService {
         }
         for (Ticket ticket : repository.findAll()) {
             counts.merge(ticket.getStatus(), 1L, Long::sum);
+        }
+        return counts;
+    }
+
     /** KAN-26: counts all tickets grouped by their assigned priority, including zero-count priorities. */
     public Map<Priority, Long> countTicketsByPriority() {
         Map<Priority, Long> counts = new EnumMap<>(Priority.class);
@@ -129,4 +133,5 @@ public class TicketService {
         }
         return counts;
     }
+
 }
