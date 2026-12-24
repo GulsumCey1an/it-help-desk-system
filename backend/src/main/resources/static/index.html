@@ -38,6 +38,31 @@
                 </div>
                 <button class="btn btn-primary" id="newFromList">+ New ticket</button>
             </div>
+           <div class="card" id="filterBar" style="margin-bottom: 12px; padding: 12px;">
+                <div class="row" style="align-items: flex-end; gap: 12px;">
+                    <label>Status
+                        <select id="filterStatus">
+                            <option value="">All statuses</option>
+                            <option value="OPEN">Open</option>
+                            <option value="ASSIGNED">Assigned</option>
+                            <option value="IN_PROGRESS">In progress</option>
+                            <option value="RESOLVED">Resolved</option>
+                            <option value="REOPENED">Reopened</option>
+                            <option value="CLOSED">Closed</option>
+                        </select>
+                    </label>
+                    <label>Priority
+                        <select id="filterPriority">
+                            <option value="">All priorities</option>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                            <option value="CRITICAL">Critical</option>
+                        </select>
+                    </label>
+                    <button type="button" class="btn" id="clearFiltersBtn">Clear filters</button>
+                </div>
+            </div>
             <div class="card table-card">
                 <table class="tickets" aria-describedby="listHint">
                     <thead>
