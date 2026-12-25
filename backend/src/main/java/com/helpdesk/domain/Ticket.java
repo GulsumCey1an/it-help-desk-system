@@ -105,10 +105,7 @@ public class Ticket {
             throw new IllegalStateException("Ticket cannot be reopened after 72 hours");
         }
         if (this.reopenCount >= MAX_REOPEN_COUNT) {
-            this.status = TicketStatus.CLOSED;
-            this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.CLOSED, requester, timestamp,
-                    "Auto-closed after exceeding maximum reopen limit"));
-            throw new IllegalStateException("Maximum reopen limit reached; ticket is now closed");
+           throw new IllegalStateException("Maximum reopen limit reached");
         }
 
         this.reopenCount++;
