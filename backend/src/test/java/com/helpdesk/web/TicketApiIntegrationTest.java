@@ -174,4 +174,23 @@ class TicketApiIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON).content("{\"technicianId\":30,\"expectedTechnicianId\":31}"))
                 .andExpect(status().isForbidden());
     }
+    @Test
+    void IT11_filterByStatusDoesNotBypassVisibilityRules_KAN27_SR06_SR07() throws Exception {
+        String elifOpen = submitAs(10, VALID); // OPEN, HIGH (Elif)
+        submitAs(11, VALID); // OPEN, HIGH (Can)
+
+        // End user Elif filtering by OPEN should only see her own ticket, never Can's
+        mvc.perform(get("/api/tickets").header("X-User-Id", 10)
+                        .param("status", "OPEN"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(1)))
+                .andExpect(jsonPath("$[0].id", is(elifOpen)));
+    }
+
+    @Test
+    void IT12_invalidStatusFilterReturns400_KAN27() throws Exception {
+        mvc.perform(get("/api/tickets").header("X-User-Id", 10)
+                        .param("status", "FOO"))
+                .andExpect(status().isBadRequest());
+    }
 }

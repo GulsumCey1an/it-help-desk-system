@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 /** Maps domain outcomes to HTTP status codes (FS-1, FS-2 failure post-conditions). */
 @RestControllerAdvice
@@ -17,10 +18,20 @@ public class ApiExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
 
-    @ExceptionHandler({IllegalArgumentException.class, HttpMessageNotReadableException.class})
+    @ExceptionHandler({
+            IllegalArgumentException.class,
+            HttpMessageNotReadableException.class,
+            MethodArgumentTypeMismatchException.class
+    })
     ResponseEntity<ApiError> badRequest(Exception e) {
-        String message = e instanceof HttpMessageNotReadableException
-                ? "Request body is missing or malformed" : e.getMessage();
+        String message;
+        if (e instanceof HttpMessageNotReadableException) {
+            message = "Request body is missing or malformed";
+        } else if (e instanceof MethodArgumentTypeMismatchException mismatch) {
+            message = "Invalid value for parameter '" + mismatch.getName() + "': " + mismatch.getValue();
+        } else {
+            message = e.getMessage();
+        }
         return error(HttpStatus.BAD_REQUEST, message);
     }
 
