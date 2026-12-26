@@ -25,7 +25,7 @@ Running from source, health check and rollback: [setup and rollback guide](docs/
 
 ## Known limitations
 - Tickets are kept in memory; a restart restores the synthetic demo data. The H2/JDBC adapter is tested but not yet used by the running application.
-- Start, resolve, close, reopen and the dashboard counts are available through the API but not yet in the web page.
+- Dashboard counts are available through the API but not yet in the web page.
 - Identity is simulated with an `X-User-Id` header; there is no real login.
 
 ## Documentation

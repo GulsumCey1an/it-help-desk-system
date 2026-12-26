@@ -55,8 +55,7 @@ Every release tag builds a jar and a Docker image after tests, browser journey a
 
 ## 8. Known limitations
 - Tickets are lost on restart; the H2/JDBC adapter is tested but not used by the running application.
-- Start, resolve, close and reopen have no buttons in the web page **[final]**.
-- Dashboard counts are not limited to supervisors and do not include overdue tickets **[final]**.
+- Dashboard counts are not in the web page, are not limited to supervisors and do not include overdue tickets **[final]**.
 - D-06 and D-07 are open **[final]**.
 - There is no real login.
 

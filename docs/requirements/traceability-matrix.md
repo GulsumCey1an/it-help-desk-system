@@ -11,7 +11,7 @@ Snapshot 26 Dec 2026. Code and test references are to `main` at `470d076` unless
 | SR-05 | UR-01 | KAN-5 | class | `TicketIdGenerator`, `TicketService.submit` | `TicketIdGeneratorTest`, `TicketSubmissionServiceTest`, IT01, AT01 | G1, G2 | V |
 | SR-06 | UR-02 | KAN-6 | seq-submit | `TicketService.listVisibleTickets/getVisibleTicket`, `GET /api/tickets[/id]` | `TicketVisibilityServiceTest`, IT01, AT01 | G3 | V |
 | SR-07 | UR-02 | KAN-6 | DT-2 | `Ticket.isVisibleTo` | `TicketVisibilityServiceTest`, IT03, AT02, UI journey | G3 | V |
-| SR-08 | UR-05 | KAN-16, KAN-18 | state | `Ticket.startWork/resolve/reopen/close`, `POST /start`, `/resolve`, `/reopen`, `/close` | `TicketResolutionTest`, `TicketStatusApiIntegrationTest` (normal flow only) | H3, H4 | P (not every invalid transition tested; no UI controls) |
+| SR-08 | UR-05 | KAN-16, KAN-18 | state | `Ticket.startWork/resolve/reopen/close`, `POST /start`, `/resolve`, `/reopen`, `/close` | `TicketResolutionTest`, `TicketStatusApiIntegrationTest` (normal flow only), UI journey SC-3 | H3, H4 | P (not every invalid transition tested) |
 | SR-09 | UR-05, UR-06 | KAN-19, KAN-47 | state | `Ticket.validateCreatorAction/validateAssignedTechnicianAction` | `TicketResolutionTest`, `TicketLifecycleClosureTest` | H3, H4 | P (D-06 open; supervisor close not implemented) |
 | SR-10 | UR-08 | KAN-9 | class (Priority) | `Priority`, `Ticket` ctor (`main`) | `TicketCreationTest…SR10`, `TicketSubmissionServiceTest` | H1 | V |
 | SR-11 | UR-05 | KAN-16, KAN-21 | FS-3 | `Ticket.resolve`, `POST /resolve` | `TicketResolutionTest`, `TicketStatusApiIntegrationTest` | H3 | V |

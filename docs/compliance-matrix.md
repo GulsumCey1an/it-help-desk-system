@@ -73,7 +73,7 @@ Assessed 14 Dec 2026 (updated 19:40, after merges and release v0.4.0) against *S
 | 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | 14 PRs approved by another member before merge (#5–#8, #11–#20); #9/#10 post-merge review (Furkan); #3/#4 morning self-merges reported as violations |
 | 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
 | 6.6 | Release tags tied to work and CI | 6 | Verified | Tag v0.4.0 on 00f3d76, release with jar by CI run 49326884625 |
-| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Gülsüm, Furkan, Hatice complete; Rümeysa: meeting, review of PR #22 from her own account (19 Dec); code and tests assigned in KAN-47, not started (26 Dec) |
+| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Gülsüm, Furkan, Hatice complete; Rümeysa: meeting, review of PR #22 from her own account (19 Dec); implementation and tests planned in KAN-47 |
 
 ## §7 TDD and testing
 | # | Requirement | Wk | Status | Evidence / gap |
