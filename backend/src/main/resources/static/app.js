@@ -81,8 +81,21 @@ async function switchUser(id) {
         : state.me.role === 'TECHNICIAN' ? 'Tickets assigned to me' : 'My tickets';
     $('listHint').textContent = isRequester ? 'Tickets you submitted, newest first.'
         : 'Tickets you are permitted to see, newest first.';
+    $('escalateBtn').hidden = state.me.role !== 'SUPERVISOR';
     closeDrawer();
     await loadTickets();
+}
+
+/** CR-01 (KAN-34): supervisor runs the escalation check; the result is the alert to the IT manager. */
+async function runEscalation() {
+    try {
+        const escalated = await api('/api/tickets/escalations', { method: 'POST' });
+        toast(escalated.length === 0 ? 'No ticket needed escalation.'
+            : `Escalated ${escalated.length} ticket(s): ${escalated.map((t) => t.id).join(', ')}`);
+        await loadTickets();
+    } catch (e) {
+        toast(e.message);
+    }
 }
 
 async function loadTickets() {
@@ -107,6 +120,7 @@ async function loadTickets() {
             else if (i === 5) {
                 td.textContent = text;
                 if (t.overdue) { td.append(' '); td.appendChild(badge('Overdue', 'overdue')); }
+                if (t.escalationCount > 0) { td.append(' '); td.appendChild(badge('Escalated', 'escalated')); }
             }
             else td.textContent = text;
             tr.appendChild(td);
@@ -132,6 +146,10 @@ async function openTicket(id) {
     $('dCreated').textContent = formatDate(t.createdAt);
     $('dDeadline').textContent = formatDate(t.slaDeadline);
     if (t.overdue) { $('dDeadline').append(' '); $('dDeadline').appendChild(badge('Overdue', 'overdue')); }
+    if (t.escalationCount > 0) {
+        $('dDeadline').append(' ');
+        $('dDeadline').appendChild(badge(`Escalated ×${t.escalationCount}`, 'escalated'));
+    }
     $('dTech').textContent = t.assignedTechnician ? t.assignedTechnician.fullName : 'Unassigned';
     $('dDescription').textContent = t.description;
 
@@ -248,6 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('userSelect').addEventListener('change', (e) => switchUser(e.target.value));
     document.querySelectorAll('.nav-item').forEach((b) => b.addEventListener('click', () => showView(b.dataset.view)));
     $('newFromList').addEventListener('click', () => showView('new'));
+    $('escalateBtn').addEventListener('click', runEscalation);
     $('cancelNew').addEventListener('click', () => showView('tickets'));
     $('ticketForm').addEventListener('submit', submitTicket);
     $('closeDrawer').addEventListener('click', closeDrawer);

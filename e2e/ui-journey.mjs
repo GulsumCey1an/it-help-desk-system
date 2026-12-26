@@ -21,6 +21,7 @@ try {
   const elifRows = await page.$$eval('#ticketRows tr td:nth-child(7)', (c) => c.map((x) => x.textContent));
   expect(elifRows.length > 0 && elifRows.every((n) => n === 'Elif Demir'), 'requester list contains only own tickets');
   await shot('01-requester-my-tickets');
+  expect(await page.isHidden('#escalateBtn'), 'requester has no escalation button (CR-01)');
 
   await page.click('#navNew');
   await page.fill('#fTitle', '   ');
@@ -47,6 +48,7 @@ try {
   await actAs(20); // Selin, supervisor
   expect((await page.textContent('#listTitle')) === 'All tickets', 'supervisor sees all tickets');
   await shot('04-supervisor-all-tickets');
+  expect(await page.isVisible('#escalateBtn'), 'supervisor can run the escalation check (CR-01)');
   await page.click(`#ticketRows tr[data-id="${newId}"]`);
   await page.waitForSelector('#assignBox:not([hidden])');
   await page.selectOption('#techSelect', '30');
