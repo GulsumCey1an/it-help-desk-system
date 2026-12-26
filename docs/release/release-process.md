@@ -5,8 +5,8 @@ Owner: Furkan Üstüncan. Version 1.0 — 14 Dec 2026.
 ## 1. Integration policy for `main`
 | Rule | How it is enforced |
 |---|---|
-| Every feature/bug-fix change reaches `main` through a pull request | Branch protection (to be enabled by the repository owner, see §4) |
-| At least **1 approving review by a member other than the author** | Branch protection "Require a pull request before merging → 1 approval"; until enabled: team policy, checked at each coordination meeting |
+| Every feature/bug-fix change reaches `main` through a pull request | Branch protection (enabled 14 Dec, see §4) |
+| At least **1 approving review by a member other than the author** | Branch protection "Require a pull request before merging → 1 approval" |
 | CI job `test-and-coverage` must be green | Branch protection "Require status checks to pass" |
 | No force pushes, no deletion of `main` | Branch protection defaults |
 | Emergency exception | Only for a broken `main`; documented in the PR and followed by a review within 24 h |
@@ -36,4 +36,4 @@ Only the owner (admin) can enable it: GitHub → repository → **Settings → B
 - Require status checks to pass: **test-and-coverage**
 - Block force pushes
 
-Status on 14 Dec 2026: **not enabled** (Furkan's account has no admin rights).
+Status: **enabled on 14 Dec 2026** by the repository owner (PR + 1 approval + `test-and-coverage`).
