@@ -14,7 +14,7 @@ IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v0.4.0 docker compose up -d
 # A': build locally from the checked-out revision (jar first, see Dockerfile)
 (cd backend && mvn -B -DskipTests package) && docker compose up -d --build
 # B: jar
-cd backend && mvn -B clean verify && java -jar target/it-helpdesk-backend-0.4.0.jar
+cd backend && mvn -B clean verify && java -jar target/it-helpdesk-backend-0.5.0.jar
 ```
 Open http://localhost:8080 and choose a synthetic user under "Acting as". Data are synthetic; no configuration secrets are needed.
 
@@ -40,4 +40,4 @@ curl -fsS http://localhost:8080/actuator/health && curl -fsS http://localhost:80
 | Date | Activity | Person (not the author) | Result / problems | Improvement made |
 |---|---|---|---|---|
 | — | Independent setup attempt | — | — | — |
-| — | Rollback rehearsal v0.4.0 → previous tag | — | — | — |
+| — | Rollback rehearsal v0.5.0 → v0.4.0 (KAN-38) | — | — | — |

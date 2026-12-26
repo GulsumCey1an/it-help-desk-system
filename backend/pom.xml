@@ -13,7 +13,7 @@
 
     <groupId>com.helpdesk</groupId>
     <artifactId>it-helpdesk-backend</artifactId>
-    <version>0.4.0</version>
+    <version>0.5.0</version>
     <name>IT Help Desk</name>
     <description>IT Help Desk and Service Request Workflow</description>
 
