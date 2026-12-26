@@ -134,4 +134,9 @@ public class TicketService {
         return counts;
     }
 
+
+    /** CR-01 / SR-17 (KAN-34): escalate every overdue ticket and return them as the alert list. (scaffold, KAN-34 red) */
+    public List<Ticket> escalateOverdueTickets(User supervisor) {
+        return List.of();
+    }
 }

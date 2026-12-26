@@ -29,6 +29,8 @@ public class Ticket {
     private String resolutionNote;
     private LocalDateTime resolvedAt;
     private int reopenCount;
+    private int escalationCount;
+    private LocalDateTime lastEscalatedAt;
     private final List<AuditLog> auditLogs = new ArrayList<>();
 
     /**
@@ -235,6 +237,14 @@ public class Ticket {
         boolean awaitingResponse = status == TicketStatus.OPEN || status == TicketStatus.ASSIGNED;
         return awaitingResponse && now.isAfter(slaDeadline);
     }
+
+    /** CR-01 / SR-17 (KAN-34): escalate an overdue ticket. (scaffold, KAN-34 red) */
+    public synchronized boolean escalateIfOverdue(LocalDateTime now, User supervisor) {
+        return false;
+    }
+
+    public int getEscalationCount() { return escalationCount; }
+    public LocalDateTime getLastEscalatedAt() { return lastEscalatedAt; }
 
     /** Visibility rule SR-07 / decision table DT-2. */
     public boolean isVisibleTo(User viewer) {

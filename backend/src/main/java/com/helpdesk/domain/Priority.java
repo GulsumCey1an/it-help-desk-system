@@ -12,4 +12,9 @@ public enum Priority {
     public int getSlaHours() {
         return slaHours;
     }
+
+    /** CR-01: the next higher priority; CRITICAL stays CRITICAL. (scaffold, KAN-34 red) */
+    public Priority next() {
+        return this;
+    }
 }
