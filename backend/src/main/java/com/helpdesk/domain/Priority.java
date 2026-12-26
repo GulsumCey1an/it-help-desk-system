@@ -13,8 +13,8 @@ public enum Priority {
         return slaHours;
     }
 
-    /** CR-01: the next higher priority; CRITICAL stays CRITICAL. (scaffold, KAN-34 red) */
+    /** CR-01: the next higher priority; CRITICAL stays CRITICAL. */
     public Priority next() {
-        return this;
+        return this == CRITICAL ? CRITICAL : values()[ordinal() + 1];
     }
 }
