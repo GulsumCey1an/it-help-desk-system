@@ -43,7 +43,7 @@ Assessed 14 Dec 2026 (updated 19:40, after merges and release v0.4.0) against *S
 | 3.10 | Acceptance criteria for every implemented item | 2 | Verified | SRS §5.7 + Jira |
 | 3.11 | Validation with client/role-player; issues and decisions recorded | 2 | Verified | V-1 internal, V-2 role-player (validation-log.md) |
 | 3.12 | Change log from first baseline | 3 | Verified | `change-log.md` |
-| 3.13 | ≥2 meaningful changes, one affecting implemented rule | 4–6 | Partial | CR-02 approved and implemented on an implemented rule (PR #18); CR-01 approved, implementation pending (KAN-34) |
+| 3.13 | ≥2 meaningful changes, one affecting implemented rule | 4–6 | Partial | CR-02 approved and implemented on an implemented rule (PR #18); CR-01 approved and implemented test-first, PR #27 waiting for review (KAN-34) |
 
 ## §4 Requirements document and UML
 | # | Requirement | Wk | Status | Evidence / gap |
@@ -73,7 +73,7 @@ Assessed 14 Dec 2026 (updated 19:40, after merges and release v0.4.0) against *S
 | 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | 14 PRs approved by another member before merge (#5–#8, #11–#20); #9/#10 post-merge review (Furkan); #3/#4 morning self-merges reported as violations |
 | 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
 | 6.6 | Release tags tied to work and CI | 6 | Verified | Tag v0.4.0 on 00f3d76, release with jar by CI run 49326884625 |
-| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Gülsüm, Furkan, Hatice complete; Rümeysa: review of PR #18 (via Gülsüm's account) and meeting; code/tests in KAN-47 — computer out of service (see contribution records) |
+| 6.7 | Every student: requirements, tests, implementation, review | 6 | Partial | Gülsüm, Furkan, Hatice complete; Rümeysa: meeting, review of PR #22 from her own account (19 Dec); code and tests assigned in KAN-47, not started (26 Dec) |
 
 ## §7 TDD and testing
 | # | Requirement | Wk | Status | Evidence / gap |

@@ -17,3 +17,8 @@ Course rule: record purpose and important outputs adopted from generative AI; ve
 | 2026-12-14 17:00–19:40 | Gülsüm, Furkan, Rümeysa | Claude | Step-by-step GitHub UI guidance for Gülsüm; drafting of Gülsüm's review texts (PR #11, #14–#16, #18–#20) and of Rümeysa's review comment on PR #18; D-10 release-job fix (PR #20); Jira board reconciliation (18 items to Done, 4 kept in Review with reasons); updated evidence documents and week-3 report v2 | PR #20, this docs PR, Jira KAN changelog 19:16 | Review texts were read and submitted by the members themselves in the GitHub UI (Rümeysa's from Gülsüm's account in her presence, as stated in the text); the earlier statement in this log that peer reviews were not written by the assistant applies only to the period before 16:25. Merges, branch protection and release were done by Gülsüm in the GitHub UI. Report figures taken from CI run 49326884625 and the Jira changelog. |
 
 Record further assistance and actual verification here. Do not mark pending reviews as completed.
+
+## Final phase
+| Date | Member | Tool | Purpose | Output adopted | Verification / corrections |
+|---|---|---|---|---|---|
+| 2026-12-26 | Gülsüm | Claude | Check of course guide against repository and Jira; quick start, SR-17/DT-3 text, scenario corrections; update of traceability, compliance and contribution records | `README.md` and the documents changed in the same pull request | Statuses checked against `main` at `470d076` and the GitHub review history; to be read by Gülsüm and reviewed by another member |
