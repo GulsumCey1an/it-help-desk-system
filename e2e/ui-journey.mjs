@@ -66,6 +66,39 @@ try {
   const mertIds = await page.$$eval('#ticketRows tr', (r) => r.map((x) => x.dataset.id));
   expect(mertIds.includes(newId), 'technician sees the ticket assigned to him');
   await shot('07-technician-assigned-tickets');
+
+  // SC-3 through the browser: start, resolve, reopen, resolve again, close (SR-08, SR-09, SR-11, SR-12).
+  const open = async (user) => { await actAs(user); await page.click(`#ticketRows tr[data-id="${newId}"]`); await page.waitForSelector('#drawer:not([hidden])'); };
+  const waitStatus = (label) => page.waitForFunction((l) => document.querySelector('#dBadges').textContent.includes(l), label, { timeout: 5000 });
+  const startAndResolve = async (note) => {
+    await open(30);
+    await page.click('#startBtn', { timeout: 5000 });
+    await waitStatus('In progress');
+    await page.fill('#resolutionNote', note);
+    await page.click('#resolveBtn');
+  };
+  await startAndResolve('fixed');
+  await page.waitForSelector('#statusError:not([hidden])');
+  expect((await page.textContent('#dBadges')).includes('In progress'), 'short resolution note is refused, ticket stays In progress');
+  await page.fill('#resolutionNote', 'Replaced HDMI cable and tested output');
+  await page.click('#resolveBtn');
+  await waitStatus('Resolved');
+  expect((await page.textContent('#dResolution')).includes('Replaced HDMI cable'), 'resolution note is shown');
+  expect(!(await page.isVisible('#reopenBtn')) && !(await page.isVisible('#closeTicketBtn')), 'technician cannot reopen or close');
+  await shot('09-technician-resolved');
+
+  await open(10);
+  expect(!(await page.isVisible('#startBtn')) && !(await page.isVisible('#resolveBtn')), 'requester cannot start or resolve');
+  await page.click('#reopenBtn');
+  await waitStatus('Reopened');
+  expect(true, 'requester reopened the ticket');
+  await startAndResolve('Replaced the projector input board');
+  await waitStatus('Resolved');
+  await open(10);
+  await page.click('#closeTicketBtn');
+  await waitStatus('Closed');
+  expect(!(await page.isVisible('#statusBox')), 'closed ticket offers no further status action');
+  await shot('10-requester-closed');
   console.log('UI journey passed');
 } catch (e) {
   await page.screenshot({ path: `${out}/failure.png` });

@@ -159,6 +159,8 @@ async function openTicket(id) {
         });
     }
 
+    showStatusActions(t);
+
     const audit = $('dAudit');
     audit.innerHTML = '';
     t.auditTrail.forEach((entry) => {
@@ -201,6 +203,41 @@ async function submitTicket(event) {
         await loadTickets();
         await openTicket(created.id);
         toast(`Ticket ${created.id} submitted`);
+    } catch (e) {
+        errorBox.textContent = e.message;
+        errorBox.hidden = false;
+    }
+}
+
+/** SR-08, SR-09: offer only the status actions the current user may take; the server checks them again. */
+function showStatusActions(t) {
+    const isAssignee = state.me.role === 'TECHNICIAN' && t.assignedTechnician && t.assignedTechnician.id === state.me.id;
+    const isRequester = t.requester.id === state.me.id;
+    const canStart = isAssignee && (t.status === 'ASSIGNED' || t.status === 'REOPENED');
+    const canResolve = isAssignee && t.status === 'IN_PROGRESS';
+    const canCloseOrReopen = isRequester && t.status === 'RESOLVED';
+    $('startBtn').hidden = !canStart;
+    $('resolveBtn').hidden = !canResolve;
+    $('resolutionField').hidden = !canResolve;
+    $('resolutionNote').value = '';
+    $('closeTicketBtn').hidden = !canCloseOrReopen;
+    $('reopenBtn').hidden = !canCloseOrReopen;
+    $('statusError').hidden = true;
+    $('statusBox').hidden = !(canStart || canResolve || canCloseOrReopen);
+    $('resolutionInfo').hidden = !t.resolutionNote;
+    $('dResolution').textContent = t.resolutionNote || '';
+}
+
+async function changeStatus(action, body) {
+    const errorBox = $('statusError');
+    errorBox.hidden = true;
+    try {
+        const updated = await api(`/api/tickets/${encodeURIComponent(state.selectedId)}/${action}`, {
+            method: 'POST', body: body ? JSON.stringify(body) : undefined,
+        });
+        await loadTickets();
+        await openTicket(updated.id);
+        toast(`${updated.id} is now ${STATUS_LABEL[updated.status]}`);
     } catch (e) {
         errorBox.textContent = e.message;
         errorBox.hidden = false;
@@ -253,5 +290,9 @@ document.addEventListener('DOMContentLoaded', () => {
     $('closeDrawer').addEventListener('click', closeDrawer);
     $('assignBtn').addEventListener('click', assignSelected);
     $('classifyBtn').addEventListener('click', classifySelected);
+    $('startBtn').addEventListener('click', () => changeStatus('start'));
+    $('resolveBtn').addEventListener('click', () => changeStatus('resolve', { resolutionNote: $('resolutionNote').value }));
+    $('reopenBtn').addEventListener('click', () => changeStatus('reopen'));
+    $('closeTicketBtn').addEventListener('click', () => changeStatus('close'));
     loadUsers().catch((e) => toast(e.message));
 });

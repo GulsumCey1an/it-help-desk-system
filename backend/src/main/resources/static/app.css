@@ -86,6 +86,10 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #b2ccff; border-c
 .assign { padding: 14px; margin-top: 18px; }
 .assign h3 { margin-top: 0; }
 .assign select { flex: 1; }
+#resolutionField { display: block; margin-bottom: 10px; }
+#resolutionField[hidden] { display: none; }
+#resolutionNote { width: 100%; box-sizing: border-box; }
+.status-actions .btn[hidden] { display: none; }
 .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
 .timeline li { padding: 0 0 14px 14px; position: relative; }
 .timeline li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); position: absolute; left: -5px; top: 5px; }
