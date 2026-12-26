@@ -86,7 +86,13 @@ async function switchUser(id) {
 }
 
 async function loadTickets() {
-    state.tickets = await api('/api/tickets');
+    const params = new URLSearchParams();
+    const status = $('filterStatus').value;
+    const priority = $('filterPriority').value;
+    if (status) params.set('status', status);
+    if (priority) params.set('priority', priority);
+    const query = params.toString();
+    state.tickets = await api(query ? `/api/tickets?${query}` : '/api/tickets');
     const rows = $('ticketRows');
     rows.innerHTML = '';
     for (const t of state.tickets) {
@@ -254,4 +260,11 @@ document.addEventListener('DOMContentLoaded', () => {
     $('assignBtn').addEventListener('click', assignSelected);
     $('classifyBtn').addEventListener('click', classifySelected);
     loadUsers().catch((e) => toast(e.message));
+    $('filterStatus').addEventListener('change', () => loadTickets().catch((e) => toast(e.message)));
+    $('filterPriority').addEventListener('change', () => loadTickets().catch((e) => toast(e.message)));
+    $('clearFiltersBtn').addEventListener('click', () => {
+        $('filterStatus').value = '';
+        $('filterPriority').value = '';
+        loadTickets().catch((e) => toast(e.message));
+    });
 });

@@ -43,6 +43,16 @@ public class TicketService {
                 .sorted(Comparator.comparing(Ticket::getCreatedAt).thenComparing(Ticket::getId).reversed())
                 .toList();
     }
+    /** KAN-27: tickets the viewer may see, optionally filtered by status and/or priority, newest first. */
+    public List<Ticket> listVisibleTickets(User viewer, TicketStatus status, Priority priority) {
+        Objects.requireNonNull(viewer, "viewer is required");
+        return repository.findAll().stream()
+                .filter(ticket -> ticket.isVisibleTo(viewer))
+                .filter(ticket -> status == null || ticket.getStatus() == status)
+                .filter(ticket -> priority == null || ticket.getPriority() == priority)
+                .sorted(Comparator.comparing(Ticket::getCreatedAt).thenComparing(Ticket::getId).reversed())
+                .toList();
+    }
 
     /** SR-06, SR-07: one ticket, if the viewer may see it (decision table DT-2). */
     public Ticket getVisibleTicket(User viewer, String ticketId) {

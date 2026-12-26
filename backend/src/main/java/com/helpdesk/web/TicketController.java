@@ -1,5 +1,5 @@
 package com.helpdesk.web;
-
+import org.springframework.web.bind.annotation.RequestParam;
 import com.helpdesk.domain.TicketStatus;
 import com.helpdesk.domain.User;
 import com.helpdesk.service.TicketService;
@@ -47,12 +47,15 @@ public class TicketController {
                 request.category(), request.priority()));
     }
 
-    /** SR-06, SR-07. */
-    @GetMapping
-    public List<TicketSummary> list(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
-        return tickets.listVisibleTickets(currentUser.resolve(userId)).stream()
-                .map(t -> TicketSummary.of(t, tickets.isOverdue(t))).toList();
-    }
+    /** SR-06, SR-07, KAN-27. */
+ @GetMapping
+ public List<TicketSummary> list(
+         @RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,
+         @RequestParam(required = false) TicketStatus status,
+         @RequestParam(required = false) Priority priority) {
+     return tickets.listVisibleTickets(currentUser.resolve(userId), status, priority).stream()
+             .map(t -> TicketSummary.of(t, tickets.isOverdue(t))).toList();
+ }
     /** KAN-26: returns ticket counts grouped by priority for dashboard monitoring. */
     @GetMapping("/counts-by-priority")
     public Map<Priority, Long> countsByPriority(
