@@ -127,7 +127,7 @@ public class Ticket {
 
     private void validateCreatorAction(User requester, LocalDateTime timestamp) {
         if (requester == null || !requester.equals(this.creator)) {
-            throw new IllegalStateException("Only the ticket creator can reopen or close this ticket");
+            throw new PermissionDeniedException("Only the ticket creator can reopen or close this ticket");
         }
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp is required");
@@ -136,7 +136,7 @@ public class Ticket {
 
     private void validateAssignedTechnicianAction(User technician, LocalDateTime timestamp) {
         if (technician == null || !technician.equals(this.assignedTechnician)) {
-            throw new IllegalStateException("Only the assigned technician can update or resolve this ticket");
+            throw new PermissionDeniedException("Only the assigned technician can update or resolve this ticket");
         }
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp is required");
