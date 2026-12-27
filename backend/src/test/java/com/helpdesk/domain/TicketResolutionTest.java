@@ -46,7 +46,7 @@ class TicketResolutionTest {
         ticket.startWork(tech1, now.plusMinutes(15));
 
         // Wrong technician cannot resolve
-        assertThrows(IllegalStateException.class, () ->
+        assertThrows(PermissionDeniedException.class, () ->
             ticket.resolve("Reconfigured mail profile", tech2, now.plusMinutes(30))
         );
 

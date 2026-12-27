@@ -51,7 +51,7 @@ class TicketLifecycleClosureTest {
         expiredTicket.resolve("Cleared rollers and tested print", technician, now.plusHours(1));
 
         // KAN-19: Only creator may reopen or close
-        assertThrows(IllegalStateException.class, () ->
+        assertThrows(PermissionDeniedException.class, () ->
             expiredTicket.reopen(otherUser, now.plusHours(2))
         );
 
