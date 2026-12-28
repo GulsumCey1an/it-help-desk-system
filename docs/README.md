@@ -37,6 +37,6 @@ Status: **week 3 (14 Dec 2026, 19:40)** — release **v0.4.0** (tag on `00f3d76`
 ```
 cd backend
 mvn clean verify          # build + all tests + coverage report (target/site/jacoco)
-java -jar target/it-helpdesk-backend-0.4.0.jar
+java -jar target/it-helpdesk-backend-0.5.0.jar
 # open http://localhost:8080 and choose a synthetic user in "Acting as"
 ```
