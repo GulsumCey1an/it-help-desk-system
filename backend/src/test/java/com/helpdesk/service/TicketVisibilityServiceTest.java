@@ -9,7 +9,7 @@ import com.helpdesk.domain.User;
 import com.helpdesk.persistence.InMemoryTicketRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
+import com.helpdesk.domain.TicketStatus;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -85,5 +85,23 @@ class TicketVisibilityServiceTest {
     @Test
     void unknownTicketIdIsReportedAsNotFound() {
         assertThrows(TicketNotFoundException.class, () -> service.getVisibleTicket(selin, "HD-999999"));
+    }
+    @Test
+    void filtersVisibleTicketsByStatusPriorityAndBothNewestFirst_KAN27() {
+        canTicket.assignTo(mert, selin, clock.instant().atZone(clock.getZone()).toLocalDateTime());
+
+        List<Ticket> openOnly = service.listVisibleTickets(selin, TicketStatus.OPEN, null);
+        assertEquals(List.of(elifSecond.getId(), elifFirst.getId()),
+                openOnly.stream().map(Ticket::getId).toList());
+
+        List<Ticket> highOnly = service.listVisibleTickets(selin, null, Priority.HIGH);
+        assertEquals(List.of(elifSecond.getId()),
+                highOnly.stream().map(Ticket::getId).toList());
+
+        List<Ticket> openAndMedium = service.listVisibleTickets(selin, TicketStatus.OPEN, Priority.MEDIUM);
+        assertEquals(List.of(elifFirst.getId()),
+                openAndMedium.stream().map(Ticket::getId).toList());
+
+        assertTrue(service.listVisibleTickets(selin, TicketStatus.ASSIGNED, Priority.HIGH).isEmpty());
     }
 }
