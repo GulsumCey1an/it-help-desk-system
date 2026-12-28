@@ -12,4 +12,9 @@ public enum Priority {
     public int getSlaHours() {
         return slaHours;
     }
+
+    /** CR-01: the next higher priority; CRITICAL stays CRITICAL. */
+    public Priority next() {
+        return this == CRITICAL ? CRITICAL : values()[ordinal() + 1];
+    }
 }

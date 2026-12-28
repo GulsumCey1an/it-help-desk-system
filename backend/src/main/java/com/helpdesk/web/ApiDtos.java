@@ -35,11 +35,11 @@ public final class ApiDtos {
 
     public record TicketSummary(String id, String title, String category, Priority priority, TicketStatus status,
                                 LocalDateTime createdAt, LocalDateTime slaDeadline, boolean overdue,
-                                UserView requester, UserView assignedTechnician) {
+                                UserView requester, UserView assignedTechnician, int escalationCount) {
         static TicketSummary of(Ticket t, boolean overdue) {
             return new TicketSummary(t.getId(), t.getTitle(), t.getCategory(), t.getPriority(), t.getStatus(),
                     t.getCreatedAt(), t.getSlaDeadline(), overdue, UserView.of(t.getCreator()),
-                    UserView.of(t.getAssignedTechnician()));
+                    UserView.of(t.getAssignedTechnician()), t.getEscalationCount());
         }
     }
 
@@ -54,12 +54,12 @@ public final class ApiDtos {
     public record TicketDetails(String id, String title, String description, String category, Priority priority,
                                 TicketStatus status, LocalDateTime createdAt, LocalDateTime slaDeadline, boolean overdue,
                                 UserView requester, UserView assignedTechnician, String resolutionNote,
-                                int reopenCount, List<AuditEntry> auditTrail) {
+                                int reopenCount, int escalationCount, List<AuditEntry> auditTrail) {
         static TicketDetails of(Ticket t, boolean overdue) {
             return new TicketDetails(t.getId(), t.getTitle(), t.getDescription(), t.getCategory(), t.getPriority(),
                     t.getStatus(), t.getCreatedAt(), t.getSlaDeadline(), overdue, UserView.of(t.getCreator()),
                     UserView.of(t.getAssignedTechnician()), t.getResolutionNote(), t.getReopenCount(),
-                    t.getAuditLogs().stream().map(AuditEntry::of).toList());
+                    t.getEscalationCount(), t.getAuditLogs().stream().map(AuditEntry::of).toList());
         }
     }
 

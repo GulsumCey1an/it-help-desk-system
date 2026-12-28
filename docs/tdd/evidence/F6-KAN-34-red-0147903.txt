@@ -1,0 +1,31 @@
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.503 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.domain.TicketResolutionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in com.helpdesk.domain.TicketReassignmentTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.helpdesk.domain.TicketClassificationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.domain.TicketCreationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.helpdesk.domain.TicketAssignmentTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketSlaOverdueTest
+[ERROR] Tests run: 7, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.024 s <<< FAILURE! -- in com.helpdesk.domain.TicketEscalationTest
+[ERROR] com.helpdesk.domain.TicketEscalationTest.priorityIsRaisedOneLevelAtATime_CR01 -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <MEDIUM> but was: <LOW>
+[ERROR] com.helpdesk.domain.TicketEscalationTest.criticalTicketIsNotEscalatedAtTheDeadlineButOneMinuteLater_CR01 -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+[ERROR] com.helpdesk.domain.TicketEscalationTest.sameBreachIsNotEscalatedTwice_CR01 -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+[ERROR] com.helpdesk.domain.TicketEscalationTest.onlyASupervisorCanRunEscalation_ticketUnchanged_CR01 -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected com.helpdesk.domain.PermissionDeniedException to be thrown, but nothing was thrown.
+[ERROR] com.helpdesk.domain.TicketEscalationTest.assignedTicketAfterTheDeadlineIsEscalated_CR01_CR02 -- Time elapsed: 0 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+[ERROR] com.helpdesk.domain.TicketEscalationTest.nonCriticalPriorityIsRaisedOneLevelAndGetsANewResponseWindow_CR01 -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.302 s -- in com.helpdesk.web.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.333 s -- in com.helpdesk.web.TicketStatusApiIntegrationTest
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.421 s <<< FAILURE! -- in com.helpdesk.web.TicketEscalationApiTest
+[ERROR] com.helpdesk.web.TicketEscalationApiTest.IT11_supervisorEscalationRaisesPriorityAndIsVisibleInTheTicket_CR01 -- Time elapsed: 0.023 s <<< FAILURE!
+[ERROR] com.helpdesk.web.TicketEscalationApiTest.IT12_endUserCannotRunTheEscalationCheck_CR01 -- Time elapsed: 0.018 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.822 s -- in com.helpdesk.web.PerformanceNfr01Test

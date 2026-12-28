@@ -69,6 +69,13 @@ public class TicketController {
         return tickets.countTicketsByStatus();
     }
 
+    /** CR-01 / SR-17 (KAN-34): run the escalation check; returns the escalated tickets (alert to the IT manager). */
+    @PostMapping("/escalations")
+    public List<TicketSummary> escalate(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
+        return tickets.escalateOverdueTickets(currentUser.resolve(userId)).stream()
+                .map(t -> TicketSummary.of(t, tickets.isOverdue(t))).toList();
+    }
+
     /** SR-06, SR-07. */
     @GetMapping("/{id}")
     public TicketDetails details(@RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId,

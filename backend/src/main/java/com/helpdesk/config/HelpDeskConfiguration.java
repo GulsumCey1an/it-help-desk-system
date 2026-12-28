@@ -3,6 +3,8 @@ package com.helpdesk.config;
 import com.helpdesk.domain.TicketIdGenerator;
 import com.helpdesk.persistence.InMemoryTicketRepository;
 import com.helpdesk.persistence.InMemoryUserDirectory;
+import com.helpdesk.service.EscalationAlertJob;
+import com.helpdesk.service.EscalationAlertSink;
 import com.helpdesk.service.TicketRepository;
 import com.helpdesk.service.TicketService;
 import com.helpdesk.service.UserDirectory;
@@ -40,5 +42,17 @@ public class HelpDeskConfiguration {
     @Bean
     public TicketService ticketService(TicketRepository repository, TicketIdGenerator idGenerator, Clock clock) {
         return new TicketService(repository, idGenerator, clock);
+    }
+
+    /** CR-01 (KAN-34): alert channel for escalations (log; e-mail out of scope). */
+    @Bean
+    public EscalationAlertSink escalationAlertSink() {
+        return new LoggingEscalationAlertSink();
+    }
+
+    /** CR-01 (KAN-34): automatic escalation check, run by {@link EscalationScheduler}. */
+    @Bean
+    public EscalationAlertJob escalationAlertJob(TicketService tickets, UserDirectory users, EscalationAlertSink sink) {
+        return new EscalationAlertJob(tickets, users, sink);
     }
 }

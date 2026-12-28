@@ -2,6 +2,7 @@ package com.helpdesk.service;
 
 import com.helpdesk.domain.PermissionDeniedException;
 import com.helpdesk.domain.Priority;
+import com.helpdesk.domain.Role;
 import com.helpdesk.domain.Ticket;
 import com.helpdesk.domain.TicketIdGenerator;
 import com.helpdesk.domain.User;
@@ -13,6 +14,7 @@ import java.time.Clock;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Objects;
 
 /** Application service for the ticket workflow. */
@@ -134,4 +136,19 @@ public class TicketService {
         return counts;
     }
 
+
+    /** CR-01 / SR-17 (KAN-34): escalate every overdue ticket and return them as the alert list for the IT manager. */
+    public List<Ticket> escalateOverdueTickets(User supervisor) {
+        if (supervisor == null || supervisor.getRole() != Role.SUPERVISOR) {
+            throw new PermissionDeniedException("Only a supervisor (IT manager) can run the escalation check");
+        }
+        LocalDateTime now = LocalDateTime.now(clock);
+        List<Ticket> escalated = new ArrayList<>();
+        for (Ticket ticket : repository.findAll()) {
+            if (ticket.escalateIfOverdue(now, supervisor)) {
+                escalated.add(repository.save(ticket));
+            }
+        }
+        return escalated;
+    }
 }

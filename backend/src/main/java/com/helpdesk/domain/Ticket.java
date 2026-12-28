@@ -29,6 +29,8 @@ public class Ticket {
     private String resolutionNote;
     private LocalDateTime resolvedAt;
     private int reopenCount;
+    private int escalationCount;
+    private LocalDateTime lastEscalatedAt;
     private final List<AuditLog> auditLogs = new ArrayList<>();
 
     /**
@@ -235,6 +237,40 @@ public class Ticket {
         boolean awaitingResponse = status == TicketStatus.OPEN || status == TicketStatus.ASSIGNED;
         return awaitingResponse && now.isAfter(slaDeadline);
     }
+
+    /**
+     * CR-01 / SR-17 (KAN-34): if the ticket is overdue (SR-15), escalate it: the IT manager is alerted
+     * (audit entry, returned by the escalation run) and a non-critical priority is raised one level.
+     * The (raised) priority starts a new response window from the escalation time, so the same breach
+     * is escalated only once; a ticket that is still not started after the new deadline escalates again.
+     *
+     * @return true if the ticket was escalated
+     */
+    public synchronized boolean escalateIfOverdue(LocalDateTime now, User supervisor) {
+        if (supervisor == null || supervisor.getRole() != Role.SUPERVISOR) {
+            throw new PermissionDeniedException("Only a supervisor (IT manager) can run the escalation check");
+        }
+        if (now == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
+        if (!isOverdue(now)) {
+            return false;
+        }
+        Priority before = this.priority;
+        this.priority = before.next();
+        this.slaDeadline = now.plusHours(this.priority.getSlaHours());
+        this.escalationCount++;
+        this.lastEscalatedAt = now;
+        String change = before == this.priority
+                ? "priority stays " + before
+                : "priority " + before + " -> " + this.priority;
+        this.auditLogs.add(new AuditLog(this.status, this.status, supervisor, now,
+                "Escalated: response deadline missed; " + change + "; IT manager alerted"));
+        return true;
+    }
+
+    public int getEscalationCount() { return escalationCount; }
+    public LocalDateTime getLastEscalatedAt() { return lastEscalatedAt; }
 
     /** Visibility rule SR-07 / decision table DT-2. */
     public boolean isVisibleTo(User viewer) {
