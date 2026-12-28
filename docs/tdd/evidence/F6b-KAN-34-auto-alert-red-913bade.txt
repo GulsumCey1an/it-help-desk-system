@@ -1,0 +1,38 @@
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.948 s -- in com.helpdesk.persistence.JdbcTicketRepositoryIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.061 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.helpdesk.domain.TicketResolutionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.helpdesk.domain.TicketReassignmentTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.domain.TicketClassificationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.domain.TicketCreationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.helpdesk.domain.TicketAssignmentTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.helpdesk.domain.TicketSlaOverdueTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.helpdesk.domain.TicketEscalationTest
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'com.helpdesk.web.EscalationSchedulerConfigTest': Unsatisfied dependency expressed through field 'scheduler': No qualifying bean of type 'com.helpdesk.config.EscalationScheduler' available: expected at le
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.helpdesk.config.EscalationScheduler' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.373 s <<< FAILURE! -- in com.helpdesk.web.EscalationSchedulerConfigTest
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'com.helpdesk.web.EscalationSchedulerConfigTest': Unsatisfied dependency expressed through field 'scheduler': No qualifying bean of type 'com.helpdesk.config.EscalationScheduler' available: expected at le
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'com.helpdesk.config.EscalationScheduler' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.460 s -- in com.helpdesk.web.HealthEndpointTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.374 s -- in com.helpdesk.web.TicketStatusApiIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.743 s -- in com.helpdesk.web.TicketEscalationApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.273 s -- in com.helpdesk.web.PerformanceNfr01Test
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.471 s -- in com.helpdesk.web.TicketApiIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.helpdesk.web.TicketPriorityCountApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.helpdesk.web.TicketStatusCountApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.258 s -- in com.helpdesk.web.TicketOverdueApiTest
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.009 s <<< FAILURE! -- in com.helpdesk.service.EscalationAlertJobTest
+[ERROR] com.helpdesk.service.EscalationAlertJobTest.overdueTicketIsEscalatedAutomaticallyAndTheItManagerIsAlertedOnce_CR01 -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <[HD-000001]> but was: <[]>
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.helpdesk.service.TicketOverdueServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.helpdesk.service.TicketEscalationServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+[ERROR]   EscalationAlertJobTest.overdueTicketIsEscalatedAutomaticallyAndTheItManagerIsAlertedOnce_CR01:50 expected: <[HD-000001]> but was: <[]>
+[ERROR]   EscalationSchedulerConfigTest.escalationCheckIsScheduledAndRunsWithoutOverdueTickets_CR01 » UnsatisfiedDependency Error creating bean with name 'com.helpdesk.web.EscalationSchedulerConfigTest': Unsatisfied dependency expressed through field 'scheduler': No qualifying bean of type 'com.hel
+[ERROR] Tests run: 80, Failures: 1, Errors: 1, Skipped: 0
+[INFO] BUILD FAILURE

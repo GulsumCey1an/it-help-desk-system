@@ -1,0 +1,38 @@
+COVERAGE ALL                          lines  93.9% (521/555)  branches  75.9% (151/199)
+COVERAGE CORE(domain+service)         lines  95.8% (276/288)  branches  81.0% (111/137)
+COVERAGE com.helpdesk                 lines  33.3% (1/3)  branches   0.0% (0/0)
+COVERAGE com.helpdesk.config          lines  87.1% (27/31)  branches   0.0% (0/0)
+COVERAGE com.helpdesk.domain          lines  94.3% (199/211)  branches  78.6% (92/117)
+COVERAGE com.helpdesk.persistence     lines  95.6% (131/137)  branches  70.6% (24/34)
+COVERAGE com.helpdesk.service         lines 100.0% (77/77)  branches  95.0% (19/20)
+COVERAGE com.helpdesk.web             lines  89.6% (86/96)  branches  57.1% (16/28)
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.helpdesk.service.TicketOverdueServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.web.TicketPriorityCountApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in com.helpdesk.web.TicketStatusApiIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.261 s -- in com.helpdesk.web.EscalationSchedulerConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.343 s -- in com.helpdesk.web.TicketStatusCountApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.359 s -- in com.helpdesk.web.TicketOverdueApiTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.475 s -- in com.helpdesk.web.PerformanceNfr01Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.helpdesk.domain.TicketCreationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.helpdesk.domain.TicketAssignmentTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.domain.TicketLifecycleClosureTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.helpdesk.domain.TicketValidationBoundaryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.domain.TicketResolutionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.helpdesk.service.TicketEscalationServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.helpdesk.domain.TicketIdGeneratorTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.helpdesk.service.EscalationAlertJobTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in com.helpdesk.web.HealthEndpointTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.328 s -- in com.helpdesk.web.TicketEscalationApiTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.helpdesk.service.TicketAssignmentServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in com.helpdesk.service.TicketSubmissionServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.135 s -- in com.helpdesk.persistence.JdbcTicketRepositoryIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.219 s -- in com.helpdesk.acceptance.TicketWorkflowAcceptanceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.helpdesk.domain.TicketAssignmentPreconditionTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.helpdesk.domain.TicketSlaOverdueTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.domain.TicketClassificationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.helpdesk.domain.TicketReassignmentTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in com.helpdesk.service.TicketVisibilityServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.helpdesk.domain.TicketEscalationTest
+[INFO] Tests run: 80, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.285 s -- in com.helpdesk.web.TicketApiIntegrationTest
