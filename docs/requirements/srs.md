@@ -293,11 +293,11 @@ States: `OPEN`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, `REOPENED`, `CLOSED` (ter
 ---
 
 ## 7. Architecture (summary)
-Layers: browser UI (static HTML/JS) → REST controllers → application service (`TicketService`) → domain model (`Ticket`, `User`, `AuditLog`, enums) → repository interface (in-memory implementation in the week-3 increment; relational persistence planned). Identity is simulated by an `X-User-Id` header selecting a synthetic user.
+Layers: browser UI (static HTML/JS) → REST controllers → application service (`TicketService`) → domain model (`Ticket`, `User`, `AuditLog`, enums) → repository interface (in memory by default; H2 database file with the `database` profile, used by Docker Compose). Identity is simulated by an `X-User-Id` header selecting a synthetic user.
 
 Decisions and trade-offs:
 1. **Rich domain model with framework-free rules.** Business rules live in `com.helpdesk.domain` with no Spring dependency, so TDD cycles run in milliseconds and the rules are reusable from any interface. Trade-off: mapping code is needed when persistence is added.
-2. **In-memory repository behind an interface for the first increment.** Delivers an end-to-end workflow quickly; persistence is an isolated later change. Trade-off: data is lost on restart (seeded synthetic data is recreated); recorded as limitation L-1.
+2. **In-memory repository behind an interface for the first increment.** Delivers an end-to-end workflow quickly; persistence is an isolated later change. Trade-off: data is lost on restart (seeded synthetic data is recreated); recorded as limitation L-1. Since 29 Dec the `database` profile (KAN-40) removes L-1; changes to stored tickets run one at a time, so the application is limited to one instance.
 3. **Simulated identity instead of real authentication.** Avoids handling real credentials (NFR-07) and keeps scope narrow; authorization rules are still enforced server-side. Trade-off: not suitable for production.
 4. **Controlled clock (`java.time.Clock`) injected into the service.** Makes SLA and reopen-window rules testable at exact boundaries.
 

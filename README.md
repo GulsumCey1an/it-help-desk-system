@@ -24,7 +24,7 @@ Open http://localhost:8080 and choose a synthetic user under "Acting as":
 Running from source, health check and rollback: [setup and rollback guide](docs/release/setup-and-rollback-guide.md).
 
 ## Known limitations
-- Tickets are kept in memory; a restart restores the synthetic demo data. The H2/JDBC adapter is tested but not yet used by the running application.
+- With Docker Compose tickets are kept in a database volume. The jar alone keeps them in memory unless it is started with the `database` profile. The database is a single H2 file for one application instance.
 - The escalation alert is written to the application log; e-mail is out of scope.
 - Identity is simulated with an `X-User-Id` header; there is no real login.
 

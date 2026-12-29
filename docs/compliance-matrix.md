@@ -79,13 +79,13 @@ Assessed 29 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
 | 7.1 | Core rules developed test-first | 2 | Verified | `tdd/tdd-evidence.md` |
-| 7.2 | ≥5 documented cycles; every student ≥1 | 6 | Verified | 21 cycles from all four members |
+| 7.2 | ≥5 documented cycles; every student ≥1 | 6 | Verified | 22 cycles from all four members |
 | 7.3 | Each cycle: ID, test, Red rev + failure, Green rev + pass, Refactor | 2 | Verified | `tdd/tdd-evidence.md` with CI links |
 | 7.4 | Red revisions preserved | 2 | Verified | Retained branches `feature/*-tdd-red-evidence` |
 | 7.5 | Valid, invalid, boundary, authorization, state transitions covered | 3 | Verified | `TicketTransitionMatrixTest` covers all 30 status/operation pairs; 403 checks through the API (IT13); D-06 and D-07 fixed test-first (KAN-47) |
-| 7.6 | ≥3 integration tests | 3 | Verified | IT01–IT15, health, counts, persistence, NFR-01 |
+| 7.6 | ≥3 integration tests | 3 | Verified | IT01–IT17, health, counts, persistence, NFR-01 |
 | 7.7 | ≥3 acceptance scenarios | 3 | Verified | AT01–AT03 + UI journey |
-| 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 96.7 % lines core (domain + service, 297/307), gate enforced |
+| 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 96.8 % lines core (domain + service, 300/310), gate enforced |
 | 7.9 | Controlled fault injection | 5 | Verified | `quality/fault-injection.md` (KAN-43): one fault detected, one missed and covered by a new boundary test |
 | 7.10 | Requirement change through tests + regression | 4 | Verified | CR-02 (PR #18), CR-01 (PR #27), full regression each time |
 

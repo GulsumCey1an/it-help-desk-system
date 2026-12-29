@@ -42,9 +42,17 @@ curl -fsS http://localhost:8080/actuator/health && curl -fsS http://localhost:80
 ```
 Without Docker (released jars): stop the running version with **Ctrl+C** (port 8080 must be free), then start the previous jar **from the folder that holds it** (`java -jar it-helpdesk-backend-<previous>.jar`; running it from another folder gives `Unable to access jarfile`). Check `/actuator/info` for the version.
 
-**Data compatibility:** the current increment keeps tickets in memory; a restart or rollback resets them to the synthetic demo data, so there is no schema to migrate back. When relational persistence (KAN-40) is introduced, every schema change must ship with a migration script and a documented backward-compatible step, because replacing the image does not reverse a database migration.
+**Storage:** Docker Compose starts the `database` profile and keeps tickets in the volume `helpdesk-data`. A jar keeps tickets in memory; to keep them, set the profile and a folder first:
+```bash
+SPRING_PROFILES_ACTIVE=database HELPDESK_DATA_DIR=./data java -jar it-helpdesk-backend-1.0.0.jar
+```
+```powershell
+$env:SPRING_PROFILES_ACTIVE="database"; $env:HELPDESK_DATA_DIR="./data"; java -jar it-helpdesk-backend-1.0.0.jar
+```
 
-**Reset procedure:** `docker compose restart helpdesk` recreates the synthetic demo data.
+**Data compatibility:** v1.0.0 creates the tables if they are missing and changes no older data. Releases before v1.0.0 ignore the volume: after a rollback they show the demo data in memory, and the stored tickets are available again when v1.0.0 is started. A later schema change must ship with a migration script and a backward-compatible step, because replacing the image does not reverse a database migration.
+
+**Reset procedure:** `docker compose down -v` deletes the stored tickets; the next start creates the synthetic demo data. `docker compose restart helpdesk` keeps the tickets.
 
 ## 5. Records (fill in when performed)
 | Date | Activity | Person (not the author) | Result / problems | Improvement made |

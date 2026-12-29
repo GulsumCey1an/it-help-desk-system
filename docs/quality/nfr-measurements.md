@@ -11,3 +11,10 @@
 | NFR-06 Health | CI job `docker-image`: container reaches `healthy` and `/actuator/health` returns UP | GitHub runner, image from tested jar | `healthy` within ≈ 6–10 s (start period 40 s); runs 49279322129, 49281014555 | Verified, on `main`; release run 49326884625 |
 
 Current figures at release v0.4.0 (run 49326884625): 60 tests; core (domain + service) **95.0 % lines (211/222)**, 78.5 % branches; all code 89.4 % lines (305/341).
+
+## Update 29 Dec 2026 (v1.0.0 candidate)
+| NFR | Check | Conditions | Result |
+|---|---|---|---|
+| NFR-01 | `PerformanceNfr01Test` with the `database` profile | Local Windows PC, in-process, 1,000 stored tickets | POST p95 1.8 ms; GET (supervisor, all tickets) p95 25.3 ms; threshold 300 ms |
+| NFR-03 | IT13, IT14, `TicketTransitionMatrixTest` | Local run, revision `faa6cd3` | Transitions and workload counts now covered |
+| NFR-05 | JaCoCo | Local run, revision `faa6cd3`, 122 tests | Core 96.8 % lines (300/310) |
