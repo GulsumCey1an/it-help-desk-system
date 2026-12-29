@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * Submits a few synthetic tickets through the real service at start-up so that a
- * fresh demo instance is not empty. Disabled with helpdesk.demo-data=false (tests).
+ * fresh demo instance is not empty. A database that already holds tickets is left unchanged. Disabled with helpdesk.demo-data=false (tests).
  */
 @Component
 @ConditionalOnProperty(name = "helpdesk.demo-data", havingValue = "true", matchIfMissing = true)
@@ -30,6 +30,9 @@ public class DemoDataLoader implements ApplicationRunner {
         User elif = users.findById(10L).orElseThrow();
         User can = users.findById(11L).orElseThrow();
         User selin = users.findById(20L).orElseThrow();
+        if (!tickets.listVisibleTickets(selin).isEmpty()) {
+            return;
+        }
         User mert = users.findById(30L).orElseThrow();
 
         tickets.submit(can, "Printer in office 204 is offline",

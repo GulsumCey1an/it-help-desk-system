@@ -9,6 +9,8 @@ import com.helpdesk.service.TicketRepository;
 import com.helpdesk.service.UserDirectory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.lang.reflect.Field;
 import java.sql.ResultSet;
@@ -31,16 +33,24 @@ public class JdbcTicketRepository implements TicketRepository {
 
     private final JdbcTemplate jdbcTemplate;
     private final UserDirectory userDirectory;
+    private final TransactionTemplate transaction;
 
     public JdbcTicketRepository(JdbcTemplate jdbcTemplate, UserDirectory userDirectory) {
         this.jdbcTemplate = Objects.requireNonNull(jdbcTemplate, "jdbcTemplate must not be null");
         this.userDirectory = Objects.requireNonNull(userDirectory, "userDirectory must not be null");
+        this.transaction = new TransactionTemplate(new DataSourceTransactionManager(
+                Objects.requireNonNull(jdbcTemplate.getDataSource(), "dataSource must not be null")));
     }
 
     @Override
     public Ticket save(Ticket ticket) {
         Objects.requireNonNull(ticket.getId(), "Only registered tickets with an ID can be stored");
+        transaction.executeWithoutResult(status -> write(ticket));
+        return ticket;
+    }
 
+    /** The ticket row and its audit entries are written together or not at all. */
+    private void write(Ticket ticket) {
         int updated = jdbcTemplate.update(
                 """
                 UPDATE tickets
@@ -118,8 +128,6 @@ public class JdbcTicketRepository implements TicketRepository {
                     i
             );
         }
-
-        return ticket;
     }
 
     @Override

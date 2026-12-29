@@ -23,3 +23,6 @@
 hs_err_pid*
 replay_pid*
 target/
+# local ticket database (profile "database")
+/data/
+/backend/data/

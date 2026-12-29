@@ -11,8 +11,8 @@ import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Thread-safe in-memory ticket store used by the first increment.
- * Data is not kept across restarts (limitation L-1; relational persistence is planned).
+ * Thread-safe in-memory ticket store, the default for tests and quick demonstrations.
+ * Data is not kept across restarts; the "database" profile uses {@link JdbcTicketRepository}.
  */
 public class InMemoryTicketRepository implements TicketRepository {
 

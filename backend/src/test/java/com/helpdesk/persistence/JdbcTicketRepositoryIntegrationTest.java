@@ -71,6 +71,21 @@ class JdbcTicketRepositoryIntegrationTest {
     }
 
     @Test
+    void longResolutionNoteIsStored() {
+        JdbcTicketRepository repository = new JdbcTicketRepository(jdbcTemplate, userDirectory);
+        LocalDateTime createdAt = LocalDateTime.of(2026, 12, 22, 10, 0);
+        String note = "Replaced the cable. ".repeat(300).trim();
+        Ticket ticket = new Ticket("HD-000001", "VPN Issue", "Cannot connect", "NETWORK", Priority.HIGH, requester, createdAt);
+        ticket.assignTo(technician, supervisor, createdAt.plusMinutes(5));
+        ticket.startWork(technician, createdAt.plusMinutes(6));
+        ticket.resolve(note, technician, createdAt.plusMinutes(7));
+
+        repository.save(ticket);
+
+        assertThat(repository.findById("HD-000001").orElseThrow().getResolutionNote()).isEqualTo(note);
+    }
+
+    @Test
     void findAllReturnsTicketsInConsistentOrder() {
         JdbcTicketRepository repository = new JdbcTicketRepository(jdbcTemplate, userDirectory);
         LocalDateTime baseTime = LocalDateTime.of(2026, 12, 22, 9, 0);
