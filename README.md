@@ -11,7 +11,7 @@ Requires Docker 24+ with Compose.
 ```bash
 git clone https://github.com/GulsumCey1an/it-help-desk-system.git
 cd it-help-desk-system
-IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v0.4.0 docker compose up -d
+IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v1.0.0 docker compose up -d
 ```
 Open http://localhost:8080 and choose a synthetic user under "Acting as":
 
@@ -24,8 +24,8 @@ Open http://localhost:8080 and choose a synthetic user under "Acting as":
 Running from source, health check and rollback: [setup and rollback guide](docs/release/setup-and-rollback-guide.md).
 
 ## Known limitations
-- Tickets are kept in memory; a restart restores the synthetic demo data. The H2/JDBC adapter is tested but not yet used by the running application.
-- Dashboard counts are available through the API but not yet in the web page.
+- With Docker Compose tickets are kept in a database volume. The jar alone keeps them in memory unless it is started with the `database` profile. The database is a single H2 file for one application instance.
+- The escalation alert is written to the application log; e-mail is out of scope.
 - Identity is simulated with an `X-User-Id` header; there is no real login.
 
 ## Documentation

@@ -98,7 +98,32 @@ async function runEscalation() {
     }
 }
 
+/** SR-14 (KAN-24): workload counts by status and priority and the number of overdue tickets, supervisors only. */
+async function loadDashboard() {
+    const isSupervisor = state.me.role === 'SUPERVISOR';
+    $('dashboard').hidden = !isSupervisor;
+    if (!isSupervisor) return;
+    const [byStatus, byPriority, late] = await Promise.all([
+        api('/api/tickets/counts-by-status'), api('/api/tickets/counts-by-priority'), api('/api/tickets/counts-overdue')]);
+    const item = (key, label, cls, value) => {
+        const box = document.createElement('div');
+        box.className = 'count';
+        const number = document.createElement('span');
+        number.className = 'count-value';
+        number.id = `count-${key}`;
+        number.textContent = value;
+        box.append(badge(label, cls), number);
+        return box;
+    };
+    $('countsStatus').replaceChildren(
+        ...Object.entries(byStatus).map(([s, n]) => item(s, STATUS_LABEL[s], `st-${s}`, n)),
+        item('OVERDUE', 'Overdue', 'overdue', late.overdue));
+    $('countsPriority').replaceChildren(
+        ...Object.entries(byPriority).map(([p, n]) => item(p, titleCase(p), `pr-${p}`, n)));
+}
+
 async function loadTickets() {
+    await loadDashboard();
     const params = new URLSearchParams();
     const status = $('filterStatus').value;
     const priority = $('filterPriority').value;
@@ -239,15 +264,16 @@ function showStatusActions(t) {
     const isRequester = t.requester.id === state.me.id;
     const canStart = isAssignee && (t.status === 'ASSIGNED' || t.status === 'REOPENED');
     const canResolve = isAssignee && t.status === 'IN_PROGRESS';
-    const canCloseOrReopen = isRequester && t.status === 'RESOLVED';
+    const canReopen = isRequester && t.status === 'RESOLVED';
+    const canClose = (isRequester || state.me.role === 'SUPERVISOR') && t.status === 'RESOLVED';
     $('startBtn').hidden = !canStart;
     $('resolveBtn').hidden = !canResolve;
     $('resolutionField').hidden = !canResolve;
     $('resolutionNote').value = '';
-    $('closeTicketBtn').hidden = !canCloseOrReopen;
-    $('reopenBtn').hidden = !canCloseOrReopen;
+    $('closeTicketBtn').hidden = !canClose;
+    $('reopenBtn').hidden = !canReopen;
     $('statusError').hidden = true;
-    $('statusBox').hidden = !(canStart || canResolve || canCloseOrReopen);
+    $('statusBox').hidden = !(canStart || canResolve || canClose);
     $('resolutionInfo').hidden = !t.resolutionNote;
     $('dResolution').textContent = t.resolutionNote || '';
 }

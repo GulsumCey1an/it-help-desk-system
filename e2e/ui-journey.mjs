@@ -22,6 +22,7 @@ try {
   expect(elifRows.length > 0 && elifRows.every((n) => n === 'Elif Demir'), 'requester list contains only own tickets');
   await shot('01-requester-my-tickets');
   expect(await page.isHidden('#escalateBtn'), 'requester has no escalation button (CR-01)');
+  expect(!(await page.isVisible('#dashboard')), 'requester does not see the workload counts (SR-14)');
 
   await page.click('#navNew');
   await page.fill('#fTitle', '   ');
@@ -47,6 +48,14 @@ try {
 
   await actAs(20); // Selin, supervisor
   expect((await page.textContent('#listTitle')) === 'All tickets', 'supervisor sees all tickets');
+  await page.waitForSelector('#dashboard:not([hidden])', { timeout: 5000 });
+  const openRows = await page.$$eval('#ticketRows .st-OPEN', (b) => b.length);
+  const allRows = await page.$$eval('#ticketRows tr', (r) => r.length);
+  const number = async (selector) => Number(await page.textContent(selector));
+  expect(openRows > 0 && (await number('#count-OPEN')) === openRows, 'open count matches the ticket list (SR-14)');
+  const byPriority = await page.$$eval('#countsPriority .count-value', (c) => c.reduce((sum, x) => sum + Number(x.textContent), 0));
+  expect(byPriority === allRows, 'priority counts add up to all tickets (SR-14)');
+  expect((await number('#count-OVERDUE')) === 0, 'no demo ticket is overdue (SR-14)');
   await shot('04-supervisor-all-tickets');
   expect(await page.isVisible('#escalateBtn'), 'supervisor can run the escalation check (CR-01)');
   await page.click(`#ticketRows tr[data-id="${newId}"]`);
@@ -97,10 +106,43 @@ try {
   await startAndResolve('Replaced the projector input board');
   await waitStatus('Resolved');
   await open(10);
+  await page.click('#reopenBtn');
+  await waitStatus('Reopened');
+  await startAndResolve('Replaced the ceiling HDMI socket');
+  await waitStatus('Resolved');
+  await open(10);
+  await page.click('#reopenBtn');
+  await page.waitForSelector('#statusError:not([hidden])');
+  expect((await page.textContent('#dBadges')).includes('Resolved'), 'third reopen is refused, ticket stays Resolved (SR-12)');
+
+  // SR-09: a supervisor may close, but not reopen, a resolved ticket.
+  await open(20);
+  expect(await page.isVisible('#closeTicketBtn'), 'supervisor can close a resolved ticket (SR-09)');
+  expect(!(await page.isVisible('#reopenBtn')), 'supervisor cannot reopen');
   await page.click('#closeTicketBtn');
   await waitStatus('Closed');
   expect(!(await page.isVisible('#statusBox')), 'closed ticket offers no further status action');
-  await shot('10-requester-closed');
+  await shot('10-supervisor-closed');
+
+  // SR-09: the requester may close as well. The second ticket is prepared through the API.
+  const secondId = await page.evaluate(async () => {
+    const post = async (user, path, body) => {
+      const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-User-Id': String(user) }, body: body && JSON.stringify(body) });
+      if (!r.ok) throw new Error(`${path}: ${r.status}`);
+      return r.json();
+    };
+    const t = await post(10, '/api/tickets', { title: 'Keyboard key is stuck', description: 'The space key does not work.', category: 'HARDWARE', priority: 'LOW' });
+    await post(20, `/api/tickets/${t.id}/assignment`, { technicianId: 30 });
+    await post(30, `/api/tickets/${t.id}/start`);
+    await post(30, `/api/tickets/${t.id}/resolve`, { resolutionNote: 'Cleaned and tested the keyboard' });
+    return t.id;
+  });
+  await actAs(10);
+  await page.click(`#ticketRows tr[data-id="${secondId}"]`);
+  await waitStatus('Resolved');
+  await page.click('#closeTicketBtn');
+  await waitStatus('Closed');
+  expect(true, 'requester closed a resolved ticket');
   console.log('UI journey passed');
 } catch (e) {
   await page.screenshot({ path: `${out}/failure.png` });

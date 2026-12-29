@@ -17,7 +17,10 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Objects;
 
-/** Application service for the ticket workflow. */
+/**
+ * Application service for the ticket workflow. Operations that change a stored ticket run one at a time,
+ * so two simultaneous requests cannot both act on the same old state (SR-03).
+ */
 public class TicketService {
 
     private final TicketRepository repository;
@@ -70,7 +73,7 @@ public class TicketService {
      * SR-03, SR-04: assigns a visible ticket to a technician. Authorization and
      * state rules are enforced by {@link Ticket#assignTo}.
      */
-    public Ticket assign(User actor, String ticketId, User technician) {
+    public synchronized Ticket assign(User actor, String ticketId, User technician) {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.assignTo(technician, actor, LocalDateTime.now(clock));
         return repository.save(ticket);
@@ -82,48 +85,49 @@ public class TicketService {
     }
 
     /** SR-13: supervisor changes category and/or priority. */
-    public Ticket reclassify(User actor, String ticketId, String category, Priority priority) {
+    public synchronized Ticket reclassify(User actor, String ticketId, String category, Priority priority) {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.reclassify(category, priority, actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
 
     /** KAN-13: supervisor hands a ticket to another technician. */
-    public Ticket reassign(User actor, String ticketId, User newTechnician, User expectedCurrentTechnician) {
+    public synchronized Ticket reassign(User actor, String ticketId, User newTechnician, User expectedCurrentTechnician) {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.reassign(newTechnician, expectedCurrentTechnician, actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
     /** KAN-16: assigned technician starts working on an ASSIGNED or REOPENED ticket. */
-    public Ticket startWork(User actor, String ticketId) {
+    public synchronized Ticket startWork(User actor, String ticketId) {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.startWork(actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
 
     /** KAN-16: assigned technician resolves an IN_PROGRESS ticket with a resolution note. */
-    public Ticket resolve(User actor, String ticketId, String note) {
+    public synchronized Ticket resolve(User actor, String ticketId, String note) {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.resolve(note, actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
 
     /** KAN-16: requester reopens a RESOLVED ticket within the allowed window and limit. */
-    public Ticket reopen(User actor, String ticketId) {
+    public synchronized Ticket reopen(User actor, String ticketId) {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.reopen(actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
 
     /** KAN-16: requester closes a RESOLVED ticket. */
-    public Ticket close(User actor, String ticketId) {
+    public synchronized Ticket close(User actor, String ticketId) {
         Ticket ticket = repository.findById(ticketId).orElseThrow(() -> new TicketNotFoundException(ticketId));
         ticket.close(actor, LocalDateTime.now(clock));
         return repository.save(ticket);
     }
 
-   /** KAN-25: counts all tickets grouped by their current status, including zero-count statuses. */
-    public Map<TicketStatus, Long> countTicketsByStatus() {
+    /** SR-14 (KAN-25): counts all tickets by status for a supervisor, including zero-count statuses. */
+    public Map<TicketStatus, Long> countTicketsByStatus(User viewer) {
+        requireDashboardAccess(viewer);
         Map<TicketStatus, Long> counts = new EnumMap<>(TicketStatus.class);
         for (TicketStatus status : TicketStatus.values()) {
             counts.put(status, 0L);
@@ -134,8 +138,9 @@ public class TicketService {
         return counts;
     }
 
-    /** KAN-26: counts all tickets grouped by their assigned priority, including zero-count priorities. */
-    public Map<Priority, Long> countTicketsByPriority() {
+    /** SR-14 (KAN-26): counts all tickets by priority for a supervisor, including zero-count priorities. */
+    public Map<Priority, Long> countTicketsByPriority(User viewer) {
+        requireDashboardAccess(viewer);
         Map<Priority, Long> counts = new EnumMap<>(Priority.class);
         for (Priority priority : Priority.values()) {
             counts.put(priority, 0L);
@@ -146,9 +151,21 @@ public class TicketService {
         return counts;
     }
 
+    /** SR-14, SR-15 (KAN-24): number of tickets that are overdue now, for a supervisor. */
+    public long countOverdueTickets(User viewer) {
+        requireDashboardAccess(viewer);
+        LocalDateTime now = LocalDateTime.now(clock);
+        return repository.findAll().stream().filter(ticket -> ticket.isOverdue(now)).count();
+    }
+
+    private static void requireDashboardAccess(User viewer) {
+        if (viewer == null || viewer.getRole() != Role.SUPERVISOR) {
+            throw new PermissionDeniedException("Only a supervisor can view the workload counts");
+        }
+    }
 
     /** CR-01 / SR-17 (KAN-34): escalate every overdue ticket and return them as the alert list for the IT manager. */
-    public List<Ticket> escalateOverdueTickets(User supervisor) {
+    public synchronized List<Ticket> escalateOverdueTickets(User supervisor) {
         if (supervisor == null || supervisor.getRole() != Role.SUPERVISOR) {
             throw new PermissionDeniedException("Only a supervisor (IT manager) can run the escalation check");
         }

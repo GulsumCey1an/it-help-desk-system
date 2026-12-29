@@ -60,16 +60,21 @@ public class TicketController {
     @GetMapping("/counts-by-priority")
     public Map<Priority, Long> countsByPriority(
             @RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
-        currentUser.resolve(userId);
-        return tickets.countTicketsByPriority();
+        return tickets.countTicketsByPriority(currentUser.resolve(userId));
     }
 
     /** KAN-25: returns ticket counts grouped by status for dashboard monitoring. */
     @GetMapping("/counts-by-status")
     public Map<TicketStatus, Long> countsByStatus(
             @RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
-        currentUser.resolve(userId);
-        return tickets.countTicketsByStatus();
+        return tickets.countTicketsByStatus(currentUser.resolve(userId));
+    }
+
+    /** SR-14 (KAN-24): number of overdue tickets for dashboard monitoring. */
+    @GetMapping("/counts-overdue")
+    public Map<String, Long> countOverdue(
+            @RequestHeader(value = CurrentUserResolver.HEADER, required = false) String userId) {
+        return Map.of("overdue", tickets.countOverdueTickets(currentUser.resolve(userId)));
     }
 
     /** CR-01 / SR-17 (KAN-34): run the escalation check; returns the escalated tickets (alert to the IT manager). */

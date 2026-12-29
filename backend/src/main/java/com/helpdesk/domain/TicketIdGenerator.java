@@ -8,7 +8,16 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public class TicketIdGenerator {
 
-    private final AtomicLong sequence = new AtomicLong();
+    private final AtomicLong sequence;
+
+    public TicketIdGenerator() {
+        this(0);
+    }
+
+    /** Continues after the highest number that is already stored (KAN-40, restart safety). */
+    public TicketIdGenerator(long lastUsed) {
+        this.sequence = new AtomicLong(lastUsed);
+    }
 
     public String next() {
         return String.format("HD-%06d", sequence.incrementAndGet());

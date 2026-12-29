@@ -1,6 +1,6 @@
 # TDD Evidence — Red–Green–Refactor Cycles
 
-Course rule: at least max(5, team size) = **5** representative cycles; every member at least one identifiable cycle. Status on 14 Dec 2026 (15:10): **12 cycles documented, from 3 of 4 members** (Hatice 4, Gülsüm 4, Furkan 4). H3/H4 come from PR #9/#10, merged without review (KAN-47). Rümeysa's cycle is still planned (§3).
+Course rule: at least max(5, team size) = **5** representative cycles; every member at least one identifiable cycle. Status on 29 Dec 2026: **22 cycles documented, from all 4 members** (Hatice 4, Gülsüm 8, Furkan 7, Rümeysa 3). H3/H4 come from PR #9/#10, merged without review; the review findings were fixed in R1–R3.
 
 Every revision below is preserved in Git. Red revisions that were never merged keep their branch. Failure/passing output was produced by GitHub Actions (`ubuntu-latest`, Temurin 21, `mvn clean test` / `mvn clean verify`) for the **exact** commit; extracts are saved in `docs/tdd/evidence/` and the run URL is the primary evidence.
 
@@ -23,6 +23,13 @@ Every revision below is preserved in Git. Red revisions that were never merged k
 | F5 | Furkan | KAN-48 | CR-02 → SR-15 (change to implemented rule) | `TicketSlaOverdueTest` (5) | `ea249eb` → [49291856162](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49291856162) → `assignment alone is not a response any more ==> expected: <true> but was: <false>` | `74f53f2` → [49292003759](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/49292003759) ✔ 59 tests (full regression) | Not needed; old test `assignedTicketIsNotAnOpenBreach…` removed with reason in change-log |
 | F6 | Furkan | KAN-34 | CR-01 → SR-17 (escalation: alert + one-level priority raise; new window after escalation) | `TicketEscalationTest` (7), `TicketEscalationServiceTest` (2), `TicketEscalationApiTest` IT11–IT12 | `0147903` → [51957978922](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/51957978922) → e.g. `priorityIsRaisedOneLevelAtATime_CR01: expected: <MEDIUM> but was: <LOW>`; API: escalation endpoint returns no ticket / no 403 (`evidence/F6-KAN-34-red-0147903.txt`) | `f348b02` → [51958191596](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/51958191596) ✔ 74 tests, core 95.7 % lines, UI journey + Docker green (`evidence/F6-KAN-34-green-f348b02.txt`) | Not needed |
 | F6b | Furkan | KAN-34 | CR-01 automatic alert to the IT manager (review question by Gülsüm on PR #27; client answer 6, 14 Dec) | `EscalationAlertJobTest` (2), `EscalationSchedulerConfigTest` (1) | `913bade` → [52288579789](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52288579789) → `expected: <[HD-000001]> but was: <[]>`; scheduler bean missing (`evidence/F6b-KAN-34-auto-alert-red-913bade.txt`) | `b5ba1bf` → [52288758965](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52288758965) ✔ 80 tests, core 95.8 % lines, UI journey + Docker green | Not needed |
+| G5 | Gülsüm | KAN-44 | SR-08, SR-09, SR-11 in the browser | `e2e/ui-journey.mjs` | `de80035` → [51977056089](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/51977056089) → start button missing | `4ad4403` → [51977069503](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/51977069503) ✔ | Not needed |
+| G6 | Gülsüm | KAN-44 | SR-09, SR-12 in the browser | `e2e/ui-journey.mjs` | `869794b` → [52593983846](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52593983846) → `Assertion failed: supervisor can close a resolved ticket (SR-09)` | `4c3f3d2` ✔ journey and 86 backend tests | Not needed |
+| G7 | Gülsüm | KAN-24 | SR-14 | `TicketDashboardApiTest` (IT14, IT15), `e2e/ui-journey.mjs` | `e678ed1` → [52604262198](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52604262198) → `Status expected:<403> but was:<200>`; overdue count: `expected:<200> but was:<404>` | `c7c63d0` ✔ 119 tests and journey | Access check shared in `requireDashboardAccess` |
+| G8 | Gülsüm | KAN-40 | SR-03, SR-05 | `RestartPersistenceTest` (IT16, IT17) | `7bb4e8f` → [52606621857](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52606621857) → the ticket submitted before the restart is missing; storage `expected: "database" but was: null` | `faa6cd3` ✔ 122 tests and journey | `save` split into a transaction and `write` |
+| R1 | Rümeysa | KAN-47 (D-07) | SR-12 | `TicketLifecycleClosureTest` | `f951f53` → [52293103166](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52293103166) (run on retained branch) → `expected: <RESOLVED> but was: <CLOSED>` | `3c685bb` → [52106179231](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52106179231) ✔ | Not needed |
+| R2 | Rümeysa | KAN-47 (D-06) | SR-09, NFR-03 | `TicketLifecycleClosureTest`, `TicketResolutionTest` | `1984131` → `expected: <PermissionDeniedException> but was: <IllegalStateException>` (2 failures; reproduced locally on 29 Dec, no CI run of its own) | `4c1bcbd` ✔ | Not needed |
+| R3 | Rümeysa | KAN-47 | SR-09 (supervisor close) | `TicketLifecycleClosureTest.shouldAllowSupervisorToCloseResolvedTicket_SR09` | `1009890` → `PermissionDenied: Only the ticket creator can reopen or close this ticket` (reproduced locally on 29 Dec, no CI run of its own) | `a4ed8f1` → [52147116892](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52147116892) ✔ | Not needed |
 
 ## 2. Why each Red failure demonstrates missing behaviour
 - **H1, H2** — the failures are *compilation* failures: the tests reference a class (`Ticket`, `User`) or method (`assignTo`) that did not exist. They show that the behaviour was absent, but they are a weaker form of Red than an assertion failure because they do not show which expectation fails. Both Red commits were pushed together with later commits on 14 Dec, so no CI run existed for them; on 14 Dec 2026 (12:38 local) the unchanged revisions were pushed to `feature/KAN-5-tdd-red-evidence` and `feature/KAN-12-tdd-red-evidence` to obtain attributable output. The run date is therefore later than the commit date; the revision is identical.
@@ -31,12 +38,7 @@ Every revision below is preserved in Git. Red revisions that were never merged k
 
 No Red was produced by an environment problem: in every Red run the other test classes passed (see "Tests run" lines in the evidence files).
 
-## 3. Planned cycles (final phase) — F1, F2 done on 14 Dec, see §1 — to make every member's contribution identifiable
-| Planned | Owner | Jira | Requirement | First failing test to write |
-|---|---|---|---|---|
-| R1 | Rümeysa | KAN-18 | SR-08 | Every non-listed transition pair rejected, status unchanged |
-| R2 | Rümeysa | KAN-21 / KAN-23 | SR-11, SR-12 (DT-1) | Note of 9 chars rejected / 10 accepted; reopen at 168 h ok, 168 h + 1 min rejected |
-| HN3 | Hatice | KAN-25 / KAN-26 | SR-14 | Counts per status and priority |
-| CR-01 | Furkan + Rümeysa | KAN-34 | SR-17 (after approval) | Requirement change: revised tests first, regression of SLA tests |
+`TicketTransitionMatrixTest` and `TicketStatusPermissionApiTest` (KAN-18) are not listed as cycles: they were written after the code and passed at once.
 
+## 3. Process rule
 Process rule adopted after H1/H2 (process improvement PI-2): **push the RED commit alone and wait for the failing CI run before committing GREEN.**
