@@ -25,6 +25,7 @@ Final assessment: release tag **v1.0.0**; the source revision is the commit this
 | Coverage / NFR checks | `quality/nfr-measurements.md` |
 | Defects, fault injection | `quality/defect-log.md`, `quality/fault-injection.md` |
 | Screenshots (from CI UI journey, real running build) | `evidence/screenshots/` |
+| External dependencies and licences | `release/dependencies.md` |
 | AI assistance | `ai-assistance-log.md` |
 | **Final report** | `reports/Final_Report.md` |
 | Client acceptance session | `requirements/client/final-acceptance-session.md` |
