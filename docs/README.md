@@ -27,7 +27,7 @@ Final assessment: release tag **v1.0.0**; the source revision is the commit this
 | Screenshots (from CI UI journey, real running build) | `evidence/screenshots/` |
 | External dependencies and licences | `release/dependencies.md` |
 | AI assistance | `ai-assistance-log.md` |
-| **Final report** | `reports/Final_Report.md` |
+| **Final report** | Not ready yet: to be written and reviewed by the team (KAN-45) |
 | Client acceptance session | `requirements/client/final-acceptance-session.md` |
 | Quick-start guide | `README.md` in the repository root |
 | Week-3 integrated progress report | `reports/Week3_Integrated_Progress_Report.pdf` (+ .docx) |
