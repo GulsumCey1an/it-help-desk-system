@@ -42,7 +42,7 @@ The client session also fixed the minimum resolution note (15 characters), the r
 | Documented TDD cycles | 20, from all four members |
 | Performance (NFR-01) | p95 1.5 ms submit, 11.5 ms list; limit 300 ms |
 | Usability (NFR-02) | 3 of 3 completed the tasks, 4/5; task times not measured |
-| Client acceptance | Not recorded yet; see `requirements/client/final-acceptance-session.md` |
+| Client acceptance (29 Dec, simulated client) | Accepted; e-mail alert and counts in the web page deferred (`requirements/client/final-acceptance-session.md`) |
 
 In the fault-injection exercise one of two faults passed all 66 tests although core coverage was above 95 %. A new test now covers the exact 72-hour limit (`quality/fault-injection.md`).
 

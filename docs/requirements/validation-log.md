@@ -22,3 +22,6 @@ Role-player: Doç. Dr. Barış Çukurbaşı (Head of IT Unit role). Full record:
 
 ## V-3 Test-case generation as validation
 Writing tests for SR-05 surfaced the concurrency aspect (two simultaneous submissions), which was added to SR-05 and NFR-04.
+
+## V-4 Final acceptance with the simulated client — 29 Dec 2026
+Ten items accepted, two deferred, no change requested before delivery. Record: `client/final-acceptance-session.md`.

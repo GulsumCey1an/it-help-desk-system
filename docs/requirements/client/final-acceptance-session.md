@@ -1,36 +1,56 @@
 # Client Acceptance Session (KAN-44)
 
-**Status: prepared, not held.** Fill in during the session; do not complete any result beforehand.
+**Status: held on 29 Dec 2026.** Result: accepted, with two items deferred.
 
 | Item | Value |
 |---|---|
-| Date and place | |
-| Role-player (simulated client) | |
-| Team participants | |
-| Release tag and commit | |
+| Date | 29 Dec 2026 |
+| Role-player (simulated client) | Doç. Dr. Barış Çukurbaşı |
+| Conducted by | Gülsüm Ceylan |
+| Release shown | Not recorded |
+| Source of this record | Gülsüm's notes, reported on the same day. The notes were written up with an AI tool, so this record gives the decisions only and quotes no wording. |
 
-Start the tagged release with the quick start in `README.md`. The role-player gives the result for each row: **Accepted**, **Rejected** or **Deferred**.
-
-| # | Scenario | Steps | Expected result | Result | Comment |
-|---|---|---|---|---|---|
-| 1 | SC-1 | As Elif, submit "Projector in B-204 shows no signal" (HARDWARE, HIGH) | An `HD-` number is shown; status OPEN; deadline 8 h later | | |
-| 2 | SC-1 | Submit with an empty title | Title error; no ticket created | | |
-| 3 | SC-1 | As Can, look for Elif's ticket | It is not listed | | |
-| 4 | SC-2 | As Selin, assign the ticket to Mert | Status ASSIGNED; history names Mert | | |
-| 5 | SC-3 | As Mert, start work and resolve with the note "fixed" | Refused: at least 15 characters needed | | |
-| 6 | SC-3 | Resolve with "Replaced HDMI cable and tested output" | Status RESOLVED; note stored | | |
-| 7 | SC-3 | As Elif, reopen; Mert resolves again; repeat once more | Two reopens accepted | | |
-| 8 | SC-3 | As Elif, try a third reopen | Refused; ticket stays RESOLVED | | |
-| 9 | SC-3 | As Selin, close the ticket | Status CLOSED | | |
-| 10 | SC-4 | Show a CRITICAL ticket submitted more than 2 h earlier and not started | Marked overdue | | |
-| 11 | CR-01 | Escalate an overdue HIGH ticket | IT manager alerted; priority CRITICAL | | |
-| 12 | SR-14 | As Selin, view counts by status and priority | Counts match the ticket list | | |
-
-Rows 1–11 can be shown in the web page. Row 12 is available through the API only (`GET /api/tickets/counts-by-status`, `/counts-by-priority`). For rows 10 and 11, submit a CRITICAL ticket more than 2 h before the session and a HIGH ticket more than 8 h before it, and do not restart the application.
+## Decisions
+| # | Question | Requirement | Decision |
+|---|---|---|---|
+| 1 | The ticket number and response deadline are shown after submission | SR-01, SR-05, SR-10 | Accepted |
+| 2 | A blank title is refused with an error message | SR-02 | Accepted |
+| 3 | A requester cannot see another requester's ticket | SR-07 | Accepted |
+| 4 | Only a supervisor assigns tickets | SR-03, SR-04 | Accepted |
+| 5 | A resolution note needs at least 15 characters | SR-11 | Accepted |
+| 6 | The requester sees the resolution note | SR-06, SR-11 | Accepted |
+| 7 | A ticket can be reopened at most twice, within 72 hours | SR-12 | Accepted |
+| 8 | A third reopen is refused and the ticket stays resolved | SR-12 | Accepted |
+| 9 | The requester or a supervisor closes a resolved ticket | SR-09 | Accepted |
+| 10 | The priority of an overdue ticket is raised one level | SR-17 | Accepted |
+| 11 | The alert to the IT manager is written to the log, not sent by e-mail | SR-17 | Deferred: e-mail expected in the next version |
+| 12 | Counts by status and priority are not in the web page | SR-14 | Deferred to a later version |
 
 ## Outcome
 | Question | Answer |
 |---|---|
-| Is the release accepted? | |
-| Defects to fix before delivery | |
-| Items deferred, with their risk | |
+| Is the release accepted? | Yes, with the two deferred items |
+| Defects to fix before delivery | None requested |
+| Items deferred, with their risk | E-mail alert: the IT manager may notice an escalation late, because the log must be checked. Counts in the web page: the workload overview needs an API call. |
+
+## Demonstration checklist
+Prepared for the session. The notes do not record which steps were run live.
+
+Start the tagged release with the quick start in `README.md`. 
+
+| # | Scenario | Steps | Expected result |
+|---|---|---|---|
+| 1 | SC-1 | As Elif, submit "Projector in B-204 shows no signal" (HARDWARE, HIGH) | An `HD-` number is shown; status OPEN; deadline 8 h later |
+| 2 | SC-1 | Submit with an empty title | Title error; no ticket created |
+| 3 | SC-1 | As Can, look for Elif's ticket | It is not listed |
+| 4 | SC-2 | As Selin, assign the ticket to Mert | Status ASSIGNED; history names Mert |
+| 5 | SC-3 | As Mert, start work and resolve with the note "fixed" | Refused: at least 15 characters needed |
+| 6 | SC-3 | Resolve with "Replaced HDMI cable and tested output" | Status RESOLVED; note stored |
+| 7 | SC-3 | As Elif, reopen; Mert resolves again; repeat once more | Two reopens accepted |
+| 8 | SC-3 | As Elif, try a third reopen | Refused; ticket stays RESOLVED |
+| 9 | SC-3 | As Selin, close the ticket | Status CLOSED |
+| 10 | SC-4 | Show a CRITICAL ticket submitted more than 2 h earlier and not started | Marked overdue |
+| 11 | CR-01 | Escalate an overdue HIGH ticket | IT manager alerted; priority CRITICAL |
+| 12 | SR-14 | As Selin, view counts by status and priority | Counts match the ticket list |
+
+Rows 1–11 can be shown in the web page. Row 12 is available through the API only (`GET /api/tickets/counts-by-status`, `/counts-by-priority`). For rows 10 and 11, submit a CRITICAL ticket more than 2 h before the session and a HIGH ticket more than 8 h before it, and do not restart the application.
