@@ -239,15 +239,16 @@ function showStatusActions(t) {
     const isRequester = t.requester.id === state.me.id;
     const canStart = isAssignee && (t.status === 'ASSIGNED' || t.status === 'REOPENED');
     const canResolve = isAssignee && t.status === 'IN_PROGRESS';
-    const canCloseOrReopen = isRequester && t.status === 'RESOLVED';
+    const canReopen = isRequester && t.status === 'RESOLVED';
+    const canClose = (isRequester || state.me.role === 'SUPERVISOR') && t.status === 'RESOLVED';
     $('startBtn').hidden = !canStart;
     $('resolveBtn').hidden = !canResolve;
     $('resolutionField').hidden = !canResolve;
     $('resolutionNote').value = '';
-    $('closeTicketBtn').hidden = !canCloseOrReopen;
-    $('reopenBtn').hidden = !canCloseOrReopen;
+    $('closeTicketBtn').hidden = !canClose;
+    $('reopenBtn').hidden = !canReopen;
     $('statusError').hidden = true;
-    $('statusBox').hidden = !(canStart || canResolve || canCloseOrReopen);
+    $('statusBox').hidden = !(canStart || canResolve || canClose);
     $('resolutionInfo').hidden = !t.resolutionNote;
     $('dResolution').textContent = t.resolutionNote || '';
 }
