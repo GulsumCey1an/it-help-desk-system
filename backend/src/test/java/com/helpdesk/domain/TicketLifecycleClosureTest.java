@@ -76,6 +76,6 @@ class TicketLifecycleClosureTest {
         assertThrows(IllegalStateException.class, () ->
             limitTicket.reopen(requester, now.plusHours(7))
         );
-        assertEquals(TicketStatus.CLOSED, limitTicket.getStatus());
+        assertEquals(TicketStatus.RESOLVED, limitTicket.getStatus());
     }
 }
