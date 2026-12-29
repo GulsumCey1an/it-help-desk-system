@@ -4,7 +4,7 @@ Sources (`*.mmd` Mermaid, `use-case.dot` Graphviz) are the editable originals; P
 
 | Model | Relation to requirements | Consistency with code (14 Dec 2026) |
 |---|---|---|
-| `uml/use-case.png` | UR-01…UR-08, actors = stakeholders STK-1…STK-3 | All use cases are implemented; the workload overview is available through the API only (29 Dec 2026). |
+| `uml/use-case.png` | UR-01…UR-08, actors = stakeholders STK-1…STK-3 | All use cases are implemented (29 Dec 2026). |
 | `uml/class-diagram.png` | SR-01…SR-07, SR-10, SR-16 | Matches `com.helpdesk.domain`, `service`, `persistence` on the KAN-31 branch. Multiplicities: one creator, 0..1 technician, ≥1 audit entry per ticket. |
 | `uml/seq-submit-ticket.png` | SR-01, SR-02, SR-05, SR-06 — includes the validation-failure alternative | Matches `TicketController.submit` → `TicketService.submit`. |
 | `uml/seq-assign-ticket.png` | SR-03, SR-04, NFR-03 — includes not-found and permission-failure paths | Matches; the concurrency note depends on D-02 (KAN-33). |

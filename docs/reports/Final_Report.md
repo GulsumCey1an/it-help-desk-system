@@ -24,7 +24,7 @@ The core covers ticket creation and tracking, classification, assignment, status
 - PR #3, #4, #9 and #10 were merged by their author without review. Branch protection has required one approval and green tests since 14 December.
 - Rümeysa's computer was out of service at the week-3 checkpoint, so her code work moved to the final phase. She then completed KAN-47 test-first (three TDD cycles, PR #32 and #33) and the independent setup attempt.
 - Client feedback was planned weekly. After the session of 14 December no weekly session is recorded.
-- Counts by status and priority were delivered in the API but not in the web page.
+- The workload counts reached the web page only on the last day, after the acceptance session.
 
 ## 4. Requirement changes
 | Change | Before | After | Status |
@@ -37,12 +37,12 @@ The client session also fixed the minimum resolution note (15 characters), the r
 ## 5. Testing
 | Measure | Result |
 |---|---|
-| Automated tests | 86, all passing |
-| Core line coverage | 95.7 % (286 of 299 lines); gate 80 % |
-| Documented TDD cycles | 20, from all four members |
+| Automated tests | 119, all passing |
+| Core line coverage | 96.7 % (297 of 307 lines); gate 80 % |
+| Documented TDD cycles | 21, from all four members |
 | Performance (NFR-01) | p95 1.5 ms submit, 11.5 ms list; limit 300 ms |
 | Usability (NFR-02) | 3 of 3 completed the tasks, 4/5; task times not measured |
-| Client acceptance (29 Dec, simulated client) | Accepted; e-mail alert and counts in the web page deferred (`requirements/client/final-acceptance-session.md`) |
+| Client acceptance (29 Dec, simulated client) | Accepted; e-mail alert and counts in the web page deferred. The counts were added after the session and were not shown to the client (`requirements/client/final-acceptance-session.md`) |
 
 In the fault-injection exercise one of two faults passed all 66 tests although core coverage was above 95 %. A new test now covers the exact 72-hour limit (`quality/fault-injection.md`).
 
@@ -61,9 +61,7 @@ Rümeysa, who did not write the guide, started the project on her own Windows co
 
 ## 8. Known limitations
 - Tickets are lost on restart; the H2/JDBC adapter is tested but not used by the running application.
-- Counts by status and priority are available only through the API, are not limited to supervisors and do not include overdue tickets.
 - The escalation alert is written to the application log; no e-mail is sent.
-- Not every invalid status transition has its own test.
 - Usability task times were not measured (NFR-02).
 - There is no real login.
 

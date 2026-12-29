@@ -1,6 +1,6 @@
 # TDD Evidence — Red–Green–Refactor Cycles
 
-Course rule: at least max(5, team size) = **5** representative cycles; every member at least one identifiable cycle. Status on 29 Dec 2026: **20 cycles documented, from all 4 members** (Hatice 4, Gülsüm 6, Furkan 7, Rümeysa 3). H3/H4 come from PR #9/#10, merged without review; the review findings were fixed in R1–R3.
+Course rule: at least max(5, team size) = **5** representative cycles; every member at least one identifiable cycle. Status on 29 Dec 2026: **21 cycles documented, from all 4 members** (Hatice 4, Gülsüm 7, Furkan 7, Rümeysa 3). H3/H4 come from PR #9/#10, merged without review; the review findings were fixed in R1–R3.
 
 Every revision below is preserved in Git. Red revisions that were never merged keep their branch. Failure/passing output was produced by GitHub Actions (`ubuntu-latest`, Temurin 21, `mvn clean test` / `mvn clean verify`) for the **exact** commit; extracts are saved in `docs/tdd/evidence/` and the run URL is the primary evidence.
 
@@ -25,6 +25,7 @@ Every revision below is preserved in Git. Red revisions that were never merged k
 | F6b | Furkan | KAN-34 | CR-01 automatic alert to the IT manager (review question by Gülsüm on PR #27; client answer 6, 14 Dec) | `EscalationAlertJobTest` (2), `EscalationSchedulerConfigTest` (1) | `913bade` → [52288579789](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52288579789) → `expected: <[HD-000001]> but was: <[]>`; scheduler bean missing (`evidence/F6b-KAN-34-auto-alert-red-913bade.txt`) | `b5ba1bf` → [52288758965](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52288758965) ✔ 80 tests, core 95.8 % lines, UI journey + Docker green | Not needed |
 | G5 | Gülsüm | KAN-44 | SR-08, SR-09, SR-11 in the browser | `e2e/ui-journey.mjs` | `de80035` → [51977056089](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/51977056089) → start button missing | `4ad4403` → [51977069503](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/51977069503) ✔ | Not needed |
 | G6 | Gülsüm | KAN-44 | SR-09, SR-12 in the browser | `e2e/ui-journey.mjs` | `869794b` → [52593983846](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52593983846) → `Assertion failed: supervisor can close a resolved ticket (SR-09)` | `4c3f3d2` ✔ journey and 86 backend tests | Not needed |
+| G7 | Gülsüm | KAN-24 | SR-14 | `TicketDashboardApiTest` (IT14, IT15), `e2e/ui-journey.mjs` | `e678ed1` → [52604262198](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52604262198) → `Status expected:<403> but was:<200>`; overdue count: `expected:<200> but was:<404>` | `c7c63d0` ✔ 119 tests and journey | Access check shared in `requireDashboardAccess` |
 | R1 | Rümeysa | KAN-47 (D-07) | SR-12 | `TicketLifecycleClosureTest` | `f951f53` → [52293103166](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52293103166) (run on retained branch) → `expected: <RESOLVED> but was: <CLOSED>` | `3c685bb` → [52106179231](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52106179231) ✔ | Not needed |
 | R2 | Rümeysa | KAN-47 (D-06) | SR-09, NFR-03 | `TicketLifecycleClosureTest`, `TicketResolutionTest` | `1984131` → `expected: <PermissionDeniedException> but was: <IllegalStateException>` (2 failures; reproduced locally on 29 Dec, no CI run of its own) | `4c1bcbd` ✔ | Not needed |
 | R3 | Rümeysa | KAN-47 | SR-09 (supervisor close) | `TicketLifecycleClosureTest.shouldAllowSupervisorToCloseResolvedTicket_SR09` | `1009890` → `PermissionDenied: Only the ticket creator can reopen or close this ticket` (reproduced locally on 29 Dec, no CI run of its own) | `a4ed8f1` → [52147116892](https://github.com/GulsumCey1an/it-help-desk-system/actions/runs/52147116892) ✔ | Not needed |
@@ -35,6 +36,8 @@ Every revision below is preserved in Git. Red revisions that were never merged k
 - **G4** — the test was changed to require a distinguishable permission error; the existing implementation threw `IllegalStateException`, which the API layer would have to map to 409 instead of 403. The failure shows that permission errors were not distinguishable from state conflicts.
 
 No Red was produced by an environment problem: in every Red run the other test classes passed (see "Tests run" lines in the evidence files).
+
+`TicketTransitionMatrixTest` and `TicketStatusPermissionApiTest` (KAN-18) are not listed as cycles: they were written after the code and passed at once.
 
 ## 3. Process rule
 Process rule adopted after H1/H2 (process improvement PI-2): **push the RED commit alone and wait for the failing CI run before committing GREEN.**

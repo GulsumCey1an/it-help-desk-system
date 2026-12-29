@@ -25,7 +25,6 @@ Running from source, health check and rollback: [setup and rollback guide](docs/
 
 ## Known limitations
 - Tickets are kept in memory; a restart restores the synthetic demo data. The H2/JDBC adapter is tested but not yet used by the running application.
-- Counts by status and priority are available through the API only. The web page filters the ticket list by status and priority.
 - The escalation alert is written to the application log; e-mail is out of scope.
 - Identity is simulated with an `X-User-Id` header; there is no real login.
 

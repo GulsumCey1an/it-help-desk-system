@@ -26,12 +26,14 @@
 | 11 | The alert to the IT manager is written to the log, not sent by e-mail | SR-17 | Deferred: e-mail expected in the next version |
 | 12 | Counts by status and priority are not in the web page | SR-14 | Deferred to a later version |
 
+**After the session:** the counts of row 12 were added to the web page later on 29 Dec (KAN-24). They were not shown to the client, so the decision above is unchanged.
+
 ## Outcome
 | Question | Answer |
 |---|---|
 | Is the release accepted? | Yes, with the two deferred items |
 | Defects to fix before delivery | None requested |
-| Items deferred, with their risk | E-mail alert: the IT manager may notice an escalation late, because the log must be checked. Counts in the web page: the workload overview needs an API call. |
+| Items deferred, with their risk | E-mail alert: the IT manager may notice an escalation late, because the log must be checked. Counts in the web page: no remaining risk, delivered after the session. |
 
 ## Demonstration checklist
 Prepared for the session. The notes do not record which steps were run live.
@@ -53,4 +55,4 @@ Start the tagged release with the quick start in `README.md`.
 | 11 | CR-01 | Escalate an overdue HIGH ticket | IT manager alerted; priority CRITICAL |
 | 12 | SR-14 | As Selin, view counts by status and priority | Counts match the ticket list |
 
-Rows 1–11 can be shown in the web page. Row 12 is available through the API only (`GET /api/tickets/counts-by-status`, `/counts-by-priority`). For rows 10 and 11, submit a CRITICAL ticket more than 2 h before the session and a HIGH ticket more than 8 h before it, and do not restart the application.
+All rows can be shown in the web page of release v1.0.0. For rows 10 and 11, submit a CRITICAL ticket more than 2 h before the session and a HIGH ticket more than 8 h before it, and do not restart the application.
