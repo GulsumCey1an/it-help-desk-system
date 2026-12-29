@@ -24,4 +24,5 @@ Lesson: for each time limit, test the exact limit and one minute after it.
 | Change | Test intentionally replaced | Regression |
 |---|---|---|
 | CR-02 (KAN-48) | `assignedTicketIsNotAnOpenBreach…`: an assigned ticket now stays overdue until work starts | 59 tests passed, CI run 49292003759 |
-| CR-01 (KAN-34) | None: new behaviour | PR #27 in review; final CI run to be added after merge |
+| CR-01 (KAN-34) | None: new behaviour | 80 tests passed, CI run 52288758965; `main` after the merge: CI run 52289370743 |
+| KAN-47 (D-06, D-07, SR-09) | `TicketLifecycleClosureTest` and `TicketResolutionTest`: expected exception type and final status corrected | 86 tests passed together with the boundary test (29 Dec, local `mvn verify`) |

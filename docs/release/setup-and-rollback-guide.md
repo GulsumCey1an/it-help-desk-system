@@ -10,17 +10,17 @@ Option A (container): Docker 24+ with Compose. Option B (jar from source): Java 
 git clone https://github.com/GulsumCey1an/it-help-desk-system.git
 cd it-help-desk-system
 # A: released image (after the first release tag exists)
-IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v0.4.0 docker compose up -d
+IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v1.0.0 docker compose up -d
 # A': build locally from the checked-out revision (jar first, see Dockerfile)
 (cd backend && mvn -B -DskipTests package) && docker compose up -d --build
 # B: jar
-cd backend && mvn -B clean verify && java -jar target/it-helpdesk-backend-0.5.0.jar
+cd backend && mvn -B clean verify && java -jar target/it-helpdesk-backend-1.0.0.jar
 ```
 **C: released jar (no Maven, no Docker)** — download the jar from the release page and start it from the folder that holds it:
 ```bash
 mkdir -p ~/helpdesk && cd ~/helpdesk
-curl -LO https://github.com/GulsumCey1an/it-help-desk-system/releases/download/v0.5.0/it-helpdesk-backend-0.5.0.jar
-java -jar it-helpdesk-backend-0.5.0.jar
+curl -LO https://github.com/GulsumCey1an/it-help-desk-system/releases/download/v1.0.0/it-helpdesk-backend-1.0.0.jar
+java -jar it-helpdesk-backend-1.0.0.jar
 ```
 **IntelliJ IDEA:** open `backend/pom.xml` as a Maven project and run `HelpDeskApplication`. If the first build fails with `release version 5 not supported`, the Maven dependencies were not loaded yet: use *Maven → Reload project* (found in the independent setup attempt, 26 Dec).
 
@@ -49,6 +49,5 @@ Without Docker (released jars): stop the running version with **Ctrl+C** (port 8
 ## 5. Records (fill in when performed)
 | Date | Activity | Person (not the author) | Result / problems | Improvement made |
 |---|---|---|---|---|
-| — | Independent setup attempt | — | — | — |
 | 26–27 Dec 2026 | Independent setup attempt (KAN-38): Windows, IntelliJ IDEA 2024.1.1, Java 22; `main` (de13965) from IntelliJ, then released jar v0.4.0 with `java -jar` | Rümeysa Keten | Started; `/actuator/health` UP, `/actuator/info` version 0.4.0. First build failed with `release version 5 not supported` until the Maven project was reloaded | IntelliJ note and released-jar option (C) added to §1–2 |
 | 28 Dec 2026 | Rollback rehearsal v0.5.0 → v0.4.0 (KAN-38): macOS, released jars, `java -jar` | Furkan Üstüncan (author of the guide; the rehearsal checks the procedure, the independent attempt is the row above) | 15:01:44 v0.5.0: info `0.5.0`, health UP, `POST /api/tickets/escalations` 200. 15:04:26 after rollback: info `0.4.0`, health UP, escalation endpoint 405 (feature absent, so the previous version really runs). ≈ 3 min. First start of v0.4.0 failed with `Unable to access jarfile` (wrong folder) | Jar rollback steps added to §4 |

@@ -26,7 +26,7 @@ Start the tagged release with the quick start in `README.md`. The role-player gi
 | 11 | CR-01 | Escalate an overdue HIGH ticket | IT manager alerted; priority CRITICAL | | |
 | 12 | SR-14 | As Selin, view counts by status and priority | Counts match the ticket list | | |
 
-Rows 8 and 9 need KAN-47, row 11 needs PR #27. For rows 10 and 11, submit a CRITICAL ticket more than 2 h before the session and a HIGH ticket more than 8 h before it, and do not restart the application.
+Rows 1–11 can be shown in the web page. Row 12 is available through the API only (`GET /api/tickets/counts-by-status`, `/counts-by-priority`). For rows 10 and 11, submit a CRITICAL ticket more than 2 h before the session and a HIGH ticket more than 8 h before it, and do not restart the application.
 
 ## Outcome
 | Question | Answer |
