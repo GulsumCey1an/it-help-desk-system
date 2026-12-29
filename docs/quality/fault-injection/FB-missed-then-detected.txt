@@ -1,0 +1,12 @@
+Controlled fault F-B in an isolated copy of 470d076 (local run, 26 Dec 2026, Temurin 21)
+Ticket.java:104  compareTo(REOPEN_WINDOW) > 0  ->  compareTo(REOPEN_WINDOW) >= 0
+
+1) Existing suite. Command: mvn clean test
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
+
+2) With the new test of 70fbd6e. Command: mvn clean test -Dtest=TicketReopenBoundaryTest
+[ERROR]   TicketReopenBoundaryTest.reopenIsAcceptedExactly72HoursAfterResolution_SR12:32 » IllegalState Ticket cannot be reopened after 72 hours
+[ERROR] Tests run: 2, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] com.helpdesk.domain.TicketReopenBoundaryTest.reopenIsAcceptedExactly72HoursAfterResolution_SR12 -- Time elapsed: 0.038 s <<< ERROR!
+[INFO] BUILD FAILURE

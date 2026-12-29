@@ -86,7 +86,7 @@ Assessed 14 Dec 2026 (updated 19:40, after merges and release v0.4.0) against *S
 | 7.6 | ≥3 integration tests | 3 | Verified | IT01–IT10, health, NFR-01 |
 | 7.7 | ≥3 acceptance scenarios | 3 | Verified | AT01–AT03 + UI journey |
 | 7.8 | Coverage of core reported, scope stated, ≥80 % | 3 | Verified | 95.0 % lines core (domain+service), gate enforced |
-| 7.9 | Controlled fault injection | 5 | Missing | KAN-43 |
+| 7.9 | Controlled fault injection | 5 | Verified | `quality/fault-injection.md` (KAN-43): one fault detected, one missed and covered by a new boundary test |
 | 7.10 | Requirement change through tests + regression | 4 | Verified | CR-02: removed test listed, revised tests RED→GREEN, full regression (PR #18) |
 
 ## §8 CI, delivery, operation
