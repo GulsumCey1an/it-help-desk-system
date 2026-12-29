@@ -137,6 +137,7 @@ IDs SR-01…SR-04 and SR-10 keep the numbering already used in the test names co
 | SR-15 | The system shall mark a ticket as *overdue* when no technician has started work (status `OPEN` or `ASSIGNED`) at a time later than its SLA deadline (v1.1, CR-02; was: still `OPEN`), evaluated against a controlled clock. | UR-08 | KAN-9; A-03 | Make breaches visible | Should | SR-10 | Planned | 1.0 | Unit (deadline −1 min / exact / +1 min) |
 | SR-18 | The system shall allow a supervisor to hand an ASSIGNED or IN_PROGRESS ticket to another technician only if the request names the currently assigned technician; the ticket shall return to ASSIGNED and an audit entry shall record both technicians. Otherwise the request shall be rejected without change. | UR-04 | KAN-13; SC-2 | Ownership changes without silent overwrite | Could | SR-03 | Proposed by Furkan Üstüncan 14 Dec (implemented in PR #16), pending team approval | 1.1-draft | Unit `TicketReassignmentTest`, IT10 |
 | SR-16 | Every state-changing operation shall append an immutable audit entry with previous state, new state, actor, timestamp and note. | UR-04, UR-05 | Topic 4; STK-4 | Accountability | Must | — | Implemented for create/assign | 1.0 | Unit |
+| SR-17 | When a supervisor runs the escalation check, the system shall escalate every overdue ticket (SR-15): raise a non-`CRITICAL` priority by one level, start a new response window of the resulting priority from the escalation time, write an audit entry and return the ticket in the alert list for the IT manager. A ticket that is not overdue shall stay unchanged, and a request by any other role shall be rejected without change (decision table DT-3). | UR-08 | CR-01 (client decision, 14 Dec) | Urgent breaches get attention | Should | SR-10, SR-15 | Implemented in PR #27 (in review) | 1.2 | Unit (deadline exact / +1 min), service, API integration |
 
 ### 4.2 Non-functional requirements (measurable)
 | ID | Requirement (measure, threshold, conditions) | Level/Nature | Source | Priority | Status | Verification |
@@ -219,6 +220,20 @@ Boundaries to test: exactly 72 h 00 min → accept; 72 h + 1 min → reject; reo
 | Actor is assigned technician | – | – | – | Y | N |
 | **Outcome** | Visible | Visible | Not permitted | Visible | Not permitted |
 
+### 5.5a Decision table DT-3 — Escalation check (SR-17, CR-01)
+| Condition / action | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Requested by a supervisor | No | Yes | Yes | Yes |
+| Ticket overdue (SR-15) | – | No | Yes | Yes |
+| Priority is `CRITICAL` | – | – | No | Yes |
+| **Action: reject (403), no change** | X | | | |
+| **Action: no change, not in alert list** | | X | | |
+| **Action: raise priority one level** | | | X | |
+| **Action: keep `CRITICAL`** | | | | X |
+| **Action: new response window, audit entry, alert** | | | X | X |
+
+At exactly the deadline the ticket is not overdue (R2).
+
 ### 5.6 Detailed scenarios
 
 **SC-1 Submit and track a ticket (UR-01, UR-02; SR-01, SR-02, SR-05, SR-06, SR-07)**
@@ -238,12 +253,12 @@ Boundaries to test: exactly 72 h 00 min → accept; 72 h + 1 min → reject; reo
 **SC-3 Resolve, reopen and reopen limit (UR-05, UR-06; SR-08, SR-09, SR-11, SR-12)**
 - *Initial state:* `HD-000004` ASSIGNED to Mert; controlled clock 15 Dec 10:00.
 - *Normal flow:* Mert starts work (IN_PROGRESS), resolves with note "Replaced HDMI cable and tested output" at 11:00 (RESOLVED). On 17 Dec Elif reports it still fails and reopens (REOPENED, reopenCount 1). Selin re-assigns to Mert, who resolves again on 18 Dec 09:00. Elif reopens again on 19 Dec (reopenCount 2). After the third resolution Elif's further reopen attempt is rejected ("reopen limit reached").
-- *Exceptions:* resolution note "fixed" (5 chars) → rejected; reopen on 25 Dec 09:01 (168 h + 1 min after resolution) → rejected; Mert attempts to reopen → not permitted.
+- *Exceptions:* resolution note "fixed" (5 chars) → rejected; reopen on 21 Dec 09:01 (72 h + 1 min after the resolution of 18 Dec 09:00) → rejected; Mert attempts to reopen → not permitted.
 - *Final state:* RESOLVED with reopenCount 2; Elif or Selin may close it.
 
 **SC-4 Response deadline boundary (UR-08; SR-10, SR-15)**
 - *Initial state:* CRITICAL ticket created 14 Dec 12:00 → deadline 14:00.
-- *Flow:* at 13:59 the ticket is not overdue; at 14:00 it is not overdue; at 14:01 it is overdue while still OPEN. Once assigned it is no longer counted as an open breach (A-03).
+- *Flow:* at 13:59 the ticket is not overdue; at 14:00 it is not overdue; at 14:01 it is overdue. Assigning it does not end the breach; it stays overdue until a technician starts work (A-03, CR-02).
 
 ### 5.7 Acceptance criteria of implemented work items (Given–When–Then)
 | ID | Work item | Criterion |
@@ -302,4 +317,4 @@ Decisions and trade-offs:
 Ambiguity resolution example: KAN story text said tickets have "response deadlines" without defining a response. Two interpretations (A-03) give different overdue results for a ticket that is assigned but not started. The team adopted the narrower, already-implementable interpretation for the baseline, recorded it as Q-1 and made SR-15 depend on it so that a decision in E-2 has a known impact (SR-10, SR-15, tests `SlaPolicyTest`).
 
 ## 9. Change history
-See `change-log.md`. Version 1.0 is the first baseline (14 Dec 2026).
+See `change-log.md`. Version 1.0 is the first baseline (14 Dec 2026); 1.1 records the client decisions of 14 Dec; 1.2 (26 Dec 2026) adds SR-17 and DT-3 for CR-01 and aligns scenarios SC-3 and SC-4 with the client decisions.

@@ -20,3 +20,10 @@ Course rule: record purpose and important outputs adopted from generative AI; ve
 | 2026-12-28 | Furkan | Claude | Step-by-step commands for Furkan's rollback rehearsal (run by Furkan on his laptop), recording of the results in Jira KAN-38 and the setup guide; review texts for PR #26 and #32 (posted under Furkan's account with his approval); CI run of Rümeysa's existing Red commit f951f53 on branch `feature/KAN-47-tdd-red-evidence`; KAN-46 demo and defense notes (Claude Doc) | KAN-38, PR #26, #32, #34 | Rollback outputs copied from Furkan's terminal; the Red run uses Rümeysa's unchanged commit |
 
 Record further assistance and actual verification here. Do not mark pending reviews as completed.
+
+## Final phase
+| Date | Member | Tool | Purpose | Output adopted | Verification / corrections |
+|---|---|---|---|---|---|
+| 2026-12-26 | Gülsüm | Claude | Check of course guide against repository and Jira; quick start, SR-17/DT-3 text, scenario corrections; update of traceability, compliance and contribution records | `README.md` and the documents changed in the same pull request | Statuses checked against `main` at `470d076` and the GitHub review history; to be read by Gülsüm and reviewed by another member |
+| 2026-12-26 | Gülsüm | Claude | KAN-43 fault-injection exercise and boundary test; KAN-44 acceptance form; KAN-45 final report draft | `TicketReopenBoundaryTest`, `quality/fault-injection.md`, `requirements/client/final-acceptance-session.md`, `reports/Final_Report.md` | Test results are real local runs with saved output; acceptance results left empty until the session is held; report to be checked by Gülsüm |
+| 2026-12-26 | Gülsüm | Claude | KAN-44: status actions in the web page, browser journey first | `app.js`, `index.html`, `app.css`, `e2e/ui-journey.mjs` | Journey failed before the change (no start button) and passed after it; 66 backend tests green; to be reviewed by another member |
