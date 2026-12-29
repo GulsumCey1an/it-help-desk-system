@@ -51,7 +51,7 @@ class TicketLifecycleClosureTest {
         expiredTicket.resolve("Cleared rollers and tested print", technician, now.plusHours(1));
 
         // KAN-19: Only creator may reopen or close
-        assertThrows(IllegalStateException.class, () ->
+        assertThrows(PermissionDeniedException.class, () ->
             expiredTicket.reopen(otherUser, now.plusHours(2))
         );
 
@@ -77,5 +77,27 @@ class TicketLifecycleClosureTest {
             limitTicket.reopen(requester, now.plusHours(7))
         );
         assertEquals(TicketStatus.RESOLVED, limitTicket.getStatus());
+    }
+
+    @Test
+    void shouldAllowSupervisorToCloseResolvedTicket_SR09() {
+        User requester = new User(1L, "Hatice Nur", "hatice@uni.edu.tr", Role.END_USER);
+        User supervisor = new User(2L, "Ahmet Yılmaz", "ahmet@uni.edu.tr", Role.SUPERVISOR);
+        User technician = new User(3L, "Mehmet Kaya", "mehmet@uni.edu.tr", Role.TECHNICIAN);
+        LocalDateTime now = LocalDateTime.of(2026, 12, 14, 14, 0);
+
+        Ticket ticket = new Ticket("Printer Jam", "Paper jam in Lab 2", "HARDWARE", Priority.LOW, requester, now);
+        ticket.assignTo(technician, supervisor, now.plusMinutes(10));
+        ticket.startWork(technician, now.plusMinutes(20));
+        ticket.resolve("Cleared rollers and tested print", technician, now.plusHours(1));
+
+        // A technician may not close the ticket
+        assertThrows(PermissionDeniedException.class, () ->
+                ticket.close(technician, now.plusHours(2))
+        );
+
+        // A supervisor may close it
+        ticket.close(supervisor, now.plusHours(3));
+        assertEquals(TicketStatus.CLOSED, ticket.getStatus());
     }
 }

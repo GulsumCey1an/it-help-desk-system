@@ -116,20 +116,28 @@ public class Ticket {
                 "Ticket reopened by creator (attempt " + this.reopenCount + ")"));
     }
 
-    public void close(User requester, LocalDateTime timestamp) {
+    /** SR-09: the requester or a supervisor closes a RESOLVED ticket. */
+    public void close(User actor, LocalDateTime timestamp) {
         if (this.status != TicketStatus.RESOLVED) {
             throw new IllegalStateException("Only resolved tickets can be closed");
         }
-        validateCreatorAction(requester, timestamp);
+        boolean isCreator = this.creator.equals(actor);
+        boolean isSupervisor = actor != null && actor.getRole() == Role.SUPERVISOR;
+        if (!isCreator && !isSupervisor) {
+            throw new PermissionDeniedException("Only the ticket creator or a supervisor can close this ticket");
+        }
+        if (timestamp == null) {
+            throw new IllegalArgumentException("Timestamp is required");
+        }
 
         this.status = TicketStatus.CLOSED;
-        this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.CLOSED, requester, timestamp,
-                "Ticket confirmed and closed by creator"));
+        this.auditLogs.add(new AuditLog(TicketStatus.RESOLVED, TicketStatus.CLOSED, actor, timestamp,
+                isCreator ? "Ticket confirmed and closed by creator" : "Ticket closed by supervisor"));
     }
 
     private void validateCreatorAction(User requester, LocalDateTime timestamp) {
         if (requester == null || !requester.equals(this.creator)) {
-            throw new IllegalStateException("Only the ticket creator can reopen or close this ticket");
+            throw new PermissionDeniedException("Only the ticket creator can reopen or close this ticket");
         }
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp is required");
@@ -138,7 +146,7 @@ public class Ticket {
 
     private void validateAssignedTechnicianAction(User technician, LocalDateTime timestamp) {
         if (technician == null || !technician.equals(this.assignedTechnician)) {
-            throw new IllegalStateException("Only the assigned technician can update or resolve this ticket");
+            throw new PermissionDeniedException("Only the assigned technician can update or resolve this ticket");
         }
         if (timestamp == null) {
             throw new IllegalArgumentException("Timestamp is required");
