@@ -22,6 +22,7 @@ try {
   expect(elifRows.length > 0 && elifRows.every((n) => n === 'Elif Demir'), 'requester list contains only own tickets');
   await shot('01-requester-my-tickets');
   expect(await page.isHidden('#escalateBtn'), 'requester has no escalation button (CR-01)');
+  expect(!(await page.isVisible('#dashboard')), 'requester does not see the workload counts (SR-14)');
 
   await page.click('#navNew');
   await page.fill('#fTitle', '   ');
@@ -47,6 +48,14 @@ try {
 
   await actAs(20); // Selin, supervisor
   expect((await page.textContent('#listTitle')) === 'All tickets', 'supervisor sees all tickets');
+  await page.waitForSelector('#dashboard:not([hidden])', { timeout: 5000 });
+  const openRows = await page.$$eval('#ticketRows .st-OPEN', (b) => b.length);
+  const allRows = await page.$$eval('#ticketRows tr', (r) => r.length);
+  const number = async (selector) => Number(await page.textContent(selector));
+  expect(openRows > 0 && (await number('#count-OPEN')) === openRows, 'open count matches the ticket list (SR-14)');
+  const byPriority = await page.$$eval('#countsPriority .count-value', (c) => c.reduce((sum, x) => sum + Number(x.textContent), 0));
+  expect(byPriority === allRows, 'priority counts add up to all tickets (SR-14)');
+  expect((await number('#count-OVERDUE')) === 0, 'no demo ticket is overdue (SR-14)');
   await shot('04-supervisor-all-tickets');
   expect(await page.isVisible('#escalateBtn'), 'supervisor can run the escalation check (CR-01)');
   await page.click(`#ticketRows tr[data-id="${newId}"]`);
