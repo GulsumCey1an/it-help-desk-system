@@ -122,8 +122,9 @@ public class TicketService {
         return repository.save(ticket);
     }
 
-   /** KAN-25: counts all tickets grouped by their current status, including zero-count statuses. */
-    public Map<TicketStatus, Long> countTicketsByStatus() {
+    /** SR-14 (KAN-25): counts all tickets by status for a supervisor, including zero-count statuses. */
+    public Map<TicketStatus, Long> countTicketsByStatus(User viewer) {
+        requireDashboardAccess(viewer);
         Map<TicketStatus, Long> counts = new EnumMap<>(TicketStatus.class);
         for (TicketStatus status : TicketStatus.values()) {
             counts.put(status, 0L);
@@ -134,8 +135,9 @@ public class TicketService {
         return counts;
     }
 
-    /** KAN-26: counts all tickets grouped by their assigned priority, including zero-count priorities. */
-    public Map<Priority, Long> countTicketsByPriority() {
+    /** SR-14 (KAN-26): counts all tickets by priority for a supervisor, including zero-count priorities. */
+    public Map<Priority, Long> countTicketsByPriority(User viewer) {
+        requireDashboardAccess(viewer);
         Map<Priority, Long> counts = new EnumMap<>(Priority.class);
         for (Priority priority : Priority.values()) {
             counts.put(priority, 0L);
@@ -146,6 +148,18 @@ public class TicketService {
         return counts;
     }
 
+    /** SR-14, SR-15 (KAN-24): number of tickets that are overdue now, for a supervisor. */
+    public long countOverdueTickets(User viewer) {
+        requireDashboardAccess(viewer);
+        LocalDateTime now = LocalDateTime.now(clock);
+        return repository.findAll().stream().filter(ticket -> ticket.isOverdue(now)).count();
+    }
+
+    private static void requireDashboardAccess(User viewer) {
+        if (viewer == null || viewer.getRole() != Role.SUPERVISOR) {
+            throw new PermissionDeniedException("Only a supervisor can view the workload counts");
+        }
+    }
 
     /** CR-01 / SR-17 (KAN-34): escalate every overdue ticket and return them as the alert list for the IT manager. */
     public List<Ticket> escalateOverdueTickets(User supervisor) {
