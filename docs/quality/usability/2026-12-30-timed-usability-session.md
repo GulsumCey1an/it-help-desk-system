@@ -63,4 +63,4 @@ To complete all three tasks defined in `elicitation.md` §3 separately, an addit
 - The page was translated by Chrome, so participants did not see the original English texts. "Open" appeared as "Aç" in the list.
 - The application was not restarted before K3. The ticket of K2 was still in the list, so the start state of K3 was not identical.
 - Three participants are a small sample.
-- Only T1 (submit a ticket) and T2 (find its status) were timed, because NFR-02 covers these two tasks. T3 (assign a ticket as supervisor) was not part of this session.
+- - In the 30 December session, only T1 (submit a ticket) and T2 (find its status) were timed; T3 (assign a ticket as supervisor) was added later in the 31 December follow-up run above.
