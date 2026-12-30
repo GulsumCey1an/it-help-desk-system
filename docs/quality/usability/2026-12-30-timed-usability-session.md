@@ -1,0 +1,47 @@
+# Timed Usability Session (NFR-02, KAN-42) — 30 December 2026
+
+Follow-up to the session of 14 December 2026, in which task times were not measured.
+
+| Item | Value |
+|---|---|
+| Date / time | 30 Dec 2026, about 22:35–22:55 |
+| Place | Student dormitory |
+| Facilitator | Rümeysa Keten |
+| Participants | 3 different people (K1–K3), none of them a team member; K2 and K3 had not watched an earlier run |
+| System | Released jar v1.0.0, Java 21.0.2, Windows, Chrome with automatic translation of the page into Turkish |
+| Start state | Requester "Elif Demir" selected, demo tickets loaded |
+| Task (read aloud, translated) | "The printer in the classroom is broken. Report it on this site, then find the status of your report and tell me." |
+| Measurement | Phone stopwatch, from the end of the instruction until the participant's answer |
+
+## Results
+| | K1 | K2 | K3 |
+|---|---|---|---|
+| Time | 1:26 | 2:08 | 0:36 |
+| Ticket submitted | Yes (HD-000005, 22:36) | Yes (HD-000004, 22:49) | Yes (HD-000005, 22:54) |
+| Found the status of the own ticket | Not certain: could not say which ticket the answer referred to | No: did not find the own ticket and chose another one | Yes |
+| Filters at the end | Status Open, priority Low | Status Open, priority Low | None |
+| Help from the facilitator | None | None | None |
+| Counted as success at first attempt | No | No | Yes |
+
+The application was restarted between K1 and K2, so ticket numbers start again.
+
+## Result against NFR-02
+| Criterion | Result |
+|---|---|
+| At least 3 participants | 3: met |
+| Each finishes in 3 minutes or less | All runs ended within 3 minutes, but only K3 clearly completed the whole task |
+| At least 2 of 3 succeed at the first attempt | **1 of 3: not met** |
+
+**Verdict: NFR-02 is not met in this session.** Submitting a ticket worked for all three participants; finding its status afterwards did not.
+
+## Finding
+**A new ticket can be hidden by the list filters.** K1 and K2 had the filters "Open" and "Low" selected. Their new tickets had priority Medium, so the list did not show them. The only ticket shown was the demo ticket HD-000003 (licence request), which both confused with their own. The new ticket was open in the details panel at the same time, but this was not enough. K3 used no filter and found the ticket.
+
+Cause in the code: `submitTicket()` in `app.js` reloads the list with the current filters and does not clear them.
+
+**Proposed correction (not implemented):** clear both filters after a ticket is submitted, then repeat the test with new participants.
+
+## Limits of this session
+- The page was translated by Chrome, so participants did not see the original English texts. "Open" appeared as "Aç" in the list.
+- The application was not restarted before K3. The ticket of K2 was still in the list, so the start state of K3 was not identical.
+- Three participants are a small sample.
