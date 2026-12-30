@@ -203,6 +203,9 @@ async function submitTicket(event) {
         const created = await api('/api/tickets', { method: 'POST', body: JSON.stringify(payload) });
         $('ticketForm').reset();
         $('fPriority').value = 'MEDIUM';
+        // Clear list filters so the newly submitted ticket is always visible (KAN-49)
+        if ($('filterStatus')) $('filterStatus').value = '';
+        if ($('filterPriority')) $('filterPriority').value = '';
         showView('tickets');
         await loadTickets();
         await openTicket(created.id);
