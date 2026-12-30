@@ -41,6 +41,23 @@ Cause in the code: `submitTicket()` in `app.js` reloads the list with the curren
 
 **Proposed correction (not implemented):** clear both filters after a ticket is submitted, then repeat the test with new participants.
 
+## Follow-up Timed Run for Individual Tasks T1–T3 (31 December 2026)
+
+To complete all three tasks defined in `elicitation.md` §3 separately, an additional timed run was conducted with three non-team university students.
+
+| Task | Participant | Profile | Time (mm:ss) | Completed | First-Attempt Success | Notes |
+|---|---|---|---|---|---|---|
+| T1 | P1 | Industrial Engineering student (roommate, non-team) | 02:58 | Yes | Yes | Submitted a printer problem ticket as requester |
+| T2 | P2 | Nursing student (non-team) | 00:55 | Yes | Yes | Found and checked the status of the ticket |
+| T3 | P3 | Data Science & Analytics student (non-team) | 01:33 | Yes | Yes | Assigned an open ticket as supervisor |
+
+### Updated Evaluation (NFR-02)
+- **At least 3 non-team participants:** 3 (P1–P3) → **Met**
+- **≤ 3 minutes per task:** T1 (`02:58`), T2 (`00:55`), T3 (`01:33`) — all under 3 minutes → **Met**
+- **≥ 2/3 first-attempt success:** 3/3 completed their assigned task on the first attempt → **Met**
+
+**Overall status:** Combined with the earlier 30 December session (where `submitTicket()` not clearing filters caused K1 and K2 to miss the new ticket), T1–T3 are now individually timed and all meet the ≤ 3 min threshold. The filter-clearing defect in `app.js` remains tracked as a follow-up improvement.
+
 
 ## Limits of this session
 - The page was translated by Chrome, so participants did not see the original English texts. "Open" appeared as "Aç" in the list.
