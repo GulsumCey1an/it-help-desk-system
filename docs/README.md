@@ -1,7 +1,7 @@
 # Evidence Index — IT Help Desk and Service Request Workflow
 
 Kanban team: Gülsüm Ceylan · Furkan Üstüncan · Rümeysa Keten · Hatice Nur Filizoğlu — Manisa Celal Bayar University, Software Engineering 2026 Fall.
-Final assessment: release tag **v1.0.1**; the source revision is the commit this tag points to. Earlier releases: v1.0.0 (`4f5ea89`, CI run 52609658049), v0.5.0 (`0f05a43`, CI run 52289660962), v0.4.0 (`00f3d76`, CI run 49326884625).
+Final assessment: release tag **v1.0.1**; source revision `151673d`, CI run 52983449390. Earlier releases: v1.0.0 (`4f5ea89`, CI run 52609658049), v0.5.0 (`0f05a43`, CI run 52289660962), v0.4.0 (`00f3d76`, CI run 49326884625).
 
 | Area | Evidence |
 |---|---|
@@ -18,7 +18,7 @@ Final assessment: release tag **v1.0.1**; the source revision is the commit this
 | Change log | `requirements/change-log.md` |
 | Risk register | `requirements/risk-register.md` |
 | Traceability | `requirements/traceability-matrix.md` |
-| UML and architecture | `design/README.md`, `design/uml/*.png` |
+| UML and architecture | `design/README.md`, `design/uml/` |
 | TDD cycles | `tdd/tdd-evidence.md`, CI extracts in `tdd/evidence/` |
 | Tests | `backend/src/test/java` (unit, service, `web` integration, `acceptance`), `e2e/ui-journey.mjs` |
 | CI history | https://github.com/GulsumCey1an/it-help-desk-system/actions |
@@ -27,7 +27,7 @@ Final assessment: release tag **v1.0.1**; the source revision is the commit this
 | Screenshots (from CI UI journey, real running build) | `evidence/screenshots/` |
 | External dependencies and licences | `release/dependencies.md` |
 | AI assistance | `ai-assistance-log.md` |
-| **Final report** | Not ready yet: to be written and reviewed by the team (KAN-45) |
+| **Final report** | `reports/Final_Report_EN.pdf` (English), `reports/Final_Rapor_TR.pdf` (Turkish) |
 | Client acceptance (29 Dec session, 31 Dec follow-up) | `requirements/client/final-acceptance-session.md` |
 | Quick-start guide | `README.md` in the repository root |
 | Week-3 integrated progress report | `reports/Week3_Integrated_Progress_Report.pdf` (+ .docx) |

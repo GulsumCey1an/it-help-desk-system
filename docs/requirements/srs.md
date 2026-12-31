@@ -107,9 +107,9 @@ Classification dimension 1 = level (User), dimension 2 = nature (F = functional,
 | UR-03 | The supervisor shall be able to classify tickets by category and priority. | F | E-1 (KAN-7) | Routing and urgency | Must | UR-01 | Baseline | 1.0 | Test SR-13 |
 | UR-04 | The supervisor shall be able to assign each ticket to a responsible technician. | F | E-1 (KAN-11) | Clear ownership | Must | UR-01 | Baseline | 1.0 | Acceptance AT-03 |
 | UR-05 | A technician shall be able to progress assigned tickets and resolve them with a description of the solution. | F | E-1 (KAN-15, KAN-20) | Accountable resolution | Must | UR-04 | Baseline | 1.0 | Tests SR-08, SR-11 |
-| UR-06 | A requester shall be able to reopen a resolved ticket that was not fixed, within limits agreed with the IT unit. | F | E-1 (KAN-22, KAN-23); conflict STK-1/STK-3 | Quality feedback without endless loops | Should | UR-05 | Baseline (A-05 pending) | 1.0 | Test SR-12 |
+| UR-06 | A requester shall be able to reopen a resolved ticket that was not fixed, within limits agreed with the IT unit. | F | E-1 (KAN-22, KAN-23); conflict STK-1/STK-3 | Quality feedback without endless loops | Should | UR-05 | Baseline; A-05 decided by the client 14 Dec | 1.0 | Test SR-12 |
 | UR-07 | The supervisor shall be able to see an overview of current workload by status and priority. | F | E-1 (KAN-24) | Monitoring | Should | UR-01 | Baseline | 1.0 | Test SR-14 |
-| UR-08 | The IT unit expects every ticket to receive a response within a time that depends on its priority. | NF (performance of service) | E-1 (Topic 4 key rules) | Service-level accountability | Must | UR-03 | Baseline (A-03 pending) | 1.0 | Test SR-10 |
+| UR-08 | The IT unit expects every ticket to receive a response within a time that depends on its priority. | NF (performance of service) | E-1 (Topic 4 key rules) | Service-level accountability | Must | UR-03 | Baseline; A-03 closed by the client 14 Dec | 1.0 | Test SR-10 |
 
 ---
 
@@ -143,7 +143,7 @@ IDs SR-01…SR-04 and SR-10 keep the numbering already used in the test names co
 | ID | Requirement (measure, threshold, conditions) | Level/Nature | Source | Priority | Status | Verification |
 |---|---|---|---|---|---|---|
 | NFR-01 | **Performance.** With 1,000 synthetic tickets stored, the 95th-percentile server response time of `POST /api/tickets` and `GET /api/tickets` shall be ≤ 300 ms over 200 sequential requests each, measured in-process on the CI runner (`ubuntu-latest`, 2 vCPU) after 20 warm-up requests. | System / NF | STK-1, STK-3 | Should | Verified | Automated measurement test, results in `nfr-measurements.md` |
-| NFR-02 | **Usability.** At least 3 participants who are not team members, given only the start page, shall each submit a ticket and find its status in ≤ 3 minutes without assistance; ≥ 2 of 3 must succeed at first attempt. | User / NF | STK-1 | Should | Not met on v1.0.0 (30 Dec: 1 of 3); cause fixed in v1.0.1 (D-12), not repeated | Moderated test protocol E-3 |
+| NFR-02 | **Usability.** At least 3 participants who are not team members, given only the start page, shall each submit a ticket and find its status in ≤ 3 minutes without assistance; ≥ 2 of 3 must succeed at first attempt. | User / NF | STK-1 | Should | Not met on v1.0.0 (30 Dec: 1 of 3); cause fixed in v1.0.1 (D-12); met on v1.0.1 by the team's account (31 Dec: 3 of 3, reported times) | Moderated test protocol E-3 |
 | NFR-03 | **Access control.** For every protected operation (view other's ticket, assign, transition, classify), 100 % of requests by a non-permitted role shall be rejected (HTTP 403) and leave stored state unchanged. | System / NF | STK-6, STK-4 | Must | Verified | Automated authorization matrix |
 | NFR-04 | **Integrity of identifiers.** 1,000 tickets submitted from 10 concurrent threads shall receive 1,000 distinct IDs. | System / NF | SR-05 | Must | Verified at generator level | Concurrency unit test |
 | NFR-05 | **Maintainability / verification.** JaCoCo line coverage of the core scope (`com.helpdesk.domain`, `com.helpdesk.service`) shall be ≥ 80 % at final release; a full CI build with tests shall complete in ≤ 5 minutes. | Organizational / NF | Course guide | Must | Measured each CI run | JaCoCo report, CI duration |
@@ -198,8 +198,8 @@ IDs SR-01…SR-04 and SR-10 keep the numbering already used in the test names co
 | Function | Resolve ticket |
 | Requirements | SR-08, SR-09, SR-11 |
 | Inputs | ticket id, resolution note, current user |
-| Action | Check actor is the assigned technician → check status `IN_PROGRESS` → check note has ≥ 10 non-whitespace characters → store note and resolvedAt → status `RESOLVED` → audit entry. |
-| Failure | Note with 9 or fewer characters → validation error, state unchanged. |
+| Action | Check actor is the assigned technician → check status `IN_PROGRESS` → check note has ≥ 15 characters (without leading and trailing spaces) → store note and resolvedAt → status `RESOLVED` → audit entry. |
+| Failure | Note with 14 or fewer characters → validation error, state unchanged. |
 
 ### 5.4 Decision table DT-1 — Reopen request (SR-12)
 | Condition / Rule | R1 | R2 | R3 | R4 | R5 |
@@ -276,7 +276,7 @@ At exactly the deadline the ticket is not overdue (R2).
 ---
 
 ## 6. System models
-Diagrams are maintained as text sources in `docs/design/uml/` and rendered to PNG. They are consistent with SR-01…SR-16 and the code on `main`.
+Diagrams are maintained as editable sources (Mermaid or SVG) in `docs/design/uml/` and rendered to PNG. They are consistent with SR-01…SR-18 and the code on `main`.
 
 | Model | File | Related requirements |
 |---|---|---|

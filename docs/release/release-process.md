@@ -11,7 +11,7 @@ Owner: Furkan Üstüncan. Version 1.0 — 14 Dec 2026.
 | No force pushes, no deletion of `main` | Branch protection defaults |
 | Emergency exception | Only for a broken `main`; documented in the PR and followed by a review within 24 h |
 
-Observed before this policy: PR #3, #4, #9, #10 were merged by their author without review (process improvement PI-1).
+Observed before this policy: PR #1, #3, #4, #9, #10 were merged by their author without review (process improvement PI-1).
 
 ## 2. Pipeline gates (`.github/workflows/ci.yml`)
 1. `test-and-coverage`: `mvn verify` = compile → unit, service, integration and acceptance tests → JaCoCo report → **coverage gate** (`com.helpdesk.domain` and `com.helpdesk.service` ≥ 80 % lines, build fails otherwise) → jar.

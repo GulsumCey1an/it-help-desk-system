@@ -38,7 +38,7 @@ Assessed 31 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 3.5 | ≥6 UR, ≥12 SR, ≥4 measurable NFR | 2 | Verified | 8 UR, 18 SR, 7 NFR |
 | 3.6 | Per requirement: ID, statement, classification, source, rationale, priority, dependencies, status, version, verification | 2 | Verified | SRS tables |
 | 3.7 | ≥2 form-based specifications, ≥1 decision table | 2 | Verified | FS-1…FS-3; DT-1, DT-2, DT-3 |
-| 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Verified (NFR-02 partial) | NFR-01, 03, 04, 05, 06, 07 measured; NFR-02 timed on 30 Dec and not met on v1.0.0 (1 of 3); cause D-12 fixed in v1.0.1 |
+| 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Verified (NFR-02 partial) | NFR-01, 03, 04, 05, 06, 07 measured; NFR-02 timed on 30 Dec and not met on v1.0.0 (1 of 3); cause D-12 fixed in v1.0.1; repeated on 31 Dec, met by the team's account (3 of 3, reported times without a log) |
 | 3.9 | ≥3 detailed scenarios | 2 | Verified | SC-1…SC-4 |
 | 3.10 | Acceptance criteria for every implemented item | 2 | Verified | SRS §5.7 + Jira |
 | 3.11 | Validation with client/role-player; issues and decisions recorded | 2 | Verified | V-1 internal, V-2 role-player (validation-log.md) |
@@ -70,9 +70,9 @@ Assessed 31 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 6.1 | Instructor read access to repo, board, docs, CI | 1 | Verified (Jira: invitation by site admin 14 Dec) | Repository, docs and CI public; instructor invited to Jira by Hatice (site admin) |
 | 6.2 | Short-lived branches, PRs, task IDs in branches/commits | 1 | Verified | `feature/KAN-n-…` branches, commit prefixes |
 | 6.3 | Main protected: checks + review | 2 | Verified | Enabled 14 Dec by the owner: PR + 1 approval + `test-and-coverage` |
-| 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | Since 14 Dec every PR was approved by another member before merge; #3, #4, #9, #10 were merged without review and are reported as violations; two documentation commits in #36 were written by its reviewer |
+| 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | Since 14 Dec every PR was approved by another member before merge; #1, #3, #4, #9, #10 (all 14 Dec) were merged without review and are reported as violations; two documentation commits in #36 were written by its reviewer |
 | 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
-| 6.6 | Release tags tied to work and CI | 6 | Verified | v0.4.0 (run 49326884625), v0.5.0 (run 52289660962), v1.0.0 (run 52609658049); final tag v1.0.1 |
+| 6.6 | Release tags tied to work and CI | 6 | Verified | v0.4.0 (run 49326884625), v0.5.0 (run 52289660962), v1.0.0 (run 52609658049); v1.0.1 (run 52983449390), final |
 | 6.7 | Every student: requirements, tests, implementation, review | 6 | Verified | All four members, see `process/contribution-records.md` |
 
 ## §7 TDD and testing
