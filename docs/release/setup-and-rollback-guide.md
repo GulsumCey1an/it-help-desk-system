@@ -10,17 +10,17 @@ Option A (container): Docker 24+ with Compose. Option B (jar from source): Java 
 git clone https://github.com/GulsumCey1an/it-help-desk-system.git
 cd it-help-desk-system
 # A: released image (after the first release tag exists)
-IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v1.0.0 docker compose up -d
+IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v1.0.1 docker compose up -d
 # A': build locally from the checked-out revision (jar first, see Dockerfile)
 (cd backend && mvn -B -DskipTests package) && docker compose up -d --build
 # B: jar
-cd backend && mvn -B clean verify && java -jar target/it-helpdesk-backend-1.0.0.jar
+cd backend && mvn -B clean verify && java -jar target/it-helpdesk-backend-1.0.1.jar
 ```
 **C: released jar (no Maven, no Docker)** — download the jar from the release page and start it from the folder that holds it:
 ```bash
 mkdir -p ~/helpdesk && cd ~/helpdesk
-curl -LO https://github.com/GulsumCey1an/it-help-desk-system/releases/download/v1.0.0/it-helpdesk-backend-1.0.0.jar
-java -jar it-helpdesk-backend-1.0.0.jar
+curl -LO https://github.com/GulsumCey1an/it-help-desk-system/releases/download/v1.0.1/it-helpdesk-backend-1.0.1.jar
+java -jar it-helpdesk-backend-1.0.1.jar
 ```
 **IntelliJ IDEA:** open `backend/pom.xml` as a Maven project and run `HelpDeskApplication`. If the first build fails with `release version 5 not supported`, the Maven dependencies were not loaded yet: use *Maven → Reload project* (found in the independent setup attempt, 26 Dec).
 
@@ -44,10 +44,10 @@ Without Docker (released jars): stop the running version with **Ctrl+C** (port 8
 
 **Storage:** Docker Compose starts the `database` profile and keeps tickets in the volume `helpdesk-data`. A jar keeps tickets in memory; to keep them, set the profile and a folder first:
 ```bash
-SPRING_PROFILES_ACTIVE=database HELPDESK_DATA_DIR=./data java -jar it-helpdesk-backend-1.0.0.jar
+SPRING_PROFILES_ACTIVE=database HELPDESK_DATA_DIR=./data java -jar it-helpdesk-backend-1.0.1.jar
 ```
 ```powershell
-$env:SPRING_PROFILES_ACTIVE="database"; $env:HELPDESK_DATA_DIR="./data"; java -jar it-helpdesk-backend-1.0.0.jar
+$env:SPRING_PROFILES_ACTIVE="database"; $env:HELPDESK_DATA_DIR="./data"; java -jar it-helpdesk-backend-1.0.1.jar
 ```
 
 **Data compatibility:** v1.0.0 creates the tables if they are missing and changes no older data. Releases before v1.0.0 ignore the volume: after a rollback they show the demo data in memory, and the stored tickets are available again when v1.0.0 is started. A later schema change must ship with a migration script and a backward-compatible step, because replacing the image does not reverse a database migration.

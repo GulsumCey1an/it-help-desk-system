@@ -73,7 +73,7 @@ Course guide *Software Engineering Semester Project 2026 Fall*; Sommerville, *So
 |---|---|---|---|
 | E-1 | **Document analysis** of the course topic description (Topic 4), the team's initial Jira backlog (KAN-4…KAN-27, created 4–6 Dec 2026), and common service-desk practice (priority-based response targets, resolution/closure, reopening) | Performed 4–14 Dec 2026 | `elicitation.md` §1, Jira history |
 | E-2 | **Structured interview** with the simulated-client role-player (Supervisor + Head of Unit roles) | **Held 14 Dec 2026** with Doç. Dr. Barış Çukurbaşı as role-player | `client/2026-12-14-role-player-review.md`; guide `elicitation.md` §2 |
-| E-3 | **Prototype evaluation** of the working web increment with three non-team participants (feeds NFR-02) | **Held 14 Dec 2026** (3 non-team students; task times not yet timed) | `../quality/usability/2026-12-14-usability-evaluation.md` |
+| E-3 | **Prototype evaluation** of the working web increment with three non-team participants (feeds NFR-02) | **Held 14 Dec 2026** (3 non-team students); timed session 30 Dec | `../quality/usability/` |
 
 E-2 is the direct-stakeholder technique required by the course guide; it was held on 14 Dec and its decisions are recorded in v1.1 of this SRS and in `change-log.md`.
 
@@ -143,7 +143,7 @@ IDs SR-01…SR-04 and SR-10 keep the numbering already used in the test names co
 | ID | Requirement (measure, threshold, conditions) | Level/Nature | Source | Priority | Status | Verification |
 |---|---|---|---|---|---|---|
 | NFR-01 | **Performance.** With 1,000 synthetic tickets stored, the 95th-percentile server response time of `POST /api/tickets` and `GET /api/tickets` shall be ≤ 300 ms over 200 sequential requests each, measured in-process on the CI runner (`ubuntu-latest`, 2 vCPU) after 20 warm-up requests. | System / NF | STK-1, STK-3 | Should | Verified | Automated measurement test, results in `nfr-measurements.md` |
-| NFR-02 | **Usability.** At least 3 participants who are not team members, given only the start page, shall each submit a ticket and find its status in ≤ 3 minutes without assistance; ≥ 2 of 3 must succeed at first attempt. | User / NF | STK-1 | Should | Partially verified (task times not measured) | Moderated test protocol E-3 |
+| NFR-02 | **Usability.** At least 3 participants who are not team members, given only the start page, shall each submit a ticket and find its status in ≤ 3 minutes without assistance; ≥ 2 of 3 must succeed at first attempt. | User / NF | STK-1 | Should | Not met on v1.0.0 (30 Dec: 1 of 3); cause fixed in v1.0.1 (D-12), not repeated | Moderated test protocol E-3 |
 | NFR-03 | **Access control.** For every protected operation (view other's ticket, assign, transition, classify), 100 % of requests by a non-permitted role shall be rejected (HTTP 403) and leave stored state unchanged. | System / NF | STK-6, STK-4 | Must | Verified | Automated authorization matrix |
 | NFR-04 | **Integrity of identifiers.** 1,000 tickets submitted from 10 concurrent threads shall receive 1,000 distinct IDs. | System / NF | SR-05 | Must | Verified at generator level | Concurrency unit test |
 | NFR-05 | **Maintainability / verification.** JaCoCo line coverage of the core scope (`com.helpdesk.domain`, `com.helpdesk.service`) shall be ≥ 80 % at final release; a full CI build with tests shall complete in ≤ 5 minutes. | Organizational / NF | Course guide | Must | Measured each CI run | JaCoCo report, CI duration |

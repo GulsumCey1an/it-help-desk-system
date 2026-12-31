@@ -18,3 +18,9 @@ Current figures at release v0.4.0 (run 49326884625): 60 tests; core (domain + se
 | NFR-01 | `PerformanceNfr01Test` with the `database` profile | Local Windows PC, in-process, 1,000 stored tickets | POST p95 1.8 ms; GET (supervisor, all tickets) p95 25.3 ms; threshold 300 ms |
 | NFR-03 | IT13, IT14, `TicketTransitionMatrixTest` | Local run, revision `faa6cd3` | Transitions and workload counts now covered |
 | NFR-05 | JaCoCo | Local run, revision `faa6cd3`, 122 tests | Core 96.8 % lines (300/310) |
+
+## Update 31 Dec 2026
+| NFR | Check | Conditions | Result |
+|---|---|---|---|
+| NFR-02 | Timed session, 3 non-team participants, submit and find status | Release v1.0.0, 30 Dec | 1:26, 2:08, 0:36; 1 of 3 found the own ticket: **not met**. Cause D-12 fixed in v1.0.1, not repeated yet |
+| NFR-02 | Single tasks T1, T2, T3, one participant each | 31 Dec | 2:58, 0:55, 1:33; supporting evidence only |

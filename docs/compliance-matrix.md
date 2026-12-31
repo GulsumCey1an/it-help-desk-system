@@ -1,6 +1,6 @@
 # Course Specification Compliance Matrix
 
-Assessed 29 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. **Verified** = evidence exists and was checked; **Partial** = some evidence, gaps named; **Missing** = no evidence yet; **N/A** = does not apply to a Kanban team. "Week" = checkpoint the item belongs to.
+Assessed 31 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. **Verified** = evidence exists and was checked; **Partial** = some evidence, gaps named; **Missing** = no evidence yet; **N/A** = does not apply to a Kanban team. "Week" = checkpoint the item belongs to.
 
 ## §1 Team formation and method
 | # | Requirement | Wk | Status | Evidence / gap |
@@ -13,7 +13,7 @@ Assessed 29 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 1.6 | TDD during development, not a separate phase | 2 | Verified | Red/Green/Refactor revisions on feature branches (`tdd/tdd-evidence.md`) |
 | 1.7 | Track WIP, throughput, cycle time, age; define cycle-time start/end | 3 | Verified | `process/kanban-metrics.md`, recomputed for the final phase (§5) |
 | 1.8 | At least one observed bottleneck + action | 3 | Verified | B-1 review bypass, B-2 review queue → pull rule, reviews, branch protection; Review 10 → 4 |
-| 1.9 | Regular improvement discussions | 3–6 | Verified | Team meeting 14 Dec (`process/meetings/`), improvement log PI-1…PI-7 |
+| 1.9 | Regular improvement discussions | 3–6 | Verified | Team meeting 14 Dec (`process/meetings/`), improvement log PI-1…PI-8 |
 | 1.10 | Sprint/velocity artefacts | — | N/A | Kanban team; none created |
 
 ## §2 Client, stakeholders, scope
@@ -38,7 +38,7 @@ Assessed 29 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 3.5 | ≥6 UR, ≥12 SR, ≥4 measurable NFR | 2 | Verified | 8 UR, 18 SR, 7 NFR |
 | 3.6 | Per requirement: ID, statement, classification, source, rationale, priority, dependencies, status, version, verification | 2 | Verified | SRS tables |
 | 3.7 | ≥2 form-based specifications, ≥1 decision table | 2 | Verified | FS-1…FS-3; DT-1, DT-2, DT-3 |
-| 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Verified (NFR-02 partial) | NFR-01, 03, 04, 05, 06, 07 measured; NFR-02 usability done without timing |
+| 3.8 | NFR with measure, threshold, conditions; checks demonstrated | 3 | Verified (NFR-02 partial) | NFR-01, 03, 04, 05, 06, 07 measured; NFR-02 timed on 30 Dec and not met on v1.0.0 (1 of 3); cause D-12 fixed in v1.0.1 |
 | 3.9 | ≥3 detailed scenarios | 2 | Verified | SC-1…SC-4 |
 | 3.10 | Acceptance criteria for every implemented item | 2 | Verified | SRS §5.7 + Jira |
 | 3.11 | Validation with client/role-player; issues and decisions recorded | 2 | Verified | V-1 internal, V-2 role-player (validation-log.md) |
@@ -70,9 +70,9 @@ Assessed 29 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 6.1 | Instructor read access to repo, board, docs, CI | 1 | Verified (Jira: invitation by site admin 14 Dec) | Repository, docs and CI public; instructor invited to Jira by Hatice (site admin) |
 | 6.2 | Short-lived branches, PRs, task IDs in branches/commits | 1 | Verified | `feature/KAN-n-…` branches, commit prefixes |
 | 6.3 | Main protected: checks + review | 2 | Verified | Enabled 14 Dec by the owner: PR + 1 approval + `test-and-coverage` |
-| 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | Since 14 Dec every PR was approved by another member before merge; #3, #4, #9, #10 were merged without review and are reported as violations |
+| 6.4 | Every feature/bug PR reviewed by another member | 2 | Verified (with documented exceptions) | Since 14 Dec every PR was approved by another member before merge; #3, #4, #9, #10 were merged without review and are reported as violations; two documentation commits in #36 were written by its reviewer |
 | 6.5 | No credentials / personal data | 1 | Verified | Synthetic data only; no secrets in repo |
-| 6.6 | Release tags tied to work and CI | 6 | Verified | v0.4.0 (run 49326884625), v0.5.0 (run 52289660962); final tag v1.0.0 |
+| 6.6 | Release tags tied to work and CI | 6 | Verified | v0.4.0 (run 49326884625), v0.5.0 (run 52289660962), v1.0.0 (run 52609658049); final tag v1.0.1 |
 | 6.7 | Every student: requirements, tests, implementation, review | 6 | Verified | All four members, see `process/contribution-records.md` |
 
 ## §7 TDD and testing
@@ -101,9 +101,9 @@ Assessed 29 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 ## §9 Defect learning and process metrics
 | # | Requirement | Wk | Status | Evidence / gap |
 |---|---|---|---|---|
-| 9.1 | Defect log with symptom, discovery, cause, severity, action, regression | 3 | Verified | `quality/defect-log.md` (D-01…D-11) |
-| 9.2 | ≥3 significant defects / exercises analysed; ≥1 lesson changes test/policy/pipeline | 6 | Verified | D-01…D-10 analysed; lessons changed policy (PI-2), pipeline (PI-5, D-10) and process (PI-7) |
-| 9.3 | ≥2 process improvements with before/after evidence | 6 | Verified | PI-2, PI-4, PI-5, PI-6, PI-7 with before/after |
+| 9.1 | Defect log with symptom, discovery, cause, severity, action, regression | 3 | Verified | `quality/defect-log.md` (D-01…D-12) |
+| 9.2 | ≥3 significant defects / exercises analysed; ≥1 lesson changes test/policy/pipeline | 6 | Verified | D-01…D-12 analysed; lessons changed policy (PI-2), pipeline (PI-5, D-10) and process (PI-7) |
+| 9.3 | ≥2 process improvements with before/after evidence | 6 | Verified | PI-2, PI-4, PI-5, PI-6, PI-7, PI-8 with before/after |
 
 ## §10–11 Checkpoints, DoD, demonstration
 | # | Requirement | Wk | Status | Evidence / gap |

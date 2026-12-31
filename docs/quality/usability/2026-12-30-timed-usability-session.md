@@ -58,9 +58,14 @@ To complete all three tasks defined in `elicitation.md` §3 separately, an addit
 
 **Overall status:** Combined with the earlier 30 December session (where `submitTicket()` not clearing filters caused K1 and K2 to miss the new ticket), T1–T3 are now individually timed and all meet the ≤ 3 min threshold. The filter-clearing defect in `app.js` remains tracked as a follow-up improvement.
 
+### Check against the requirement text (Gülsüm, 31 December 2026)
+NFR-02 asks that **each** of three participants submits a ticket **and** finds its status within 3 minutes, and that two of three succeed at the first attempt.
+- In the run of 31 December each participant did one task only. It shows that each task can be done in under 3 minutes, but not that one person completes both.
+- The only complete measurement is the session of 30 December: 1 of 3.
+- **Status: NFR-02 not met on v1.0.0.** The cause (D-12) is fixed in v1.0.1 (KAN-49). The complete task has not been repeated on v1.0.1.
 
 ## Limits of this session
 - The page was translated by Chrome, so participants did not see the original English texts. "Open" appeared as "Aç" in the list.
 - The application was not restarted before K3. The ticket of K2 was still in the list, so the start state of K3 was not identical.
 - Three participants are a small sample.
-- - In the 30 December session, only T1 (submit a ticket) and T2 (find its status) were timed; T3 (assign a ticket as supervisor) was added later in the 31 December follow-up run above.
+- In the 30 December session, only T1 (submit a ticket) and T2 (find its status) were timed; T3 (assign a ticket as supervisor) was added later in the 31 December follow-up run above.
