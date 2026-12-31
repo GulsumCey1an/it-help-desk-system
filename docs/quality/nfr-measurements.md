@@ -22,5 +22,6 @@ Current figures at release v0.4.0 (run 49326884625): 60 tests; core (domain + se
 ## Update 31 Dec 2026
 | NFR | Check | Conditions | Result |
 |---|---|---|---|
-| NFR-02 | Timed session, 3 non-team participants, submit and find status | Release v1.0.0, 30 Dec | 1:26, 2:08, 0:36; 1 of 3 found the own ticket: **not met**. Cause D-12 fixed in v1.0.1, not repeated yet |
+| NFR-02 | Timed session, 3 non-team participants, submit and find status | Release v1.0.0, 30 Dec | 1:26, 2:08, 0:36; 1 of 3 found the own ticket: **not met**. Cause D-12 fixed in v1.0.1 |
 | NFR-02 | Single tasks T1, T2, T3, one participant each | 31 Dec | 2:58, 0:55, 1:33; supporting evidence only |
+| NFR-02 | Repetition of the complete task, 3 non-team participants | v1.0.1, 31 Dec, evening | 3 of 3 found the own ticket; reported times 0:54, 1:28, 2:17: **met by the team's account**. The program log was not saved |

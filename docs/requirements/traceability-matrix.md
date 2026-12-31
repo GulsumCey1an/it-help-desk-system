@@ -21,7 +21,7 @@ Snapshot 31 Dec 2026, final release v1.0.1. Status: **V** verified by passing au
 | SR-15 | UR-08 | KAN-35, KAN-48 | SC-4 | `Ticket.isOverdue`, `overdue` in API/UI | `TicketSlaOverdueTest`, `TicketOverdueServiceTest`, IT08 | F2, F5 | V |
 | SR-16 | UR-04, UR-05 | KAN-5, KAN-12, KAN-16 | class (AuditLog) | `AuditLog`, `Ticket` | `TicketCreationTest`, `TicketAssignmentTest`, `TicketResolutionTest`, `TicketReassignmentTest`, AT03 | H1, H2, H3, F4 | V |
 | NFR-01 | UR-01 | KAN-39 | – | – | `PerformanceNfr01Test` | – | V |
-| NFR-02 | UR-01, UR-02 | KAN-42, KAN-49 | – | `app.js` `submitTicket` | `quality/usability/2026-12-30-timed-usability-session.md`, UI journey (KAN-49) | – | P (not met on v1.0.0, cause fixed) |
+| NFR-02 | UR-01, UR-02 | KAN-42, KAN-49 | – | `app.js` `submitTicket` | `quality/usability/2026-12-30-timed-usability-session.md`, UI journey (KAN-49) | – | P (not met on v1.0.0; met on v1.0.1 by the team's account, reported times) |
 | NFR-03 | UR-02, UR-04 | KAN-14, KAN-31 | DT-2 | `ApiExceptionHandler`, `PermissionDeniedException` | IT03–IT05, IT13, IT14, AT02, AT03 | G4, R2 | V |
 | NFR-04 | UR-01 | KAN-5 | – | `TicketIdGenerator` | `concurrentAllocation…NFR04` | G1 | V (unit level) |
 | NFR-05 | – | KAN-37 | – | JaCoCo gate in `pom.xml`, CI summary | CI | – | V |

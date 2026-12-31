@@ -39,7 +39,7 @@ The application was restarted between K1 and K2, so ticket numbers start again.
 
 Cause in the code: `submitTicket()` in `app.js` reloads the list with the current filters and does not clear them.
 
-**Proposed correction (not implemented):** clear both filters after a ticket is submitted, then repeat the test with new participants.
+**Correction:** both filters are cleared after a ticket is submitted. Proposed in this session and implemented in v1.0.1 (PR #37, KAN-49).
 
 ## Follow-up Timed Run for Individual Tasks T1–T3 (31 December 2026)
 
@@ -62,7 +62,18 @@ To complete all three tasks defined in `elicitation.md` §3 separately, an addit
 NFR-02 asks that **each** of three participants submits a ticket **and** finds its status within 3 minutes, and that two of three succeed at the first attempt.
 - In the run of 31 December each participant did one task only. It shows that each task can be done in under 3 minutes, but not that one person completes both.
 - The only complete measurement is the session of 30 December: 1 of 3.
-- **Status: NFR-02 not met on v1.0.0.** The cause (D-12) is fixed in v1.0.1 (KAN-49). The complete task has not been repeated on v1.0.1.
+- **Status: NFR-02 not met on v1.0.0.** The cause (D-12) is fixed in v1.0.1 (KAN-49). The repetition on v1.0.1 is recorded below.
+
+## Repetition on v1.0.1 (31 December 2026, evening)
+Three people outside the team used v1.0.1 for the first time, in the presence of Gülsüm Ceylan. Source: her report and the messages of the participants. According to the team, each of them submitted the ticket and found it as HD-000004 with status Open, without help.
+
+| Participant | Reported time (mm:ss) | Found the own ticket | Comment |
+|---|---|---|---|
+| 1 | 00:54 | Yes | The task was easy |
+| 2 | 01:28 | Yes | Hesitated at the choice of the category |
+| 3 | 02:17 | Yes | A Turkish interface would be easier |
+
+**By this account NFR-02 is met on v1.0.1.** The result text of the test program was not saved, so the times are reported and not logged values.
 
 ## Limits of this session
 - The page was translated by Chrome, so participants did not see the original English texts. "Open" appeared as "Aç" in the list.
