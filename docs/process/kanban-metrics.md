@@ -87,3 +87,5 @@ Source: Jira and GitHub, read on 31 Dec 2026, 16:45 (UTC+3).
 | WIP on 31 Dec | In Progress 2 (KAN-45, KAN-46); Review 1 (KAN-44): within the limits |
 
 KAN-19, 22 and 23 were moved from Backlog to Done after their code was already merged with KAN-47, so they have no recorded start and no cycle time.
+
+KAN-49 was moved from Ready to Done at 16:32 on 31 Dec, one minute before its merge (16:33), and was never in In Progress or Review. It is the fifth card moved to Done early (see PI-3).
