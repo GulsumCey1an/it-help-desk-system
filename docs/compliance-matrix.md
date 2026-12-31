@@ -22,7 +22,7 @@ Assessed 31 Dec 2026 against *Software Engineering Semester Project 2026 Fall*. 
 | 2.1 | Client identified (simulated allowed, role/goals/context) | 1 | Verified | SRS §1.4 |
 | 2.2 | Independent requirement review by instructor / other team / role-player | 2 | Verified | Doç. Dr. Barış Çukurbaşı as role-player, 14 Dec (`requirements/client/`) |
 | 2.3 | ≥3 stakeholder roles incl. operator and affected non-user; goals, conflicts, authority, contact | 1 | Verified | SRS §2.1 (7 roles) |
-| 2.4 | Weekly client feedback with dates, participants, decisions; unanswered questions logged | 1–6 | Partial | Client sessions 14 Dec and 29 Dec recorded; no weekly session is recorded; final acceptance: `requirements/client/final-acceptance-session.md` |
+| 2.4 | Weekly client feedback with dates, participants, decisions; unanswered questions logged | 1–6 | Partial | Client sessions 14 Dec and 29 Dec and written acceptance of version 1.0.1 on 31 Dec recorded; no weekly session is recorded; final acceptance: `requirements/client/final-acceptance-session.md` |
 | 2.5 | Problem, outcome, boundary, interfaces, out-of-scope | 1 | Verified | SRS §1.3, §7 |
 | 2.6 | Feasibility (technology, team, data, infrastructure, time, external access) | 3 | Verified | Feasibility section in the week-3 report; architecture decisions and risks |
 | 2.7 | 4–6 core capabilities, MVP, 2–3 deferrable features | 1 | Verified | SRS §1.3, §2.5 |

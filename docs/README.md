@@ -28,7 +28,7 @@ Final assessment: release tag **v1.0.1**; the source revision is the commit this
 | External dependencies and licences | `release/dependencies.md` |
 | AI assistance | `ai-assistance-log.md` |
 | **Final report** | Not ready yet: to be written and reviewed by the team (KAN-45) |
-| Client acceptance session | `requirements/client/final-acceptance-session.md` |
+| Client acceptance (29 Dec session, 31 Dec follow-up) | `requirements/client/final-acceptance-session.md` |
 | Quick-start guide | `README.md` in the repository root |
 | Week-3 integrated progress report | `reports/Week3_Integrated_Progress_Report.pdf` (+ .docx) |
 | Client feedback (role-player, 14 Dec) | `requirements/client/2026-12-14-role-player-review.md` (+ photo) |
