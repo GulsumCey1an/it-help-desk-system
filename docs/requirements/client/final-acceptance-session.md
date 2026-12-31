@@ -1,6 +1,6 @@
 # Client Acceptance Session (KAN-44)
 
-**Status: held on 29 Dec 2026.** Result: accepted, with two items deferred.
+**Status: held on 29 Dec 2026.** Result: accepted, with two items deferred. **Follow-up on 31 Dec 2026:** version 1.0.1 accepted.
 
 | Item | Value |
 |---|---|
@@ -26,7 +26,25 @@
 | 11 | The alert to the IT manager is written to the log, not sent by e-mail | SR-17 | Deferred: e-mail expected in the next version |
 | 12 | Counts by status and priority are not in the web page | SR-14 | Deferred to a later version |
 
-**After the session:** the counts of row 12 were added to the web page later on 29 Dec (KAN-24). They were not shown to the client, so the decision above is unchanged.
+**After the session:** the counts of row 12 were added to the web page later on 29 Dec (KAN-24). They were not shown to the client, so the decision above is unchanged. The client saw and accepted them on 31 Dec (next section).
+
+## Follow-up on 31 Dec 2026: version 1.0.1
+| Item | Value |
+|---|---|
+| How | WhatsApp, not a live session: Gülsüm sent a 73-second screen recording and six questions at 16:57; the client answered at 17:00 |
+| Shown in the recording | Submission, supervisor counts, assignment, start of work, refusal of a short resolution note, resolution, closing |
+| Not shown | Reopening, escalation, list filters |
+| Version | Build of 1.0.1 before its release, revision `60f483e` |
+| Source | Screenshot of the chat, kept by the team; it is not published because it shows a private chat |
+
+| # | Question | Client answer (summary, translated) |
+|---|---|---|
+| 1 | Do you accept version 1.0.1? | Yes, suitable from the client's point of view |
+| 2 | Are the workload counts, deferred before, suitable (SR-14)? | Yes, a good addition |
+| 3 | Can the e-mail alert wait for the next version (SR-17)? | Yes |
+| 4 | Is any correction needed? | No |
+| 5 | On which other days did we meet, and what was requested? | The client does not remember the dates and would have to check their notes |
+| 6 | May the photos of the meetings be published? | Yes |
 
 ## Outcome
 | Question | Answer |

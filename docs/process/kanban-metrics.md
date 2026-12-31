@@ -76,3 +76,14 @@ Sources: Jira changelog and GitHub pull request history, read on 29 Dec 2026. Ti
 - **Review is still the bottleneck.** On 14 December the team reviewed together and items waited about 4 h 30 min. Later, with members working at different times, the median wait was almost two days. WIP limits reduced the queue but did not make reviews faster.
 - **PI-3 was only partly effective.** Four items have no recorded start, and four cards were moved to Done before their merge. The cycle times above are therefore reported from the merge, not from the card.
 - **Next time:** agree on a daily review slot and move a card to Done only from the merged pull request.
+
+## 6. Last days, 29–31 Dec 2026
+Source: Jira and GitHub, read on 31 Dec 2026, 16:45 (UTC+3).
+
+| Metric | Value |
+|---|---|
+| Items Done | 8: KAN-18, KAN-43 (29 Dec); KAN-19, 22, 23, 42, 47, 49 (31 Dec) |
+| Pull request open → merged | #35: 46 min; #36: 3 h 30 min; #37: 13 h 44 min |
+| WIP on 31 Dec | In Progress 2 (KAN-45, KAN-46); Review 1 (KAN-44): within the limits |
+
+KAN-19, 22 and 23 were moved from Backlog to Done after their code was already merged with KAN-47, so they have no recorded start and no cycle time.

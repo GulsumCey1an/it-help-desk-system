@@ -11,7 +11,7 @@ Requires Docker 24+ with Compose.
 ```bash
 git clone https://github.com/GulsumCey1an/it-help-desk-system.git
 cd it-help-desk-system
-IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v1.0.0 docker compose up -d
+IMAGE=ghcr.io/gulsumcey1an/it-help-desk-system:v1.0.1 docker compose up -d
 ```
 Open http://localhost:8080 and choose a synthetic user under "Acting as":
 

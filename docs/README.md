@@ -1,7 +1,7 @@
 # Evidence Index — IT Help Desk and Service Request Workflow
 
 Kanban team: Gülsüm Ceylan · Furkan Üstüncan · Rümeysa Keten · Hatice Nur Filizoğlu — Manisa Celal Bayar University, Software Engineering 2026 Fall.
-Final assessment: release tag **v1.0.0**; the source revision is the commit this tag points to. Earlier releases: v0.5.0 (`0f05a43`, CI run 52289660962), v0.4.0 (`00f3d76`, CI run 49326884625).
+Final assessment: release tag **v1.0.1**; the source revision is the commit this tag points to. Earlier releases: v1.0.0 (`4f5ea89`, CI run 52609658049), v0.5.0 (`0f05a43`, CI run 52289660962), v0.4.0 (`00f3d76`, CI run 49326884625).
 
 | Area | Evidence |
 |---|---|
@@ -28,11 +28,12 @@ Final assessment: release tag **v1.0.0**; the source revision is the commit this
 | External dependencies and licences | `release/dependencies.md` |
 | AI assistance | `ai-assistance-log.md` |
 | **Final report** | Not ready yet: to be written and reviewed by the team (KAN-45) |
-| Client acceptance session | `requirements/client/final-acceptance-session.md` |
+| Client acceptance (29 Dec session, 31 Dec follow-up) | `requirements/client/final-acceptance-session.md` |
 | Quick-start guide | `README.md` in the repository root |
 | Week-3 integrated progress report | `reports/Week3_Integrated_Progress_Report.pdf` (+ .docx) |
 | Client feedback (role-player, 14 Dec) | `requirements/client/2026-12-14-role-player-review.md` (+ photo) |
 | Usability session (14 Dec) | `quality/usability/2026-12-14-usability-evaluation.md` (+ photo) |
+| Timed usability sessions (30–31 Dec) | `quality/usability/2026-12-30-timed-usability-session.md` |
 | Team meeting (14 Dec) | `process/meetings/2026-12-14-team-meeting.md` (+ photo) |
 | Releases | https://github.com/GulsumCey1an/it-help-desk-system/releases · images `ghcr.io/gulsumcey1an/it-help-desk-system:<tag>` |
 | Deployment / setup and rollback guide | `release/setup-and-rollback-guide.md`, `release/release-process.md` |
@@ -41,6 +42,6 @@ Final assessment: release tag **v1.0.0**; the source revision is the commit this
 ```
 cd backend
 mvn clean verify          # build + all tests + coverage report (target/site/jacoco)
-java -jar target/it-helpdesk-backend-1.0.0.jar
+java -jar target/it-helpdesk-backend-1.0.1.jar
 # open http://localhost:8080 and choose a synthetic user in "Acting as"
 ```
