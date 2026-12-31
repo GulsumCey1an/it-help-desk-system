@@ -24,6 +24,10 @@ try {
   expect(await page.isHidden('#escalateBtn'), 'requester has no escalation button (CR-01)');
   expect(!(await page.isVisible('#dashboard')), 'requester does not see the workload counts (SR-14)');
 
+  // KAN-49 (D-12): filters chosen before the submission must not hide the new ticket.
+  await page.selectOption('#filterStatus', 'OPEN');
+  await page.selectOption('#filterPriority', 'LOW');
+
   await page.click('#navNew');
   await page.fill('#fTitle', '   ');
   await page.fill('#fDescription', 'Projector does not detect the laptop.');
@@ -40,6 +44,9 @@ try {
   const newId = (await page.textContent('#dId')).trim();
   expect(/^HD-\d{6}$/.test(newId), `new ticket received reference ${newId}`);
   expect((await page.textContent('#dBadges')).includes('Open'), 'new ticket is Open');
+  const listed = await page.$$eval('#ticketRows tr', (r) => r.map((x) => x.dataset.id));
+  expect(listed.includes(newId), 'new ticket is in the list although filters were active (KAN-49)');
+  expect((await page.inputValue('#filterStatus')) === '' && (await page.inputValue('#filterPriority')) === '', 'filters are cleared after the submission (KAN-49)');
   await shot('03-ticket-created-details');
 
   await actAs(11); // Can, another requester
